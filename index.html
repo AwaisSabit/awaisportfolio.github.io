@@ -307,8 +307,6 @@ nav ul a.nav-board:hover,nav ul a.nav-board.active{color:#1c0a00;background:line
 @media(max-width:920px){nav ul a.nav-board{text-align:center;margin-top:.35rem}}
 @media(prefers-reduced-motion:reduce){nav ul a.nav-board{animation:none}}
 #whiteboard .wrap{max-width:1280px}
-.board-share{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1.1rem}
-.board-share .board-note{color:var(--muted);font-size:.92rem}
 .board-wrap:fullscreen{background:#0b1220;padding:.6rem;overflow:auto}
 .board-wrap:fullscreen .board-stage{height:calc(100vh - 190px)!important}
 .board-tools{position:static}
@@ -317,7 +315,10 @@ nav ul a.nav-board:hover,nav ul a.nav-board.active{color:#1c0a00;background:line
 .board-tools select option{color:#111827}
 .board-btn.small{padding:.42rem .62rem;font-size:.83rem}
 .board-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.board-stage{height:78vh;min-height:520px;overflow:hidden;background:#ffffff}
+.board-stage{position:relative;height:78vh;min-height:520px;overflow:hidden;background:#ffffff}
+.board-text-editor{position:absolute;z-index:20;box-sizing:border-box;min-width:220px;min-height:64px;padding:.45rem .55rem;border:2px dashed #0284c7;border-radius:10px;background:rgba(255,255,255,.96);color:#111827;font:700 28px/1.25 Manrope,sans-serif;outline:none;resize:both;box-shadow:0 12px 34px rgba(2,132,199,.28)}
+.board-text-editor.sticky-editor{background:#fde68a;border-color:#d97706;font-size:18px}
+.board-text-editor::placeholder{color:#64748b;font-weight:600}
 #boardCanvas{width:100%;height:100%;min-height:0;cursor:crosshair}
 .board-status{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;padding:.65rem 1rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);background:rgba(255,255,255,.03)}
 .board-status b{color:var(--text)}
@@ -774,11 +775,7 @@ console.log("5! =", factorial(5));
 <section id="whiteboard">
   <div class="wrap reveal">
     <h2>Teaching <span class="grad">Whiteboard</span> ✏️</h2>
-    <p class="sub">This is the board I teach my classes on — and colleagues, you are welcome to use it free for your own teaching too. No account, nothing uploaded: your board stays on your device, autosaves in your browser, and you can share the link below with your class.</p>
-    <div class="board-share">
-      <button class="btn primary" type="button" id="boardShare">🔗 Copy whiteboard link</button>
-      <span class="board-note" id="boardShareMsg" aria-live="polite">Share it with students or fellow teachers — everyone opens their own free board.</span>
-    </div>
+    <p class="sub">This is my personal teaching board. Colleagues can open this page and use their own board for teaching too — it is not live collaboration: nothing is uploaded, and each person's board stays only on their own device and autosaves in their browser.</p>
     <div class="board-wrap" id="boardWrap">
       <div class="board-tools" role="toolbar" aria-label="Drawing and selection tools">
         <span class="board-group-label">Tools</span>
@@ -811,6 +808,7 @@ console.log("5! =", factorial(5));
             <button class="board-swatch" type="button" data-color="#db2777" style="background:#db2777" aria-label="Pink" title="Pink"></button>
             <input type="color" id="boardColor" value="#111827" aria-label="Custom colour" title="Custom colour">
           <label>Stroke <input type="range" id="boardWidth" min="1" max="20" value="3" aria-label="Stroke width"> <span id="boardWidthVal">3</span></label>
+          <label>Text size <input type="range" id="boardTextSize" min="14" max="72" value="28" aria-label="Text size"> <span id="boardTextSizeVal">28</span></label>
           <button class="board-btn small" type="button" id="boardFill" aria-pressed="false" title="Fill shapes">🎨 Fill: off</button>
           <button class="board-btn small active" type="button" id="boardGrid" aria-pressed="true" title="Toggle grid">▦ Grid</button>
         </div>
@@ -818,6 +816,7 @@ console.log("5! =", factorial(5));
           <span class="board-group-label">Selection</span>
           <button class="board-btn small" type="button" id="boardDuplicateSel" title="Duplicate selected item (Ctrl+D)">⧉ Duplicate</button>
           <button class="board-btn small" type="button" id="boardDeleteSel" title="Delete selected (Delete)">✕ Delete selected</button>
+          <span id="boardSelInfo" aria-live="polite">Nothing selected</span>
         </div>
         <div class="board-group">
           <span class="board-group-label">Pages</span>
@@ -851,14 +850,13 @@ console.log("5! =", factorial(5));
           <button class="board-btn small" type="button" id="boardFullscreen" title="Full-screen board for class (Esc to exit)">⛶ Fullscreen</button>
         </div>
         <div class="board-group">
-          <span class="board-group-label">Save &amp; share</span>
+          <span class="board-group-label">Save &amp; export</span>
           <button class="board-btn small" type="button" id="boardSave" title="Save board in this browser">💾 Save</button>
           <button class="board-btn small" type="button" id="boardLoad" title="Load the saved board">📂 Load saved</button>
           <label class="board-btn small" for="boardImageInput" style="cursor:pointer" title="Add an image onto the board">🖼 Add image</label>
           <input type="file" id="boardImageInput" accept="image/*" hidden>
           <button class="board-btn small" type="button" id="boardDownload" title="Download this page as PNG">⬇ PNG</button>
           <button class="board-btn small" type="button" id="boardPrint" title="Print or save as PDF">🖨 PDF / Print</button>
-          <button class="board-btn small" type="button" id="boardShareTop" title="Copy the whiteboard link to share with your class">🔗 Share</button>
         </div>
       </div>
       <div class="board-stage" id="boardStage"><canvas id="boardCanvas" aria-label="Teaching whiteboard — draw with mouse, touch or stylus"></canvas></div>
@@ -1420,16 +1418,29 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   var stage=document.getElementById('boardStage'),wrapEl=document.getElementById('boardWrap');
   var statusEl=document.getElementById('boardStatus');
   var widthInput=document.getElementById('boardWidth'),widthVal=document.getElementById('boardWidthVal');
+  var textSizeInput=document.getElementById('boardTextSize'),textSizeVal=document.getElementById('boardTextSizeVal');
   var colorInput=document.getElementById('boardColor');
   var LS_KEY='awais-teaching-whiteboard-v1';
   var tool='pen',color='#111827',width=3,fillShapes=false,showGrid=true;
   var view={scale:1,ox:0,oy:0};
   var pages=[{template:'grid',elements:[]}];
-  var pageIdx=0,selected=-1,draft=null,laserTrail=[];
+  var pageIdx=0,selected=-1,selectedIndices=[],draft=null,laserTrail=[],marquee=null,textEditor=null;
   var undoStack=[],redoStack=[];
   var drag=null,imageCache={};
   function page(){return pages[pageIdx];}
   function els(){return page().elements;}
+  function setSelection(list){
+    selectedIndices=list.filter(function(i){return els()[i];});
+    selected=selectedIndices.length?selectedIndices[selectedIndices.length-1]:-1;
+    syncButtons();render();
+  }
+  function clearSelection(){selectedIndices=[];selected=-1;}
+  function groupBBox(){
+    if(!selectedIndices.length)return null;
+    var bs=selectedIndices.map(function(i){return bbox(els()[i]);});
+    return {x:Math.min.apply(null,bs.map(function(b){return b.x;})),y:Math.min.apply(null,bs.map(function(b){return b.y;})),
+      x2:Math.max.apply(null,bs.map(function(b){return b.x2;})),y2:Math.max.apply(null,bs.map(function(b){return b.y2;}))};
+  }
   function setStatus(msg){if(statusEl)statusEl.textContent=msg;}
   function clone(o){return JSON.parse(JSON.stringify(o));}
   function pushUndo(){undoStack.push(JSON.stringify(pages));if(undoStack.length>60)undoStack.shift();redoStack=[];syncButtons();}
@@ -1442,6 +1453,12 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     if(zl)zl.innerHTML='<b>'+Math.round(view.scale*100)+'%</b>';
     var tpl=document.getElementById('boardTemplate');
     if(tpl)tpl.value=page().template;
+    var gb=document.getElementById('boardGrid');
+    if(gb){var gridOn=page().template==='grid';gb.classList.toggle('active',gridOn);gb.setAttribute('aria-pressed',String(gridOn));}
+    var si=document.getElementById('boardSelInfo');
+    if(si)si.textContent=selectedIndices.length?(selectedIndices.length+' selected — drag to move, corner to resize'):'Nothing selected';
+    var dup=document.getElementById('boardDuplicateSel'),del=document.getElementById('boardDeleteSel');
+    if(dup)dup.disabled=!selectedIndices.length; if(del)del.disabled=!selectedIndices.length;
   }
   function autosave(){
     try{localStorage.setItem(LS_KEY,JSON.stringify({pages:pages,pageIdx:pageIdx}));}catch(e){}
@@ -1453,7 +1470,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       var data=JSON.parse(raw);
       if(data&&Array.isArray(data.pages)&&data.pages.length){
         pages=data.pages;pageIdx=Math.min(data.pageIdx||0,pages.length-1);
-        selected=-1;undoStack=[];redoStack=[];syncButtons();render();
+        clearSelection();undoStack=[];redoStack=[];syncButtons();render();
         if(!silent)setStatus('Saved board loaded — '+pages.length+' page(s).');
         return true;
       }
@@ -1466,7 +1483,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       var xs=el.points.map(function(p){return p.x;}),ys=el.points.map(function(p){return p.y;});
       return {x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),x2:Math.max.apply(null,xs),y2:Math.max.apply(null,ys)};
     }
-    if(el.type==='text')return {x:el.x,y:el.y-el.size,x2:el.x+Math.max(60,el.text.length*el.size*0.58),y2:el.y+6};
+    if(el.type==='text'){var lines=String(el.text).split('\n');var longest=Math.max.apply(null,lines.map(function(l){return l.length;}));return {x:el.x,y:el.y-el.size,x2:el.x+Math.max(60,longest*el.size*0.58),y2:el.y+(lines.length-1)*el.size*1.25+6};}
     if(el.type==='sticky'||el.type==='image')return {x:el.x,y:el.y,x2:el.x+el.w,y2:el.y+el.h};
     return {x:Math.min(el.x,el.x2),y:Math.min(el.y,el.y2),x2:Math.max(el.x,el.x2),y2:Math.max(el.y,el.y2)};
   }
@@ -1475,18 +1492,22 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     return p.x>=b.x-pad&&p.x<=b.x2+pad&&p.y>=b.y-pad&&p.y<=b.y2+pad;
   }
   function wrapText(c,text,x,y,maxW,lh){
-    var words=String(text).split(/\s+/),line='',yy=y;
-    words.forEach(function(w){
-      var test=line?line+' '+w:w;
-      if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=w;yy+=lh;}
-      else line=test;
+    var yy=y;
+    String(text).split('\n').forEach(function(para){
+      var words=para.split(/\s+/).filter(Boolean),line='';
+      if(!words.length){yy+=lh;return;}
+      words.forEach(function(w){
+        var test=line?line+' '+w:w;
+        if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=w;yy+=lh;}
+        else line=test;
+      });
+      if(line){c.fillText(line,x,yy);yy+=lh;}
     });
-    if(line)c.fillText(line,x,yy);
     return yy;
   }
   function drawTemplate(c,w,h,template){
     c.save();c.fillStyle='#ffffff';c.fillRect(0,0,w,h);
-    if(template==='grid'||showGrid&&template==='blank'){
+    if(template==='grid'){
       c.strokeStyle='rgba(100,116,139,.20)';c.lineWidth=1;
       for(var gx=0;gx<=w;gx+=28){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,h);c.stroke();}
       for(var gy=0;gy<=h;gy+=28){c.beginPath();c.moveTo(0,gy);c.lineTo(w,gy);c.stroke();}
@@ -1551,8 +1572,8 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=10;c.shadowOffsetY=4;
       c.fillStyle=el.bg||'#fde68a';c.fillRect(el.x,el.y,el.w,el.h);
       c.shadowColor='transparent';
-      c.fillStyle='#1f2937';c.font='700 17px Manrope,sans-serif';
-      wrapText(c,el.text,el.x+14,el.y+30,el.w-28,23);
+      c.fillStyle='#1f2937';var fs=el.size||18;c.font='700 '+fs+'px Manrope,sans-serif';
+      wrapText(c,el.text,el.x+14,el.y+14+fs,el.w-28,fs*1.3);
     }else if(el.type==='image'){
       var img=imageCache[el.src];
       if(!img){img=new Image();img.onload=function(){render();};img.src=el.src;imageCache[el.src]=img;}
@@ -1572,13 +1593,22 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     ctx.save();ctx.translate(view.ox,view.oy);ctx.scale(view.scale,view.scale);
     els().forEach(function(el){drawElement(ctx,el);});
     if(draft)drawElement(ctx,draft);
-    if(selected>=0&&els()[selected]){
-      var b=bbox(els()[selected]);
-      ctx.save();ctx.strokeStyle='#0284c7';ctx.lineWidth=1.6/view.scale;ctx.setLineDash([7/view.scale,5/view.scale]);
-      ctx.strokeRect(b.x-8,b.y-8,(b.x2-b.x)+16,(b.y2-b.y)+16);
-      ctx.setLineDash([]);ctx.fillStyle='#0284c7';
-      ctx.fillRect(b.x2+2,b.y2+2,12/view.scale,12/view.scale);
-      ctx.strokeStyle='#ffffff';ctx.strokeRect(b.x2+2,b.y2+2,12/view.scale,12/view.scale);
+    if(selectedIndices.length){
+      var b=groupBBox(),pad=8/view.scale,hs=12/view.scale;
+      ctx.save();ctx.strokeStyle='#0284c7';ctx.lineWidth=1.8/view.scale;ctx.setLineDash([7/view.scale,5/view.scale]);
+      ctx.strokeRect(b.x-pad,b.y-pad,(b.x2-b.x)+pad*2,(b.y2-b.y)+pad*2);
+      ctx.setLineDash([]);
+      [[b.x-pad,b.y-pad],[b.x2+pad,b.y-pad],[b.x-pad,b.y2+pad],[b.x2+pad,b.y2+pad]].forEach(function(corner){
+        ctx.fillStyle='#ffffff';ctx.fillRect(corner[0]-hs/2,corner[1]-hs/2,hs,hs);
+        ctx.strokeStyle='#0284c7';ctx.lineWidth=2/view.scale;ctx.strokeRect(corner[0]-hs/2,corner[1]-hs/2,hs,hs);
+      });
+      ctx.restore();
+    }
+    if(marquee){
+      ctx.save();ctx.strokeStyle='#0284c7';ctx.fillStyle='rgba(2,132,199,.12)';ctx.lineWidth=1.6/view.scale;ctx.setLineDash([6/view.scale,4/view.scale]);
+      var mx=Math.min(marquee.x,marquee.x2),my=Math.min(marquee.y,marquee.y2);
+      ctx.fillRect(mx,my,Math.abs(marquee.x2-marquee.x),Math.abs(marquee.y2-marquee.y));
+      ctx.strokeRect(mx,my,Math.abs(marquee.x2-marquee.x),Math.abs(marquee.y2-marquee.y));
       ctx.restore();
     }
     if(laserTrail.length){
@@ -1594,38 +1624,58 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     return {x:(e.clientX-r.left-view.ox)/view.scale,y:(e.clientY-r.top-view.oy)/view.scale};
   }
   function setTool(next){
-    tool=next;selected=(next==='select')?selected:-1;
+    if(textEditor)commitTextEditor();
+    tool=next;if(next!=='select')clearSelection();
     document.querySelectorAll('[data-tool]').forEach(function(b){
       var on=b.getAttribute('data-tool')===next;
       b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
     });
-    canvas.style.cursor=(next==='pan')?'grab':(next==='select')?'default':(next==='laser')?'none':'crosshair';
-    render();
+    canvas.style.cursor=(next==='pan')?'grab':(next==='select')?'default':(next==='laser')?'none':(next==='text'||next==='sticky')?'text':'crosshair';
+    syncButtons();render();
   }
   document.querySelectorAll('[data-tool]').forEach(function(btn){
     btn.addEventListener('click',function(){setTool(btn.getAttribute('data-tool'));});
   });
+  function applyToSelection(props){
+    if(!selectedIndices.length)return false;
+    pushUndo();
+    selectedIndices.forEach(function(i){Object.assign(els()[i],props);});
+    autosave();render();setStatus('Updated '+selectedIndices.length+' selected item(s).');
+    return true;
+  }
   document.querySelectorAll('.board-swatch').forEach(function(sw){
     sw.addEventListener('click',function(){
       color=sw.getAttribute('data-color');colorInput.value=color;
       document.querySelectorAll('.board-swatch').forEach(function(b){b.classList.toggle('active',b===sw);});
+      applyToSelection({color:color});
     });
   });
   colorInput.addEventListener('input',function(){
     color=colorInput.value;
     document.querySelectorAll('.board-swatch').forEach(function(b){b.classList.remove('active');});
+    if(selectedIndices.length){selectedIndices.forEach(function(i){els()[i].color=color;});render();}
   });
-  widthInput.addEventListener('input',function(){width=Number(widthInput.value);widthVal.textContent=width;});
+  colorInput.addEventListener('change',function(){if(selectedIndices.length){autosave();setStatus('Colour applied to selected item(s).');}});
+  widthInput.addEventListener('input',function(){
+    width=Number(widthInput.value);widthVal.textContent=width;
+    if(selectedIndices.length){selectedIndices.forEach(function(i){if(els()[i].width!==undefined)els()[i].width=width;});render();}
+  });
+  widthInput.addEventListener('change',function(){if(selectedIndices.length)autosave();});
+  if(textSizeInput)textSizeInput.addEventListener('input',function(){
+    if(textSizeVal)textSizeVal.textContent=textSizeInput.value;
+    if(selectedIndices.length){selectedIndices.forEach(function(i){if(els()[i].type==='text'||els()[i].type==='sticky')els()[i].size=Number(textSizeInput.value);});render();}
+  });
+  if(textSizeInput)textSizeInput.addEventListener('change',function(){if(selectedIndices.length)autosave();});
   var fillBtn=document.getElementById('boardFill');
   fillBtn.addEventListener('click',function(){
     fillShapes=!fillShapes;
     fillBtn.textContent='🎨 Fill: '+(fillShapes?'on':'off');
     fillBtn.classList.toggle('active',fillShapes);fillBtn.setAttribute('aria-pressed',String(fillShapes));
+    applyToSelection({fill:fillShapes});
   });
   var gridBtn=document.getElementById('boardGrid');
   gridBtn.addEventListener('click',function(){
-    showGrid=!showGrid;gridBtn.classList.toggle('active',showGrid);
-    gridBtn.setAttribute('aria-pressed',String(showGrid));render();
+    setTemplate(page().template==='grid'?'blank':'grid');
   });
   function scaleElement(el,ox,oy,fx,fy){
     function sx(x){return ox+(x-ox)*fx;} function sy(y){return oy+(y-oy)*fy;}
@@ -1637,14 +1687,82 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     }
   }
   function duplicateSelected(){
-    if(selected<0||!els()[selected]){setStatus('Select an item first, then duplicate it.');return;}
-    pushUndo();var copy=clone(els()[selected]);moveElement(copy,24,24);
-    els().push(copy);selected=els().length-1;autosave();render();setStatus('Selected item duplicated.');
+    if(!selectedIndices.length){setStatus('Select an item first, then duplicate it.');return;}
+    pushUndo();var copies=selectedIndices.map(function(i){var c=clone(els()[i]);moveElement(c,24,24);return c;});
+    var start=els().length;copies.forEach(function(c){els().push(c);});
+    setSelection(copies.map(function(_,k){return start+k;}));
+    autosave();setStatus(copies.length+' selected item(s) duplicated.');
   }
   function moveElement(el,dx,dy){
     if(el.points)el.points.forEach(function(p){p.x+=dx;p.y+=dy;});
     else{el.x+=dx;el.y+=dy;if(el.x2!==undefined){el.x2+=dx;el.y2+=dy;}}
   }
+  function boardToStage(p){return {x:p.x*view.scale+view.ox,y:p.y*view.scale+view.oy};}
+  function startTextEditor(p,kind,existingIndex){
+    if(textEditor)commitTextEditor();
+    var existing=(existingIndex!==undefined&&existingIndex>=0)?els()[existingIndex]:null;
+    var size=existing?(existing.size||(kind==='sticky'?18:28)):Number(textSizeInput?textSizeInput.value:28);
+    if(kind==='sticky'&&!existing)size=Math.min(size,24);
+    var ta=document.createElement('textarea');
+    ta.className='board-text-editor'+(kind==='sticky'?' sticky-editor':'');
+    ta.setAttribute('aria-label',kind==='sticky'?'Sticky note text':'Board text');
+    ta.placeholder=kind==='sticky'?'Write sticky note…':'Type here…';
+    var origin=existing?{x:existing.x,y:kind==='sticky'?existing.y:existing.y-size}:p;
+    var pos=boardToStage(origin);
+    ta.style.left=Math.max(4,pos.x)+'px';ta.style.top=Math.max(4,pos.y)+'px';
+    ta.style.fontSize=Math.max(14,size*view.scale)+'px';
+    if(existing&&kind==='sticky'){ta.style.width=(existing.w*view.scale)+'px';ta.style.height=(existing.h*view.scale)+'px';}
+    else{ta.style.width=Math.min(420,Math.max(240,stage.clientWidth-pos.x-12))+'px';ta.style.height='96px';}
+    if(kind==='text')ta.style.color=existing?existing.color:color;
+    ta.value=existing?existing.text:'';
+    stage.appendChild(ta);
+    textEditor={el:ta,kind:kind,index:existing?existingIndex:-1,origin:origin,size:size};
+    ta.addEventListener('keydown',function(ev){
+      ev.stopPropagation();
+      if(ev.key==='Escape'){ev.preventDefault();cancelTextEditor();}
+      else if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();commitTextEditor();}
+    });
+    ta.addEventListener('blur',function(){if(textEditor&&textEditor.el===ta)commitTextEditor();});
+    ta.addEventListener('pointerdown',function(ev){ev.stopPropagation();});
+    setTimeout(function(){ta.focus();ta.select();},0);
+    setStatus('Typing on the board — Enter or click away to place it, Shift+Enter for a new line, Esc to cancel.');
+    return ta;
+  }
+  function cancelTextEditor(){
+    if(!textEditor)return;var ta=textEditor.el;textEditor=null;
+    if(ta.parentNode)ta.parentNode.removeChild(ta);render();setStatus('Text cancelled.');
+  }
+  function commitTextEditor(){
+    if(!textEditor)return;
+    var ed=textEditor,text=ed.el.value.replace(/\s+$/,'');
+    textEditor=null;
+    if(ed.el.parentNode)ed.el.parentNode.removeChild(ed.el);
+    if(!text.trim()){
+      if(ed.index>=0&&els()[ed.index]){pushUndo();els().splice(ed.index,1);clearSelection();autosave();setStatus('Empty text removed.');}
+      syncButtons();render();return;
+    }
+    pushUndo();
+    if(ed.index>=0&&els()[ed.index]){
+      els()[ed.index].text=text;els()[ed.index].size=ed.size;
+      setSelection([ed.index]);setStatus('Text updated.');
+    }else if(ed.kind==='sticky'){
+      els().push({type:'sticky',x:ed.origin.x,y:ed.origin.y,w:230,h:160,text:text,bg:'#fde68a',size:ed.size});
+      setSelection([els().length-1]);setStatus('Sticky note added — Select tool moves or resizes it.');
+    }else{
+      els().push({type:'text',x:ed.origin.x,y:ed.origin.y+ed.size,text:text,color:color,size:ed.size});
+      setSelection([els().length-1]);setStatus('Text added — Select tool moves or resizes it.');
+    }
+    autosave();render();
+  }
+  canvas.addEventListener('dblclick',function(e){
+    var p=toBoard(e);
+    for(var i=els().length-1;i>=0;i--){
+      if((els()[i].type==='text'||els()[i].type==='sticky')&&hit(els()[i],p)){
+        setTool('select');setSelection([i]);startTextEditor(p,els()[i].type,i);return;
+      }
+    }
+    if(tool==='text'||tool==='sticky')startTextEditor(p,tool,-1);
+  });
   canvas.addEventListener('pointerdown',function(e){
     e.preventDefault();
     try{canvas.setPointerCapture(e.pointerId);}catch(err){}
@@ -1652,26 +1770,45 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     if(tool==='pan'||e.button===1){drag={kind:'pan',sx:e.clientX,sy:e.clientY,ox:view.ox,oy:view.oy};canvas.style.cursor='grabbing';return;}
     if(tool==='laser'){drag={kind:'laser'};laserTrail=[p];render();return;}
     if(tool==='text'||tool==='sticky'){
-      var text=window.prompt(tool==='text'?'Text to place on the board:':'Sticky note text:');
-      if(text){pushUndo();
-        if(tool==='text')els().push({type:'text',x:p.x,y:p.y,text:text,color:color,size:Math.max(20,width*7)});
-        else els().push({type:'sticky',x:p.x,y:p.y,w:210,h:150,text:text,bg:'#fde68a'});
-        autosave();render();setStatus((tool==='text'?'Text':'Sticky note')+' added on page '+(pageIdx+1)+'.');
-      }
+      startTextEditor(p,tool,-1);
       return;
     }
     if(tool==='select'){
-      if(selected>=0&&els()[selected]){
-        var sb=bbox(els()[selected]),hs=16/view.scale;
-        if(p.x>=sb.x2-2&&p.x<=sb.x2+hs&&p.y>=sb.y2-2&&p.y<=sb.y2+hs){
-          pushUndo();drag={kind:'resize',ox:sb.x,oy:sb.y,start:p,orig:clone(els()[selected]),bw:Math.max(10,sb.x2-sb.x),bh:Math.max(10,sb.y2-sb.y)};
-          canvas.style.cursor='nwse-resize';render();return;
+      if(selectedIndices.length){
+        var sb=groupBBox(),pad=8/view.scale,hs=18/view.scale;
+        var corners=[{x:sb.x-pad,y:sb.y-pad,ox:sb.x2,oy:sb.y2},{x:sb.x2+pad,y:sb.y-pad,ox:sb.x,oy:sb.y2},
+                     {x:sb.x-pad,y:sb.y2+pad,ox:sb.x2,oy:sb.y},{x:sb.x2+pad,y:sb.y2+pad,ox:sb.x,oy:sb.y}];
+        for(var ci=0;ci<corners.length;ci++){
+          var corner=corners[ci];
+          if(Math.abs(p.x-corner.x)<=hs/2+4/view.scale&&Math.abs(p.y-corner.y)<=hs/2+4/view.scale){
+            pushUndo();
+            drag={kind:'resize',ox:corner.ox,oy:corner.oy,start:p,
+              orig:selectedIndices.map(function(i){return clone(els()[i]);}),
+              indices:selectedIndices.slice(),
+              bw:Math.max(10,sb.x2-sb.x),bh:Math.max(10,sb.y2-sb.y),
+              dirX:corner.x<corner.ox?-1:1,dirY:corner.y<corner.oy?-1:1};
+            canvas.style.cursor='nwse-resize';render();return;
+          }
         }
       }
-      selected=-1;
-      for(var i=els().length-1;i>=0;i--){if(hit(els()[i],p)){selected=i;break;}}
-      if(selected>=0){pushUndo();drag={kind:'move',last:p};setStatus('Selected — drag to move, drag blue corner to resize, Ctrl+D duplicate.');}
-      render();return;
+      var hitIndex=-1;
+      for(var i=els().length-1;i>=0;i--){if(hit(els()[i],p)){hitIndex=i;break;}}
+      if(hitIndex>=0){
+        if(e.shiftKey){
+          var next=selectedIndices.slice(),at=next.indexOf(hitIndex);
+          if(at>=0)next.splice(at,1);else next.push(hitIndex);
+          setSelection(next);
+          if(at>=0)return;
+        }else if(selectedIndices.indexOf(hitIndex)<0)setSelection([hitIndex]);
+        pushUndo();drag={kind:'move',last:p};
+        setStatus(selectedIndices.length+' selected — drag to move, drag a corner handle to resize, Ctrl+D duplicate, Delete removes.');
+      }else{
+        if(!e.shiftKey)clearSelection();
+        marquee={x:p.x,y:p.y,x2:p.x,y2:p.y,additive:!!e.shiftKey,base:selectedIndices.slice()};
+        drag={kind:'marquee'};
+        setStatus('Drag a box around items to select them.');
+      }
+      syncButtons();render();return;
     }
     if(tool==='eraser'){
       pushUndo();drag={kind:'erase'};eraseAt(p);return;
@@ -1687,7 +1824,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   function eraseAt(p){
     var before=els().length;
     page().elements=els().filter(function(el){return !hit(el,p);});
-    if(els().length!==before){selected=-1;autosave();render();}
+    if(els().length!==before){clearSelection();autosave();render();}
   }
   canvas.addEventListener('pointermove',function(e){
     var p=toBoard(e);
@@ -1695,13 +1832,21 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     if(!drag)return;
     if(drag.kind==='pan'){view.ox=drag.ox+(e.clientX-drag.sx);view.oy=drag.oy+(e.clientY-drag.sy);render();}
     else if(drag.kind==='laser'){laserTrail.push(p);if(laserTrail.length>40)laserTrail.shift();render();}
-    else if(drag.kind==='move'&&selected>=0){
-      moveElement(els()[selected],p.x-drag.last.x,p.y-drag.last.y);drag.last=p;render();
+    else if(drag.kind==='move'&&selectedIndices.length){
+      var dx=p.x-drag.last.x,dy=p.y-drag.last.y;
+      selectedIndices.forEach(function(i){moveElement(els()[i],dx,dy);});
+      drag.last=p;render();
     }
-    else if(drag.kind==='resize'&&selected>=0){
-      var fx=Math.max(.1,(drag.bw+(p.x-drag.start.x))/drag.bw);
-      var fy=Math.max(.1,(drag.bh+(p.y-drag.start.y))/drag.bh);
-      els()[selected]=clone(drag.orig);scaleElement(els()[selected],drag.ox,drag.oy,fx,fy);render();
+    else if(drag.kind==='resize'&&selectedIndices.length){
+      var fx=Math.max(.1,(drag.bw+drag.dirX*(p.x-drag.start.x))/drag.bw);
+      var fy=Math.max(.1,(drag.bh+drag.dirY*(p.y-drag.start.y))/drag.bh);
+      drag.indices.forEach(function(idx,k){
+        els()[idx]=clone(drag.orig[k]);scaleElement(els()[idx],drag.ox,drag.oy,fx,fy);
+      });
+      render();
+    }
+    else if(drag.kind==='marquee'&&marquee){
+      marquee.x2=p.x;marquee.y2=p.y;render();
     }
     else if(drag.kind==='erase')eraseAt(p);
     else if(drag.kind==='draw'&&draft){draft.points.push(p);render();}
@@ -1710,6 +1855,17 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   function endPointer(){
     if(!drag)return;
     if((drag.kind==='draw'||drag.kind==='shape')&&draft){els().push(draft);draft=null;autosave();}
+    if(drag.kind==='marquee'&&marquee){
+      var mx1=Math.min(marquee.x,marquee.x2),mx2=Math.max(marquee.x,marquee.x2);
+      var my1=Math.min(marquee.y,marquee.y2),my2=Math.max(marquee.y,marquee.y2);
+      var found=marquee.base.slice();
+      els().forEach(function(el,i){
+        var b=bbox(el);
+        if(b.x2>=mx1&&b.x<=mx2&&b.y2>=my1&&b.y<=my2&&found.indexOf(i)<0)found.push(i);
+      });
+      marquee=null;setSelection(found);
+      setStatus(found.length?found.length+' item(s) selected — drag to move, corner to resize.':'Nothing selected.');
+    }
     if(drag.kind==='move'||drag.kind==='erase'||drag.kind==='resize')autosave();
     if(drag.kind==='resize')canvas.style.cursor='default';
     if(drag.kind==='laser'){setTimeout(function(){laserTrail=[];render();},650);}
@@ -1732,25 +1888,27 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   document.getElementById('boardUndo').addEventListener('click',function(){
     if(!undoStack.length)return;
     redoStack.push(JSON.stringify(pages));pages=JSON.parse(undoStack.pop());
-    pageIdx=Math.min(pageIdx,pages.length-1);selected=-1;syncButtons();autosave();render();
+    pageIdx=Math.min(pageIdx,pages.length-1);clearSelection();syncButtons();autosave();render();
   });
   document.getElementById('boardRedo').addEventListener('click',function(){
     if(!redoStack.length)return;
     undoStack.push(JSON.stringify(pages));pages=JSON.parse(redoStack.pop());
-    pageIdx=Math.min(pageIdx,pages.length-1);selected=-1;syncButtons();autosave();render();
+    pageIdx=Math.min(pageIdx,pages.length-1);clearSelection();syncButtons();autosave();render();
   });
   function deleteSelected(){
-    if(selected<0||!els()[selected]){setStatus('Select an item first, then delete it.');return;}
-    pushUndo();els().splice(selected,1);selected=-1;autosave();render();setStatus('Selected item deleted.');
+    if(!selectedIndices.length){setStatus('Select an item first, then delete it.');return;}
+    pushUndo();var count=selectedIndices.length;
+    page().elements=els().filter(function(_,i){return selectedIndices.indexOf(i)<0;});
+    clearSelection();syncButtons();autosave();render();setStatus(count+' selected item(s) deleted.');
   }
   document.getElementById('boardDeleteSel').addEventListener('click',deleteSelected);
   document.getElementById('boardDuplicateSel').addEventListener('click',duplicateSelected);
   document.getElementById('boardClear').addEventListener('click',function(){
     if(!els().length)return;
-    pushUndo();page().elements=[];selected=-1;autosave();render();setStatus('Page '+(pageIdx+1)+' cleared (Undo brings it back).');
+    pushUndo();page().elements=[];clearSelection();autosave();render();setStatus('Page '+(pageIdx+1)+' cleared (Undo brings it back).');
   });
   function gotoPage(i){
-    pageIdx=Math.max(0,Math.min(pages.length-1,i));selected=-1;draft=null;
+    pageIdx=Math.max(0,Math.min(pages.length-1,i));clearSelection();draft=null;
     syncButtons();autosave();render();setStatus('Page '+(pageIdx+1)+' of '+pages.length+'.');
   }
   document.getElementById('boardPrevPage').addEventListener('click',function(){gotoPage(pageIdx-1);});
@@ -1765,10 +1923,21 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     if(pages.length===1){setStatus('This is the only page — clear it instead of deleting.');return;}
     pushUndo();pages.splice(pageIdx,1);gotoPage(Math.min(pageIdx,pages.length-1));
   });
-  document.getElementById('boardTemplate').addEventListener('change',function(e){
-    var chosen=e.target.value;pushUndo();page().template=chosen;syncButtons();autosave();render();
-    setStatus('Template: '+e.target.options[e.target.selectedIndex].text+' (page '+(pageIdx+1)+').');
-  });
+  function setTemplate(chosen){
+    if(!['blank','grid','lined','code','maths'].includes(chosen))chosen='blank';
+    pushUndo();page().template=chosen;
+    if(chosen==='code'&&['#111827','#000000'].includes(color.toLowerCase())){
+      color='#f8fafc';colorInput.value=color;
+      document.querySelectorAll('.board-swatch').forEach(function(b){b.classList.remove('active');});
+    }
+    if(chosen!=='code'&&color.toLowerCase()==='#f8fafc'){
+      color='#111827';colorInput.value=color;
+    }
+    syncButtons();autosave();render();
+    var names={blank:'Blank',grid:'Grid',lined:'Lined',code:'Code lesson',maths:'Maths'};
+    setStatus('Template: '+names[chosen]+' (page '+(pageIdx+1)+')'+(chosen==='code'?' — light ink selected for the dark board.':chosen==='blank'?' — plain white board.':'.'));
+  }
+  document.getElementById('boardTemplate').addEventListener('change',function(e){setTemplate(e.target.value);});
   var stageH=78;
   function setStageH(vh){
     stageH=Math.max(45,Math.min(115,vh));stage.style.height=stageH+'vh';render();
@@ -1825,14 +1994,6 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     w.document.close();
     setStatus('Print view opened — choose “Save as PDF” there for a PDF copy.');
   });
-  ['boardShare','boardShareTop'].forEach(function(id){var shareBtn=document.getElementById(id);
-  if(shareBtn)shareBtn.addEventListener('click',function(){
-    var url=location.origin+location.pathname+'#whiteboard';
-    var msg=document.getElementById('boardShareMsg');
-    function done(){if(msg)msg.textContent='Link copied: '+url+' — share it with your class or colleagues.';}
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){window.prompt('Copy the whiteboard link:',url);});
-    else window.prompt('Copy the whiteboard link:',url);
-  });});
   document.addEventListener('keydown',function(e){
     var tag=(e.target&&e.target.tagName)||'';
     if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.target.isContentEditable)return;
@@ -1850,9 +2011,9 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     if(key==='-'){setZoom(view.scale/1.2);return;}
     if(key==='pageup'){e.preventDefault();gotoPage(pageIdx-1);return;}
     if(key==='pagedown'){e.preventDefault();gotoPage(pageIdx+1);return;}
-    if(selected>=0&&els()[selected]&&key.indexOf('arrow')===0){
+    if(selectedIndices.length&&key.indexOf('arrow')===0){
       e.preventDefault();var step=e.shiftKey?10:2;
-      moveElement(els()[selected],key==='arrowleft'?-step:key==='arrowright'?step:0,key==='arrowup'?-step:key==='arrowdown'?step:0);
+      selectedIndices.forEach(function(i){moveElement(els()[i],key==='arrowleft'?-step:key==='arrowright'?step:0,key==='arrowup'?-step:key==='arrowdown'?step:0);});
       autosave();render();
     }
   });
@@ -1864,7 +2025,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   loadSaved(true);
   syncButtons();render();
   /* exposed for automated checks */
-  window.__teachingBoard={get pages(){return pages;},get pageIdx(){return pageIdx;},get selected(){return selected;},setTool:setTool,render:render,gotoPage:gotoPage,duplicateSelected:duplicateSelected};
+  window.__teachingBoard={get pages(){return pages;},get pageIdx(){return pageIdx;},get selected(){return selected;},get selectedIndices(){return selectedIndices.slice();},get tool(){return tool;},get color(){return color;},setTool:setTool,render:render,gotoPage:gotoPage,duplicateSelected:duplicateSelected,deleteSelected:deleteSelected,setSelection:setSelection,setTemplate:setTemplate,startTextEditor:startTextEditor,commitTextEditor:commitTextEditor,cancelTextEditor:cancelTextEditor};
 })();
 </script>
 </body>
