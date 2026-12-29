@@ -456,5 +456,60 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
  });
 
 </script>
+<style>
+#chatFab{position:fixed;right:20px;bottom:20px;z-index:999;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;font-size:26px;background:linear-gradient(135deg,#2e9bff,#8b5cf6);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+#chatPanel{position:fixed;right:20px;bottom:92px;z-index:999;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 120px));display:none;flex-direction:column;background:#0f1729;border:1px solid #26355c;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#e8edf7;font-family:inherit}
+#chatPanel.open{display:flex}
+#chatHead{padding:14px 16px;background:linear-gradient(135deg,#16264a,#241a4d);display:flex;justify-content:space-between;align-items:center}
+#chatHead b{font-size:15px}#chatHead small{display:block;color:#9fb0cc;font-size:11px}
+#chatClose{background:none;border:none;color:#e8edf7;font-size:20px;cursor:pointer}
+#chatMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:10px 12px;border-radius:14px;font-size:13.5px;line-height:1.5;white-space:pre-wrap}
+.msg.bot{background:#1a2745;align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:#2e9bff;color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg a{color:#7cc4ff}
+#chatChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.chip{background:#16264a;border:1px solid #2e9bff;color:#bcd9ff;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+.chip:hover{background:#2e9bff;color:#fff}
+#chatForm{display:flex;gap:8px;padding:12px;border-top:1px solid #26355c}
+#chatInput{flex:1;background:#0a1120;border:1px solid #26355c;border-radius:10px;color:#e8edf7;padding:10px;font-size:13.5px}
+#chatSend{background:#2e9bff;border:none;color:#fff;border-radius:10px;padding:0 16px;cursor:pointer;font-weight:700}
+.typing{opacity:.75;font-style:italic}
+</style>
+<button id="chatFab" aria-label="Ask about Awais">💬</button>
+<div id="chatPanel" role="dialog" aria-label="Ask about Awais">
+  <div id="chatHead"><div><b>Ask about Awais</b><small>Assistant answering from this portfolio's info</small></div><button id="chatClose" aria-label="Close chat">×</button></div>
+  <div id="chatMsgs"></div>
+  <div id="chatChips"></div>
+  <form id="chatForm"><input id="chatInput" type="text" placeholder="Ask about projects, skills, experience…" autocomplete="off"><button id="chatSend" type="submit">Send</button></form>
+</div>
+<script>
+(function(){
+const KB=[
+ {k:['agent skill','skills repo','19 skills'],a:"His Agent Skills project is a set of 19 reusable, validated skills for AI coding agents — code review, debugging, test writing, security audit, refactoring, performance and more. Each skill is independent, with instructions, references, runnable examples and a validation script. See github.com/AwaisSabit/agent-skills"},
+ {k:['agentic','agent','langchain','langgraph','crewai','autogen','llamaindex','pydanticai'],a:"Agentic AI is a daily focus: he builds one AI agent every day, rotating LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI — agents with real tools, memory/state, tests and runnable demos, tested with mock models and free APIs."},
+ {k:['project','built','portfolio','github','repo'],a:"He has 40+ public projects on GitHub (github.com/AwaisSabit). Highlights: JudgeFlow (Python coding judge, 104 exercises), BoardFlow (collaborative whiteboard), PDFForge (33 PDF tools), ChatFlow (real-time chat), TeachFlow (course platform), Agent Skills (19 agent skills), Lahore House Price Predictor (12,781 real listings), ClinicQueue, ParcelTrack, DemandCast and GradeLens. He builds two projects plus one AI agent daily and pushes at night — the Latest on GitHub section above updates automatically."},
+ {k:['skill','stack','technolog','language','framework'],a:"Core skills: Python, Django, Flask, FastAPI, Streamlit, machine learning (scikit-learn, pandas, NumPy), PostgreSQL/SQLite, REST APIs, and Agentic AI with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI. He also builds reusable Agent Skills for AI coding agents."},
+ {k:['experience','work','job','teach','trainer','instructor','career'],a:"Experience: AI/Python Trainer at Enablers Headquarters, Lahore (May 2026–present); Python, Web, AI/ML Trainer at University of Engineering & Technology, Lahore (Mar 2025–present); Tech & Robotics Trainer at KIPS School (Apr 2025–Nov 2026); Full Stack Python Trainer at Bytex Trainings, remote (Oct 2023–Feb 2025); and Specialist Skills College (Aug 2023–Jul 2024). He has trained hundreds of students in Python, web development and AI."},
+ {k:['education','degree','university','study','bs'],a:"He holds a BS in Computer Science from Superior University, Lahore (graduated 2024)."},
+ {k:['certif','google','credential'],a:"Certifications: Google Certified Educator Level 1 and Level 2, Generative AI for Educators (Gemini), Claude Code 101 (Anthropic), Data Science & Analytics (HP LIFE) and Python Developer (SoloLearn)."},
+ {k:['cv','resume'],a:"You can view his full CV on the CV page of this site, or tap 'Request PDF CV' and he'll email the PDF. Short version: AI Engineer, Python developer and tech instructor in Lahore, 4+ years, hundreds of students trained, 40+ public projects."},
+ {k:['contact','email','reach','hire','linkedin','phone'],a:"Contact: awaissabit@gmail.com • github.com/AwaisSabit • linkedin.com/in/awaissabit • Lahore, Pakistan. For the PDF CV, use the 'Request PDF CV' button on this page."},
+ {k:['who','about','awais','introduce','himself'],a:"Muhammad Awais (Awais Sabit) is an AI Engineer, Python developer and tech instructor in Lahore, Pakistan — 'Build it. Deploy it. Then teach it.' Google Certified Educator, hundreds of students trained, 40+ public GitHub projects, and a daily routine of two projects plus one AI agent."},
+ {k:['hello','hi','hey','salam'],a:"Hello! Ask me about Awais's projects, skills, agentic AI work, experience, education, certifications or how to contact him."}
+];
+const FALLBACK="I answer from this portfolio's info, and I don't have that detail. Try asking about his projects, skills, agentic AI, experience, education or certifications — or email him at awaissabit@gmail.com.";
+function answer(q){q=' '+q.toLowerCase()+' ';let best=null,score=0;KB.forEach(e=>{let s=0;e.k.forEach(k=>{if(q.includes(k))s+=k.length;});if(s>score){score=s;best=e;}});return best?best.a:FALLBACK;}
+const panel=document.getElementById('chatPanel'),msgs=document.getElementById('chatMsgs'),chips=document.getElementById('chatChips');
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function ask(q){add(q,'user');const t=add('Typing…','bot typing');setTimeout(()=>{t.classList.remove('typing');t.textContent=answer(q);msgs.scrollTop=msgs.scrollHeight;},650);}
+['What projects has he built?','Tell me about his agent skills','Experience?','How to contact?'].forEach(q=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=q;b.onclick=()=>ask(q);chips.appendChild(b);});
+let greeted=false;
+document.getElementById('chatFab').onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')&&!greeted){greeted=true;add("Hi! I'm an assistant answering from this portfolio. Ask me about Awais's projects, skills, agentic AI, experience or contact details.",'bot');}};
+document.getElementById('chatClose').onclick=()=>panel.classList.remove('open');
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('chatInput');const q=i.value.trim();if(!q)return;i.value='';ask(q);};
+if(typeof module!=='undefined')module.exports={answer};
+})();
+</script>
 </body>
 </html>
