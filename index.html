@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Awais Sabit — AI Engineer, Python Developer &amp; Tech Instructor</title>
 <meta name="description" content="Awais Sabit — AI Engineer, Python developer and tech instructor in Lahore, Pakistan. Django, Flask, FastAPI, machine learning and AI agents. Build it. Deploy it. Then teach it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0f17;--bg2:#111827;--card:#151d2e;--line:#24314d;--text:#e8edf7;--muted:#9fb0cc;--accent:#38bdf8;--accent2:#a78bfa;--accent3:#34d399}
+:root{--bg:#070b14;--bg2:#0b1220;--card:#0e1626;--line:#1e2c3d;--text:#f6f7f9;--muted:#9fb0cc;--accent:#10b981;--accent2:#22d3ee;--accent3:#34d399}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
@@ -155,6 +158,31 @@ h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 .compiler pre{background:#05070f;color:#a7f3d0;border:1px solid var(--line);border-radius:12px;padding:1rem;min-height:64px;white-space:pre-wrap;word-break:break-word}
 @media(prefers-reduced-motion:reduce){.tilt{transition:none}}
 footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--muted)}
+/* --- Design matched to Sir Awais's 3D portfolio: emerald + deep navy, Sora/Manrope/JetBrains Mono --- */
+body{font-family:Manrope,system-ui,-apple-system,sans-serif}
+h1,h2,h3,nav .logo{font-family:Sora,Manrope,sans-serif;letter-spacing:-.01em}
+.hello,.tag,.latest-meta,.timeline .when{font-family:"JetBrains Mono",monospace}
+.hello{color:var(--accent3)}
+nav{background:linear-gradient(90deg,rgba(7,11,20,.82),rgba(11,18,32,.74),rgba(7,11,20,.82));border-bottom:1px solid rgba(16,185,129,.30)}
+nav .logo:hover{filter:drop-shadow(0 0 10px rgba(16,185,129,.65))}
+nav ul a:after{background:linear-gradient(90deg,var(--accent),var(--accent2));box-shadow:0 0 10px rgba(16,185,129,.8)}
+nav ul a:hover,nav ul a.active{background:rgba(16,185,129,.13);text-shadow:0 0 14px rgba(16,185,129,.75)}
+.hero{background:radial-gradient(900px 500px at 15% 10%,rgba(16,185,129,.15),transparent 60%),radial-gradient(800px 500px at 85% 20%,rgba(34,211,238,.12),transparent 60%),radial-gradient(700px 500px at 50% 100%,rgba(16,185,129,.09),transparent 60%),var(--bg)}
+.btn.primary{background:linear-gradient(90deg,#10b981,#059669);color:#04150e;box-shadow:0 10px 34px rgba(16,185,129,.38)}
+.avatar{border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 8px rgba(16,185,129,.10)}
+.card,.skill,.chart,.stat,.jcard,.vid,.compiler{border-radius:24px}
+.card:hover,.jcard:hover{border-color:rgba(16,185,129,.65);box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 0 1px rgba(16,185,129,.25)}
+.tag{background:rgba(16,185,129,.12);color:#6ee7b7;border-color:rgba(16,185,129,.35)}
+.tag.p{background:rgba(34,211,238,.10);color:#67e8f9;border-color:rgba(34,211,238,.32)}
+.tag.g{background:rgba(52,211,153,.12);color:#6ee7b7;border-color:rgba(52,211,153,.35)}
+.badge{border-radius:12px}.badge:hover{border-color:rgba(16,185,129,.6)}
+.routine{background:linear-gradient(135deg,rgba(16,185,129,.13),rgba(34,211,238,.09));border-radius:24px}
+.run-strip{margin-top:1.6rem;max-width:560px;background:#0b1220;border:1px solid rgba(16,185,129,.35);border-radius:16px;padding:.95rem 1.15rem;font-family:"JetBrains Mono",monospace;font-size:.88rem;color:#a7f3d0;box-shadow:0 16px 40px rgba(0,0,0,.45);text-align:left}
+.run-strip .dots{display:flex;gap:.4rem;margin-bottom:.55rem}
+.run-strip .dots i{width:11px;height:11px;border-radius:50%;display:block}
+.run-strip b{color:#fff}
+@media(max-width:820px){.run-strip{margin-left:auto;margin-right:auto}}
+
 </style>
 </head>
 <body>
@@ -190,6 +218,10 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <div class="btns">
         <a class="btn primary" href="#projects">See my projects</a>
         <a class="btn ghost" href="https://github.com/AwaisSabit" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+      <div class="run-strip" aria-label="How I work, in one run">
+        <span class="dots" aria-hidden="true"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
+        $ <b>build</b> → <b>deploy</b> → <b>teach</b> &nbsp;·&nbsp; two projects + one AI agent, every day
       </div>
     </div>
     <div>
@@ -756,12 +788,12 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       var globe=new THREE.Group();group.add(globe);
       var outer=new THREE.Mesh(
         new THREE.IcosahedronGeometry(2.35,2),
-        new THREE.MeshBasicMaterial({color:0x38bdf8,wireframe:true,transparent:true,opacity:.16})
+        new THREE.MeshBasicMaterial({color:0x10b981,wireframe:true,transparent:true,opacity:.30})
       );
       globe.add(outer);
       var inner=new THREE.Mesh(
         new THREE.IcosahedronGeometry(1.72,1),
-        new THREE.MeshBasicMaterial({color:0xa78bfa,wireframe:true,transparent:true,opacity:.13})
+        new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.16})
       );
       globe.add(inner);
       // Soft solid core so the structure reads as depth, not clutter.
@@ -772,7 +804,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       globe.add(core);
       // Nodes on the globe surface.
       var nodeGeo=new THREE.BufferGeometry(),nodePos=[],nodeCols=[];
-      var palette=[new THREE.Color(0x38bdf8),new THREE.Color(0xa78bfa),new THREE.Color(0x34d399)];
+      var palette=[new THREE.Color(0x10b981),new THREE.Color(0x22d3ee),new THREE.Color(0x34d399)];
       var nodeCount=innerWidth<720?90:150;
       for(var n=0;n<nodeCount;n++){
         var phi=Math.acos(1-2*(n+.5)/nodeCount),theta=Math.PI*(1+Math.sqrt(5))*n,r=2.35;
@@ -784,7 +816,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       var nodes=new THREE.Points(nodeGeo,new THREE.PointsMaterial({size:.055,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
       globe.add(nodes);
       // Two fine orbit rings, tilted like a professional network globe.
-      [[3.05,0x38bdf8,.30,1.15,.35],[3.35,0x34d399,.18,1.35,-.25]].forEach(function(ring){
+      [[3.05,0x10b981,.32,1.15,.35],[3.35,0x22d3ee,.18,1.35,-.25]].forEach(function(ring){
         var orbit=new THREE.Mesh(
           new THREE.TorusGeometry(ring[0],.008,8,160),
           new THREE.MeshBasicMaterial({color:ring[1],transparent:true,opacity:ring[2]})
