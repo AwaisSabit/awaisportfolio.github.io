@@ -393,6 +393,41 @@ nav ul li.nav-cta-try{margin-left:1.25rem}
 nav ul a.nav-try,nav ul a.nav-board{padding:.55rem 1.05rem}
 @media(max-width:1240px){nav ul{gap:.32rem}nav ul li.nav-cta{margin-left:.45rem}nav ul li.nav-cta-try{margin-left:.8rem}nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .78rem}}
 @media(max-width:1080px){nav ul{gap:.35rem}nav ul li.nav-cta,nav ul li.nav-cta-try{margin-left:0;margin-top:.45rem}nav ul a.nav-try,nav ul a.nav-board{padding:.65rem 1rem}}
+
+/* --- Whiteboard at 80% look on 100% zoom (section only) --- */
+#whiteboard{padding:4rem 1rem}
+#whiteboard h2{font-size:clamp(1.44rem,3.2vw,2rem);margin-bottom:.48rem}
+#whiteboard .sub{font-size:.88rem;max-width:640px;margin-bottom:1.6rem}
+#whiteboard .board-wrap{border-radius:19px}
+#whiteboard .board-tools{gap:.4rem;padding:.68rem .8rem}
+#whiteboard .board-tools .board-group{gap:.36rem}
+#whiteboard .board-group-label{font-size:.55rem;margin-right:.12rem}
+#whiteboard .board-btn{font-size:.7rem;padding:.4rem .64rem;border-radius:10px}
+#whiteboard .board-btn.small{font-size:.67rem;padding:.34rem .5rem}
+#whiteboard .board-btn kbd{font-size:.54rem;border-radius:4px;padding:.04rem .26rem;margin-left:.2rem}
+#whiteboard .board-btn .tool-T{font-size:.84rem}
+#whiteboard .board-swatch{width:22px;height:22px}
+#whiteboard .board-tools label{font-size:.68rem;gap:.36rem}
+#whiteboard .board-tools input[type="color"]{width:29px;height:24px;border-radius:7px}
+#whiteboard .board-tools input[type="range"]{width:77px}
+#whiteboard .board-tools select{font-size:.69rem;padding:.36rem .44rem;border-radius:8px}
+#whiteboard .board-stage{height:64vh;min-height:430px}
+#whiteboard .board-wrap:fullscreen{padding:.48rem}
+#whiteboard .board-wrap:fullscreen .board-stage{height:calc(100vh - 168px)!important}
+#whiteboard .board-status{gap:.64rem;padding:.52rem .8rem;font-size:.7rem}
+#whiteboard .board-keys{font-size:.61rem}
+#whiteboard .board-code-panel{margin-top:.64rem;border-radius:13px}
+#whiteboard .board-code-head{gap:.44rem;padding:.52rem .64rem;font-size:.8rem}
+#whiteboard .board-code-langs{gap:.32rem}
+#whiteboard .board-code-edit{grid-template-columns:42px 1fr;min-height:176px}
+#whiteboard .board-code-lines{padding:.64rem .44rem;font-size:10.5px}
+#whiteboard #boardCode{min-height:176px;padding:.64rem;font-size:11.2px}
+#whiteboard .board-code-out{padding:.64rem;min-height:58px;max-height:176px;font-size:10.5px}
+#whiteboard .inline-input-row{gap:.44rem;margin-top:.52rem;padding:.56rem .64rem;border-radius:11px;font-size:.7rem}
+#whiteboard .inline-input-row input{flex-basis:144px;padding:.44rem .56rem;border-radius:8px}
+#whiteboard .inline-input-row button{padding:.44rem .8rem}
+#whiteboard .board-text-editor{min-width:176px;min-height:52px;padding:.36rem .44rem;border-radius:8px}
+@media(max-width:640px){#whiteboard{padding:3.2rem .8rem}#whiteboard .board-stage{height:56vh;min-height:380px}#whiteboard .board-btn.small{font-size:.72rem;padding:.42rem .55rem}#whiteboard .board-swatch{width:26px;height:26px}}
 </style>
 </head>
 <body>
