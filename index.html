@@ -355,6 +355,23 @@ nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .8rem}
 .board-wrap:fullscreen .board-stage{height:calc(100vh - 210px)!important;min-height:0}
 @media(max-width:640px){.board-stage{height:68vh;min-height:440px}.board-keys{display:none}}
 @media(prefers-reduced-motion:reduce){.board-btn{transition:none}}
+.board-text-editor{color:#111827!important;background:rgba(255,255,255,.98)!important;caret-color:#111827}
+.board-text-editor.sticky-editor{color:#1f2937!important;background:#fde68a!important;caret-color:#1f2937}
+.board-text-editor.code-editor{color:#f8fafc!important;background:rgba(15,23,42,.98)!important;border-color:#34d399;caret-color:#f8fafc}
+.board-text-editor.code-editor::placeholder{color:#94a3b8}
+.board-btn kbd{font-family:"JetBrains Mono",monospace;font-size:.68rem;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-bottom-width:2px;border-radius:5px;padding:.05rem .32rem;margin-left:.25rem}
+.board-btn.active kbd{background:rgba(0,0,0,.16);border-color:rgba(0,0,0,.3)}
+.board-code-panel{margin-top:.8rem;border:1px solid rgba(52,211,153,.45);border-radius:16px;overflow:hidden;background:#0b1220;color:#e5e7eb}
+.board-code-panel[hidden]{display:none}
+.board-code-head{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;justify-content:space-between;padding:.65rem .8rem;background:rgba(52,211,153,.10);border-bottom:1px solid rgba(148,163,184,.25)}
+.board-code-head b{font-family:"JetBrains Mono",monospace}
+.board-code-langs{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.board-code-langs button[aria-pressed="true"]{background:#10b981;color:#04150e}
+.board-code-edit{display:grid;grid-template-columns:52px 1fr;min-height:220px;background:#0f172a}
+.board-code-lines{padding:.8rem .55rem;text-align:right;font:13px/1.55 "JetBrains Mono",monospace;color:#64748b;background:rgba(255,255,255,.03);overflow:hidden;white-space:pre;user-select:none}
+#boardCode{width:100%;min-height:220px;resize:vertical;border:0;outline:none;padding:.8rem;background:transparent;color:#f8fafc;caret-color:#34d399;font:14px/1.55 "JetBrains Mono",monospace;tab-size:4}
+.board-code-out{margin:0;padding:.8rem;min-height:72px;max-height:220px;overflow:auto;background:#020617;color:#a7f3d0;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;border-top:1px solid rgba(148,163,184,.25)}
+.board-stage.drag-over{outline:3px dashed #10b981;outline-offset:-8px}
 </style>
 </head>
 <body>
@@ -780,19 +797,19 @@ console.log("5! =", factorial(5));
       <div class="board-tools" role="toolbar" aria-label="Drawing and selection tools">
         <span class="board-group-label">Tools</span>
         <div class="board-group">
-          <button class="board-btn small" type="button" data-tool="select" aria-pressed="false" title="Select / move / resize (V) — drag corner handle to resize">↖ Select</button>
-          <button class="board-btn small active" type="button" data-tool="pen" aria-pressed="true" title="Pen (P)">✏️ Pen</button>
-          <button class="board-btn small" type="button" data-tool="highlighter" aria-pressed="false" title="Highlighter (H)">🖍 Highlight</button>
-          <button class="board-btn small" type="button" data-tool="line" aria-pressed="false" title="Line (L)">╱ Line</button>
-          <button class="board-btn small" type="button" data-tool="arrow" aria-pressed="false" title="Arrow (A)">➔ Arrow</button>
-          <button class="board-btn small" type="button" data-tool="rect" aria-pressed="false" title="Rectangle (R)">▭ Rect</button>
-          <button class="board-btn small" type="button" data-tool="circle" aria-pressed="false" title="Circle (C)">○ Circle</button>
-          <button class="board-btn small" type="button" data-tool="triangle" aria-pressed="false" title="Triangle (G)">△ Triangle</button>
-          <button class="board-btn small" type="button" data-tool="diamond" aria-pressed="false" title="Diamond (D)">◇ Diamond</button>
-          <button class="board-btn small" type="button" data-tool="text" aria-pressed="false" title="Text (T)"><span class="tool-T">T</span> Text</button>
-          <button class="board-btn small" type="button" data-tool="sticky" aria-pressed="false" title="Sticky note (N)">🗒 Sticky</button>
-          <button class="board-btn small" type="button" data-tool="eraser" aria-pressed="false" title="Eraser — tap an item to remove it (E)">🧽 Eraser</button>
-          <button class="board-btn small" type="button" data-tool="laser" aria-pressed="false" title="Laser pointer (X)">🔴 Laser</button>
+          <button class="board-btn small" type="button" data-tool="select" aria-pressed="false" title="Select / move / resize (V) — drag corner handle to resize">↖ Select <kbd>V</kbd></button>
+          <button class="board-btn small active" type="button" data-tool="pen" aria-pressed="true" title="Pen (P)">✏️ Pen <kbd>P</kbd></button>
+          <button class="board-btn small" type="button" data-tool="highlighter" aria-pressed="false" title="Highlighter (H)">🖍 Highlight <kbd>H</kbd></button>
+          <button class="board-btn small" type="button" data-tool="line" aria-pressed="false" title="Line (L)">╱ Line <kbd>L</kbd></button>
+          <button class="board-btn small" type="button" data-tool="arrow" aria-pressed="false" title="Arrow (A)">➔ Arrow <kbd>A</kbd></button>
+          <button class="board-btn small" type="button" data-tool="rect" aria-pressed="false" title="Rectangle (R)">▭ Rect <kbd>R</kbd></button>
+          <button class="board-btn small" type="button" data-tool="circle" aria-pressed="false" title="Circle (C)">○ Circle <kbd>C</kbd></button>
+          <button class="board-btn small" type="button" data-tool="triangle" aria-pressed="false" title="Triangle (G)">△ Triangle <kbd>G</kbd></button>
+          <button class="board-btn small" type="button" data-tool="diamond" aria-pressed="false" title="Diamond (D)">◇ Diamond <kbd>D</kbd></button>
+          <button class="board-btn small" type="button" data-tool="text" aria-pressed="false" title="Text (T)"><span class="tool-T">T</span> Text <kbd>T</kbd></button>
+          <button class="board-btn small" type="button" data-tool="sticky" aria-pressed="false" title="Sticky note (N)">🗒 Sticky <kbd>N</kbd></button>
+          <button class="board-btn small" type="button" data-tool="eraser" aria-pressed="false" title="Eraser — tap an item to remove it (E)">🧽 Eraser <kbd>E</kbd></button>
+          <button class="board-btn small" type="button" data-tool="laser" aria-pressed="false" title="Laser pointer (X)">🔴 Laser <kbd>X</kbd></button>
           <button class="board-btn small" type="button" data-tool="pan" aria-pressed="false" title="Pan / move board view (Space-drag or middle mouse too)">✋ Pan</button>
         </div>
       </div>
@@ -860,9 +877,25 @@ console.log("5! =", factorial(5));
         </div>
       </div>
       <div class="board-stage" id="boardStage"><canvas id="boardCanvas" aria-label="Teaching whiteboard — draw with mouse, touch or stylus"></canvas></div>
+      <div class="board-code-panel" id="boardCodePanel" hidden>
+        <div class="board-code-head">
+          <b>💻 Code lesson — write &amp; run real code</b>
+          <div class="board-code-langs" role="group" aria-label="Code language">
+            <button class="board-btn small active" type="button" id="boardCodePy" aria-pressed="true">Python</button>
+            <button class="board-btn small" type="button" id="boardCodeJs" aria-pressed="false">JavaScript</button>
+            <button class="board-btn small" type="button" id="boardCodeRun">▶ Run code</button>
+            <button class="board-btn small" type="button" id="boardCodeClear">Clear output</button>
+          </div>
+        </div>
+        <div class="board-code-edit"><div class="board-code-lines" id="boardCodeLines" aria-hidden="true">1</div><textarea id="boardCode" spellcheck="false" aria-label="Code lesson editor">name = input("Enter your name: ")
+print("Assalam-o-Alaikum,", name)
+for i in range(1, 4):
+    print(i, i * i)</textarea></div>
+        <pre class="board-code-out" id="boardCodeOut" aria-live="polite">Output will appear here. Python first run can take a few seconds while it loads.</pre>
+      </div>
       <div class="board-status">
         <span id="boardStatus" aria-live="polite">Ready — pick a tool and teach. Board autosaves on this device.</span>
-        <span class="board-keys">Keys: V select · P pen · H highlight · L line · A arrow · R rect · C circle · G triangle · D diamond · T text · N sticky · E eraser · X laser · Ctrl+D duplicate · Ctrl+Z undo · Del delete · +/− zoom · PgUp/PgDn pages</span>
+        <span class="board-keys">Keys: V select · P pen · H highlight · L line · A arrow · R rect · C circle · G triangle · D diamond · T text · N sticky · E eraser · X laser · Ctrl+A select all · Ctrl+D duplicate · Ctrl+Z undo · Ctrl+Y redo · Esc deselect · Del delete · +/− zoom · PgUp/PgDn pages · Paste or drop an image onto the board</span>
       </div>
     </div>
   </div>
@@ -1457,6 +1490,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     if(gb){var gridOn=page().template==='grid';gb.classList.toggle('active',gridOn);gb.setAttribute('aria-pressed',String(gridOn));}
     var si=document.getElementById('boardSelInfo');
     if(si)si.textContent=selectedIndices.length?(selectedIndices.length+' selected — drag to move, corner to resize'):'Nothing selected';
+    var cp=document.getElementById('boardCodePanel');if(cp)cp.hidden=page().template!=='code';
     var dup=document.getElementById('boardDuplicateSel'),del=document.getElementById('boardDeleteSel');
     if(dup)dup.disabled=!selectedIndices.length; if(del)del.disabled=!selectedIndices.length;
   }
@@ -1704,7 +1738,8 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     var size=existing?(existing.size||(kind==='sticky'?18:28)):Number(textSizeInput?textSizeInput.value:28);
     if(kind==='sticky'&&!existing)size=Math.min(size,24);
     var ta=document.createElement('textarea');
-    ta.className='board-text-editor'+(kind==='sticky'?' sticky-editor':'');
+    var isCode=page().template==='code';
+    ta.className='board-text-editor'+(kind==='sticky'?' sticky-editor':isCode?' code-editor':'');
     ta.setAttribute('aria-label',kind==='sticky'?'Sticky note text':'Board text');
     ta.placeholder=kind==='sticky'?'Write sticky note…':'Type here…';
     var origin=existing?{x:existing.x,y:kind==='sticky'?existing.y:existing.y-size}:p;
@@ -1713,10 +1748,12 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     ta.style.fontSize=Math.max(14,size*view.scale)+'px';
     if(existing&&kind==='sticky'){ta.style.width=(existing.w*view.scale)+'px';ta.style.height=(existing.h*view.scale)+'px';}
     else{ta.style.width=Math.min(420,Math.max(240,stage.clientWidth-pos.x-12))+'px';ta.style.height='96px';}
-    if(kind==='text')ta.style.color=existing?existing.color:color;
+    var requested=existing?existing.color:color;
+    var editorColor=kind==='sticky'?'#1f2937':isCode?((!requested||['#111827','#000000','#ffffff','#f8fafc','#fefce8'].includes(String(requested).toLowerCase()))?'#f8fafc':requested):((!requested||['#ffffff','#f8fafc','#fefce8'].includes(String(requested).toLowerCase()))?'#111827':requested);
+    ta.style.color=editorColor;ta.style.background=kind==='sticky'?'#fde68a':isCode?'rgba(15,23,42,.98)':'rgba(255,255,255,.98)';ta.style.caretColor=editorColor;
     ta.value=existing?existing.text:'';
     stage.appendChild(ta);
-    textEditor={el:ta,kind:kind,index:existing?existingIndex:-1,origin:origin,size:size};
+    textEditor={el:ta,kind:kind,index:existing?existingIndex:-1,origin:origin,size:size,color:editorColor};
     ta.addEventListener('keydown',function(ev){
       ev.stopPropagation();
       if(ev.key==='Escape'){ev.preventDefault();cancelTextEditor();}
@@ -1743,13 +1780,13 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     }
     pushUndo();
     if(ed.index>=0&&els()[ed.index]){
-      els()[ed.index].text=text;els()[ed.index].size=ed.size;
+      els()[ed.index].text=text;els()[ed.index].size=ed.size;if(ed.kind==='text')els()[ed.index].color=ed.color;
       setSelection([ed.index]);setStatus('Text updated.');
     }else if(ed.kind==='sticky'){
       els().push({type:'sticky',x:ed.origin.x,y:ed.origin.y,w:230,h:160,text:text,bg:'#fde68a',size:ed.size});
       setSelection([els().length-1]);setStatus('Sticky note added — Select tool moves or resizes it.');
     }else{
-      els().push({type:'text',x:ed.origin.x,y:ed.origin.y+ed.size,text:text,color:color,size:ed.size});
+      els().push({type:'text',x:ed.origin.x,y:ed.origin.y+ed.size,text:text,color:ed.color,size:ed.size});
       setSelection([els().length-1]);setStatus('Text added — Select tool moves or resizes it.');
     }
     autosave();render();
@@ -1954,8 +1991,17 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     autosave();setStatus('Board saved in this browser — '+pages.length+' page(s). It will reload here next visit.');
   });
   document.getElementById('boardLoad').addEventListener('click',function(){loadSaved(false);});
-  document.getElementById('boardImageInput').addEventListener('change',function(e){
-    var file=e.target.files&&e.target.files[0];if(!file)return;
+  var imageInput=document.getElementById('boardImageInput');
+  var wasFullscreenBeforeImage=false;
+  function restoreFullscreenAfterImage(){
+    if(wasFullscreenBeforeImage&&!document.fullscreenElement&&wrapEl.requestFullscreen){
+      var req=wrapEl.requestFullscreen();
+      if(req&&req.catch)req.catch(function(){setStatus('Image added. Your browser left fullscreen for the file picker — press Fullscreen to return.');});
+    }
+    wasFullscreenBeforeImage=false;
+  }
+  function addImageFile(file,source){
+    if(!file||!/^image\//.test(file.type||'')){setStatus('That was not an image file.');restoreFullscreenAfterImage();return false;}
     var reader=new FileReader();
     reader.onload=function(){
       var img=new Image();
@@ -1964,11 +2010,42 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
         var maxW=520,scale=Math.min(1,maxW/img.naturalWidth);
         var rect=canvas.getBoundingClientRect();
         els().push({type:'image',src:reader.result,x:(rect.width/view.scale)/2-(img.naturalWidth*scale)/2,y:60,w:img.naturalWidth*scale,h:img.naturalHeight*scale});
-        imageCache[reader.result]=img;autosave();render();setStatus('Image added — use Select to move it.');
+        imageCache[reader.result]=img;setSelection([els().length-1]);autosave();render();
+        setStatus('Image added'+(source?' ('+source+')':'')+' — Select tool moves or resizes it.');
+        restoreFullscreenAfterImage();
       };
+      img.onerror=function(){setStatus('Could not read that image.');restoreFullscreenAfterImage();};
       img.src=reader.result;
     };
-    reader.readAsDataURL(file);e.target.value='';
+    reader.onerror=function(){setStatus('Could not read that image.');restoreFullscreenAfterImage();};
+    reader.readAsDataURL(file);
+    return true;
+  }
+  var imageLabel=document.querySelector('label[for="boardImageInput"]');
+  if(imageLabel)imageLabel.addEventListener('click',function(){wasFullscreenBeforeImage=!!document.fullscreenElement;});
+  imageInput.addEventListener('click',function(){wasFullscreenBeforeImage=!!document.fullscreenElement;});
+  imageInput.addEventListener('change',function(e){
+    var file=e.target.files&&e.target.files[0];
+    e.target.value='';
+    if(file)addImageFile(file,'file picker');else restoreFullscreenAfterImage();
+  });
+  imageInput.addEventListener('cancel',function(){restoreFullscreenAfterImage();});
+  document.addEventListener('paste',function(e){
+    var board=document.getElementById('whiteboard'),r=board.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight)return;
+    var items=(e.clipboardData&&e.clipboardData.items)||[];
+    for(var i=0;i<items.length;i++){
+      if(items[i].type&&items[i].type.indexOf('image/')===0){
+        e.preventDefault();wasFullscreenBeforeImage=!!document.fullscreenElement;
+        addImageFile(items[i].getAsFile(),'pasted');return;
+      }
+    }
+  });
+  ['dragenter','dragover'].forEach(function(ev){stage.addEventListener(ev,function(e){e.preventDefault();stage.classList.add('drag-over');});});
+  ['dragleave','drop'].forEach(function(ev){stage.addEventListener(ev,function(e){e.preventDefault();stage.classList.remove('drag-over');});});
+  stage.addEventListener('drop',function(e){
+    var file=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];
+    if(file){wasFullscreenBeforeImage=!!document.fullscreenElement;addImageFile(file,'dropped');}
   });
   function exportCanvas(){
     var rect=canvas.getBoundingClientRect();
@@ -2001,8 +2078,11 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     var r=board.getBoundingClientRect();
     if(r.bottom<0||r.top>window.innerHeight)return;
     var key=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&key==='a'){e.preventDefault();setTool('select');setSelection(els().map(function(_,i){return i;}));setStatus(els().length+' item(s) selected (Ctrl+A).');return;}
     if((e.ctrlKey||e.metaKey)&&key==='d'){e.preventDefault();duplicateSelected();return;}
+    if((e.ctrlKey||e.metaKey)&&key==='y'){e.preventDefault();document.getElementById('boardRedo').click();return;}
     if((e.ctrlKey||e.metaKey)&&key==='z'){e.preventDefault();document.getElementById(e.shiftKey?'boardRedo':'boardUndo').click();return;}
+    if(key==='escape'){clearSelection();syncButtons();render();setStatus('Selection cleared.');return;}
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     var map={v:'select',p:'pen',h:'highlighter',l:'line',a:'arrow',r:'rect',c:'circle',g:'triangle',d:'diamond',t:'text',n:'sticky',e:'eraser',x:'laser'};
     if(map[key]){setTool(map[key]);return;}
@@ -2017,6 +2097,92 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       autosave();render();
     }
   });
+
+  /* ===== Code lesson: real runnable code page ===== */
+  var boardCode=document.getElementById('boardCode'),boardCodeOut=document.getElementById('boardCodeOut'),
+      boardCodeLines=document.getElementById('boardCodeLines'),boardCodeLang='python';
+  var boardSamples={
+    python:'name = input("Enter your name: ")\nprint("Assalam-o-Alaikum,", name)\nfor i in range(1, 4):\n    print(i, i * i)',
+    javascript:'const name = input("Enter your name: ");\nconsole.log("Assalam-o-Alaikum,", name);\nfor (let i = 1; i <= 3; i++) console.log(i, i * i);'
+  };
+  function syncBoardCodeLines(){
+    if(!boardCode||!boardCodeLines)return;
+    var n=boardCode.value.split('\n').length,txt=[];
+    for(var i=1;i<=n;i++)txt.push(i);
+    boardCodeLines.textContent=txt.join('\n');
+    boardCodeLines.scrollTop=boardCode.scrollTop;
+  }
+  function setBoardCodeLang(lang){
+    if(boardCode&&boardCode.value.trim()===boardSamples[boardCodeLang].trim())boardCode.value=boardSamples[lang];
+    boardCodeLang=lang;
+    var py=document.getElementById('boardCodePy'),js=document.getElementById('boardCodeJs');
+    if(py){py.classList.toggle('active',lang==='python');py.setAttribute('aria-pressed',String(lang==='python'));}
+    if(js){js.classList.toggle('active',lang==='javascript');js.setAttribute('aria-pressed',String(lang==='javascript'));}
+    syncBoardCodeLines();
+    if(boardCodeOut)boardCodeOut.textContent=lang==='python'?'Python ready — press Run code. First Python run can take a few seconds while it loads.':'JavaScript ready — press Run code.';
+  }
+  if(boardCode){
+    boardCode.addEventListener('input',syncBoardCodeLines);
+    boardCode.addEventListener('scroll',syncBoardCodeLines);
+    boardCode.addEventListener('keydown',function(e){
+      e.stopPropagation();
+      if(e.key==='Tab'){e.preventDefault();var a=boardCode.selectionStart;boardCode.setRangeText('    ',a,boardCode.selectionEnd,'end');syncBoardCodeLines();}
+      if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runBoardCode();}
+    });
+    document.getElementById('boardCodePy').addEventListener('click',function(){setBoardCodeLang('python');});
+    document.getElementById('boardCodeJs').addEventListener('click',function(){setBoardCodeLang('javascript');});
+    document.getElementById('boardCodeClear').addEventListener('click',function(){boardCodeOut.textContent='Output cleared.';});
+    document.getElementById('boardCodeRun').addEventListener('click',runBoardCode);
+    syncBoardCodeLines();
+  }
+  async function runBoardCode(){
+    if(!boardCode||!boardCodeOut)return;
+    var runBtn=document.getElementById('boardCodeRun');runBtn.disabled=true;
+    var lines=[];
+    function show(){boardCodeOut.textContent=lines.length?lines.join('\n'):'Running…';}
+    function fmt(v){if(typeof v==='string')return v;if(v===undefined)return 'undefined';if(v===null)return 'null';try{var j=JSON.stringify(v);return j===undefined?String(v):j;}catch(e){return String(v);}}
+    function boardInput(promptText){
+      var val=window.prompt(promptText||'');if(val===null)val='';
+      lines.push((promptText||'')+val);show();return val;
+    }
+    try{
+      if(boardCodeLang==='javascript'){
+        show();
+        var log=function(){lines.push(Array.prototype.map.call(arguments,fmt).join(' '));show();};
+        var fakeConsole={log:log,info:log,warn:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));},error:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));}};
+        var fn=new Function('console','print','input','"use strict";return (async function(){'+boardCode.value+'\n})();');
+        var result=await fn(fakeConsole,log,boardInput);
+        if(result!==undefined)lines.push(fmt(result));
+        boardCodeOut.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try console.log(...))';
+      }else{
+        if(!window.__boardPyodide){
+          boardCodeOut.textContent='⏳ Loading Python… first run takes a few seconds, please wait.';
+          if(!window.__boardPyodideLoading){
+            window.__boardPyodideLoading=new Promise(function(res,rej){
+              if(window.loadPyodide)return res();
+              var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';
+              sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);
+            }).then(function(){return window.loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});});
+          }
+          window.__boardPyodide=await window.__boardPyodideLoading;
+        }
+        var py=window.__boardPyodide;show();
+        py.setStdout({batched:function(t){lines.push(t);show();}});
+        py.setStderr({batched:function(t){lines.push(t);show();}});
+        window.__boardPyInput=boardInput;
+        await py.runPythonAsync('import builtins, js\ndef _board_input(prompt=""):\n    _v = js.window.__boardPyInput(str(prompt))\n    return "" if _v is None else str(_v)\nbuiltins.input = _board_input\n');
+        await py.runPythonAsync(boardCode.value);
+        boardCodeOut.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try print(...))';
+      }
+    }catch(e){
+      var msg=String((e&&e.message)||e),parts=msg.split('\n').filter(function(l){return l.trim();});
+      lines.push('⚠ '+(parts.length?parts[parts.length-1].trim():msg));
+      lines.push('Check your code and press Run code again.');
+      boardCodeOut.textContent=lines.join('\n');
+      if(boardCodeLang==='python'&&!window.__boardPyodide)window.__boardPyodideLoading=null;
+    }
+    runBtn.disabled=false;
+  }
   var resizeTimer=null;
   window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(render,150);});
   if('IntersectionObserver' in window){
@@ -2025,7 +2191,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   loadSaved(true);
   syncButtons();render();
   /* exposed for automated checks */
-  window.__teachingBoard={get pages(){return pages;},get pageIdx(){return pageIdx;},get selected(){return selected;},get selectedIndices(){return selectedIndices.slice();},get tool(){return tool;},get color(){return color;},setTool:setTool,render:render,gotoPage:gotoPage,duplicateSelected:duplicateSelected,deleteSelected:deleteSelected,setSelection:setSelection,setTemplate:setTemplate,startTextEditor:startTextEditor,commitTextEditor:commitTextEditor,cancelTextEditor:cancelTextEditor};
+  window.__teachingBoard={get pages(){return pages;},get pageIdx(){return pageIdx;},get selected(){return selected;},get selectedIndices(){return selectedIndices.slice();},get tool(){return tool;},get color(){return color;},setTool:setTool,render:render,gotoPage:gotoPage,duplicateSelected:duplicateSelected,deleteSelected:deleteSelected,setSelection:setSelection,setTemplate:setTemplate,startTextEditor:startTextEditor,commitTextEditor:commitTextEditor,cancelTextEditor:cancelTextEditor,runBoardCode:runBoardCode,setBoardCodeLang:setBoardCodeLang,addImageFile:addImageFile,restoreFullscreenAfterImage:restoreFullscreenAfterImage,get wasFullscreenBeforeImage(){return wasFullscreenBeforeImage;},set wasFullscreenBeforeImage(v){wasFullscreenBeforeImage=!!v;}};
 })();
 </script>
 </body>
