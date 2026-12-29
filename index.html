@@ -217,6 +217,65 @@ nav ul a{padding:.42rem .55rem;font-size:.92rem;white-space:nowrap}
 #hiwAgain{background:none;border:0;color:#34d399;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
 #hiwCursor{position:absolute;width:26px;height:26px;left:60%;top:70%;opacity:0;pointer-events:none;z-index:5;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5));transition:left 1.1s cubic-bezier(.3,.7,.3,1),top 1.1s cubic-bezier(.3,.7,.3,1),opacity .3s,transform .15s}
 @media(prefers-reduced-motion:reduce){#hiwCursor{display:none}}
+
+/* --- Complete skill set UI, highlighted Try button, JS runner, whiteboard --- */
+nav ul a.nav-try{background:linear-gradient(90deg,#10b981,#22d3ee);color:#04150e;font-weight:800;padding:.5rem .95rem;box-shadow:0 6px 22px rgba(16,185,129,.45);animation:tryPulse 2.6s ease-in-out infinite}
+nav ul a.nav-try:after{display:none}
+nav ul a.nav-try:hover,nav ul a.nav-try.active{color:#04150e;background:linear-gradient(90deg,#34d399,#67e8f9);text-shadow:none;transform:translateY(-2px) scale(1.05)}
+@keyframes tryPulse{0%,100%{box-shadow:0 6px 22px rgba(16,185,129,.40)}50%{box-shadow:0 6px 30px rgba(34,211,238,.65)}}
+@media(max-width:860px){nav ul a.nav-try{text-align:center;margin-top:.35rem}}
+@media(prefers-reduced-motion:reduce){nav ul a.nav-try{animation:none}}
+.skillset{position:relative;overflow:hidden}
+.skillset:before{content:'';position:absolute;inset:0;background:radial-gradient(520px 240px at 8% 0%,rgba(16,185,129,.16),transparent 60%),radial-gradient(520px 240px at 92% 100%,rgba(34,211,238,.13),transparent 60%);pointer-events:none}
+.skillset>*{position:relative}
+.skillset-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-bottom:1.4rem}
+.skillset-head .sub{margin-bottom:0}
+.skillset-note{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:#6ee7b7;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.10);padding:.45rem .8rem;border-radius:999px;white-space:nowrap}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.15rem}
+@media(max-width:400px){.skill-grid{grid-template-columns:1fr}}
+.skill-card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:1.35rem;overflow:hidden;opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease,border-color .25s,box-shadow .25s}
+.skill-card:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1,#10b981),var(--c2,#22d3ee))}
+.skillset.in .skill-card{opacity:1;transform:none}
+.skillset.in .skill-card:nth-child(2){transition-delay:.07s}.skillset.in .skill-card:nth-child(3){transition-delay:.14s}
+.skillset.in .skill-card:nth-child(4){transition-delay:.21s}.skillset.in .skill-card:nth-child(5){transition-delay:.28s}
+.skillset.in .skill-card:nth-child(6){transition-delay:.35s}
+.skill-card:hover{border-color:rgba(16,185,129,.65);box-shadow:0 18px 42px rgba(0,0,0,.48),0 0 0 1px rgba(16,185,129,.22);transform:translateY(-5px)}
+.skill-top{display:flex;align-items:center;gap:.85rem;margin-bottom:.55rem}
+.skill-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;font-size:1.35rem;border-radius:14px;background:linear-gradient(135deg,var(--c1,#10b981),var(--c2,#22d3ee));box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.skill-card h3{font-size:1.08rem;line-height:1.25}
+.skill-card .skill-desc{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+.focus-row{display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.focus-row b{color:#6ee7b7}
+.focus-track{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:1.05rem}
+.focus-fill{height:100%;width:var(--w,80%);border-radius:999px;background:linear-gradient(90deg,var(--c1,#10b981),var(--c2,#22d3ee));transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+.skillset.in .focus-fill{transform:scaleX(1)}
+.skill-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.skill-chip{padding:.38rem .75rem;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-weight:650;font-size:.86rem;transition:transform .2s,border-color .2s,background .2s,color .2s;cursor:default}
+.skill-chip:hover{transform:translateY(-2px) scale(1.04);border-color:rgba(52,211,153,.75);background:rgba(16,185,129,.14);color:#d1fae5}
+.skill-chip.hot{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.12);color:#a7f3d0}
+@media(prefers-reduced-motion:reduce){.skill-card{opacity:1;transform:none;transition:none}.focus-fill{transform:none;transition:none}.skill-chip{transition:none}}
+.try-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.try-tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);font:inherit;font-weight:800;padding:.65rem 1.25rem;border-radius:999px;cursor:pointer;transition:transform .2s,background .2s,color .2s,box-shadow .2s}
+.try-tab:hover{transform:translateY(-2px);color:#fff;border-color:rgba(16,185,129,.6)}
+.try-tab[aria-selected="true"]{background:linear-gradient(90deg,#10b981,#22d3ee);color:#04150e;border-color:transparent;box-shadow:0 8px 26px rgba(16,185,129,.4)}
+.try-panel[hidden]{display:none}
+.board-wrap{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.board-tools{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.85rem 1rem;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+.board-btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit;font-weight:700;font-size:.88rem;padding:.5rem .8rem;border-radius:12px;cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
+.board-btn:hover{transform:translateY(-1px);border-color:rgba(16,185,129,.65)}
+.board-btn.active{background:linear-gradient(90deg,#10b981,#22d3ee);color:#04150e;border-color:transparent}
+.board-sep{width:1px;align-self:stretch;background:var(--line);margin:0 .25rem}
+.board-swatch{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0;transition:transform .18s,border-color .18s}
+.board-swatch:hover{transform:scale(1.15)}
+.board-swatch.active{border-color:#fff;transform:scale(1.15);box-shadow:0 0 0 3px rgba(16,185,129,.45)}
+.board-tools label{color:var(--muted);font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:.45rem}
+.board-tools input[type="color"]{width:36px;height:30px;border:1px solid var(--line);border-radius:9px;background:transparent;cursor:pointer;padding:2px}
+.board-tools input[type="range"]{accent-color:#10b981;width:96px}
+.board-stage{position:relative;background:#f8fafc;background-image:radial-gradient(circle,#cbd5e1 1.1px,transparent 1.1px);background-size:22px 22px}
+#boardCanvas{display:block;width:100%;height:min(62vh,560px);min-height:380px;touch-action:none;cursor:crosshair}
+.board-hint{padding:.75rem 1rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);background:rgba(255,255,255,.03)}
+@media(max-width:640px){#boardCanvas{height:440px}.board-btn{padding:.48rem .62rem;font-size:.83rem}}
+
 </style>
 </head>
 <body>
@@ -228,21 +287,22 @@ nav ul a{padding:.42rem .55rem;font-size:.92rem;white-space:nowrap}
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
-      <li><a href="#services">Services</a></li>
       <li class="nav-more">
         <button type="button" id="navMoreBtn" aria-haspopup="true" aria-expanded="false">More ▾</button>
         <ul class="nav-drop" aria-label="More sections">
+          <li><a href="#services">Services</a></li>
           <li><a href="#how-i-work">How I Work</a></li>
           <li><a href="#agentic">Agentic AI</a></li>
           <li><a href="#graphs">Graphs</a></li>
           <li><a href="#latest">Latest on GitHub</a></li>
           <li><a href="#routine">Daily Builds</a></li>
           <li><a href="#watch">Videos</a></li>
-          <li><a href="#try">Try Python</a></li>
+          <li><a href="#whiteboard">Whiteboard</a></li>
         </ul>
       </li>
       <li><a href="#cv">CV</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-try" href="#try">▶ Try Python / JS</a></li>
     </ul>
   </div>
 </nav>
@@ -430,14 +490,57 @@ nav ul a{padding:.42rem .55rem;font-size:.92rem;white-space:nowrap}
       <article class="card reveal"><h3>🎓 Training &amp; Workshops</h3><p>Project-based training in Python, Django, AI and agentic development — hundreds of students trained, curriculum design and hands-on bootcamps.</p><div class="tags"><span class="tag">Python</span><span class="tag p">AI Training</span><span class="tag">Workshops</span></div></article>
     </div>
 
-    <div class="routine reveal" style="margin-top:1.3rem">
-      <h2>My complete <span class="grad">skill set</span></h2>
-      <p class="sub" style="margin-bottom:1.2rem">Everything below is used in real, tested projects on my GitHub — not just listed.</p>
-      <div class="skills">
-        <div class="skill"><h3>🐍 Languages &amp; Backend</h3><div class="badges"><span class="badge">Python</span><span class="badge">Django</span><span class="badge">Django REST Framework</span><span class="badge">Flask</span><span class="badge">FastAPI</span><span class="badge">Channels / WebSockets</span><span class="badge">SQL</span><span class="badge">JavaScript</span></div></div>
-        <div class="skill"><h3>🤖 Agentic AI &amp; Automation</h3><div class="badges"><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">CrewAI</span><span class="badge">AutoGen</span><span class="badge">LlamaIndex</span><span class="badge">PydanticAI</span><span class="badge">Agent Skills</span><span class="badge">Prompt Engineering</span><span class="badge">OpenAI / Gemini / Groq APIs</span></div></div>
-        <div class="skill"><h3>🐍 Python Ecosystem &amp; Data</h3><div class="badges"><span class="badge">NumPy</span><span class="badge">Pandas</span><span class="badge">Matplotlib</span><span class="badge">Seaborn</span><span class="badge">scikit-learn</span><span class="badge">OpenCV</span><span class="badge">Pillow</span><span class="badge">Streamlit</span><span class="badge">Requests</span><span class="badge">OpenPyXL</span><span class="badge">python-docx</span><span class="badge">ReportLab</span><span class="badge">PyAutoGUI</span><span class="badge">Pyperclip</span><span class="badge">GitPython</span><span class="badge">PyGitHub</span><span class="badge">PostgreSQL</span><span class="badge">SQLite</span></div></div>
-        <div class="skill"><h3>🎨 Frontend &amp; Craft</h3><div class="badges"><span class="badge">HTML5</span><span class="badge">CSS3</span><span class="badge">Tailwind CSS</span><span class="badge">Bootstrap</span><span class="badge">Git &amp; GitHub</span><span class="badge">Pytest</span><span class="badge">REST APIs</span><span class="badge">CLI Tools</span><span class="badge">Teaching &amp; Curriculum</span></div></div>
+    <div class="routine reveal skillset" style="margin-top:1.3rem">
+      <div class="skillset-head">
+        <div>
+          <h2>My complete <span class="grad">skill set</span></h2>
+          <p class="sub">Everything below is used in real, tested projects on my GitHub — not just listed.</p>
+        </div>
+        <span class="skillset-note">bars = where my focus goes, not a score</span>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card" style="--c1:#10b981;--c2:#059669;--w:92%">
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🐍</span><h3>Backend</h3></div>
+          <p class="skill-desc">Production-style web apps and APIs — database to deployment.</p>
+          <div class="focus-row"><span>Focus</span><b>Core strength</b></div>
+          <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
+          <div class="skill-chips"><span class="skill-chip hot">Python</span><span class="skill-chip hot">Django</span><span class="skill-chip">Django REST Framework</span><span class="skill-chip">Flask</span><span class="skill-chip hot">FastAPI</span><span class="skill-chip">Channels / WebSockets</span><span class="skill-chip">REST APIs</span><span class="skill-chip">SQL</span><span class="skill-chip">PostgreSQL</span><span class="skill-chip">SQLite</span></div>
+        </article>
+        <article class="skill-card" style="--c1:#22d3ee;--c2:#0ea5e9;--w:90%">
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🤖</span><h3>Agentic AI</h3></div>
+          <p class="skill-desc">One working agent a day — tools, memory/state and tests included.</p>
+          <div class="focus-row"><span>Focus</span><b>Daily builds</b></div>
+          <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
+          <div class="skill-chips"><span class="skill-chip">LangChain</span><span class="skill-chip hot">LangGraph</span><span class="skill-chip hot">CrewAI</span><span class="skill-chip">AutoGen</span><span class="skill-chip">LlamaIndex</span><span class="skill-chip">PydanticAI</span><span class="skill-chip hot">Agent Skills</span><span class="skill-chip">Prompt Engineering</span><span class="skill-chip">OpenAI API</span><span class="skill-chip">Gemini API</span><span class="skill-chip">Groq API</span></div>
+        </article>
+        <article class="skill-card" style="--c1:#34d399;--c2:#10b981;--w:82%">
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">📊</span><h3>ML / Data</h3></div>
+          <p class="skill-desc">Models judged on held-out data, with honest limits stated.</p>
+          <div class="focus-row"><span>Focus</span><b>Real numbers</b></div>
+          <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
+          <div class="skill-chips"><span class="skill-chip hot">scikit-learn</span><span class="skill-chip">NumPy</span><span class="skill-chip hot">Pandas</span><span class="skill-chip">Matplotlib</span><span class="skill-chip">Seaborn</span><span class="skill-chip">OpenCV</span><span class="skill-chip">Streamlit</span><span class="skill-chip">Data Cleaning</span><span class="skill-chip">Forecasting</span><span class="skill-chip">Classification</span></div>
+        </article>
+        <article class="skill-card" style="--c1:#f59e0b;--c2:#f97316;--w:78%">
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🧰</span><h3>Python Ecosystem</h3></div>
+          <p class="skill-desc">The wider Python toolbox, explored through real projects and automation.</p>
+          <div class="focus-row"><span>Focus</span><b>Explored</b></div>
+          <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
+          <div class="skill-chips"><span class="skill-chip">Pillow</span><span class="skill-chip hot">Requests</span><span class="skill-chip">OpenPyXL</span><span class="skill-chip">python-docx</span><span class="skill-chip">ReportLab</span><span class="skill-chip hot">PyAutoGUI</span><span class="skill-chip">Pyperclip</span><span class="skill-chip">GitPython</span><span class="skill-chip">PyGitHub</span><span class="skill-chip">CLI Tools</span></div>
+        </article>
+        <article class="skill-card" style="--c1:#a78bfa;--c2:#22d3ee;--w:80%">
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🎨</span><h3>Frontend / Tools</h3></div>
+          <p class="skill-desc">Clean, responsive interfaces and a tested, version-controlled workflow.</p>
+          <div class="focus-row"><span>Focus</span><b>Every build</b></div>
+          <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
+          <div class="skill-chips"><span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span><span class="skill-chip hot">JavaScript</span><span class="skill-chip">Tailwind CSS</span><span class="skill-chip">Bootstrap</span><span class="skill-chip hot">Git &amp; GitHub</span><span class="skill-chip">Pytest</span><span class="skill-chip">Three.js</span></div>
+        </article>
+        <article class="skill-card" style="--c1:#fb7185;--c2:#f59e0b;--w:94%">
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🎓</span><h3>Teaching</h3></div>
+          <p class="skill-desc">Project-based training — hundreds of students, concept to deployment.</p>
+          <div class="focus-row"><span>Focus</span><b>4+ years</b></div>
+          <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
+          <div class="skill-chips"><span class="skill-chip hot">Python Training</span><span class="skill-chip">Django Training</span><span class="skill-chip hot">AI Training</span><span class="skill-chip">Curriculum Design</span><span class="skill-chip">Workshops &amp; Bootcamps</span><span class="skill-chip">Google Certified Educator</span></div>
+        </article>
       </div>
     </div>
     <div class="cta-banner reveal">
@@ -469,22 +572,79 @@ nav ul a{padding:.42rem .55rem;font-size:.92rem;white-space:nowrap}
 </section>
 <section id="try">
   <div class="wrap reveal">
-    <h2>Try Python in your <span class="grad">browser</span></h2>
-    <p class="sub">A real Python compiler (Pyodide) running fully on your device — edit the code and press Run — input() works too, it will ask you. Nothing is sent to a server.<br><strong>⏳ First run can take a few seconds</strong> while Python loads in your browser — after that, runs are fast.</p>
+    <h2>Try Python &amp; JavaScript in your <span class="grad">browser</span></h2>
+    <p class="sub">Real code, running fully on your device — edit it and press Run. Python runs through Pyodide and <code>input()</code> works too, it will ask you. JavaScript runs instantly with <code>console.log()</code> and <code>input()</code>. Nothing is sent to a server.<br><strong>⏳ Python's first run can take a few seconds</strong> while it loads in your browser — after that, runs are fast.</p>
     <div class="compiler glass">
-      <label for="pyCode"><b>Python code</b></label>
-      <textarea id="pyCode" spellcheck="false">skills = ["Python", "Django", "LangGraph", "CrewAI"]
+      <div class="try-tabs" role="tablist" aria-label="Choose language">
+        <button class="try-tab" id="tabPy" type="button" role="tab" aria-selected="true" aria-controls="tryPyPanel">🐍 Python</button>
+        <button class="try-tab" id="tabJs" type="button" role="tab" aria-selected="false" aria-controls="tryJsPanel">⚡ JavaScript</button>
+      </div>
+      <div class="try-panel" id="tryPyPanel" role="tabpanel" aria-labelledby="tabPy">
+        <label for="pyCode"><b>Python code</b></label>
+        <textarea id="pyCode" spellcheck="false">skills = ["Python", "Django", "LangGraph", "CrewAI"]
 
 def factorial(n):
     return 1 if n &lt;= 1 else n * factorial(n - 1)
 
 print("Awais builds with:", ", ".join(skills))
 print("5! =", factorial(5))</textarea>
-      <div class="btns" style="margin:1rem 0">
-        <button class="btn primary" id="pyRun" type="button">▶ Run Python</button>
-        <button class="btn ghost" id="pyClear" type="button">Clear output</button>
+        <div class="btns" style="margin:1rem 0">
+          <button class="btn primary" id="pyRun" type="button">▶ Run Python</button>
+          <button class="btn ghost" id="pyClear" type="button">Clear output</button>
+        </div>
+        <pre id="pyOut" aria-live="polite">Output will appear here. First run loads Python (a few seconds)…</pre>
       </div>
-      <pre id="pyOut" aria-live="polite">Output will appear here. First run loads Python (a few seconds)…</pre>
+      <div class="try-panel" id="tryJsPanel" role="tabpanel" aria-labelledby="tabJs" hidden>
+        <label for="jsCode"><b>JavaScript code</b></label>
+        <textarea id="jsCode" spellcheck="false">const skills = ["JavaScript", "Django", "LangGraph", "CrewAI"];
+
+function factorial(n) {
+  return n &lt;= 1 ? 1 : n * factorial(n - 1);
+}
+
+console.log("Awais builds with:", skills.join(", "));
+console.log("5! =", factorial(5));
+// Try input too: const name = input("Enter your name: "); console.log("Hello", name);</textarea>
+        <div class="btns" style="margin:1rem 0">
+          <button class="btn primary" id="jsRun" type="button">▶ Run JavaScript</button>
+          <button class="btn ghost" id="jsClear" type="button">Clear output</button>
+        </div>
+        <pre id="jsOut" aria-live="polite">Output will appear here — JavaScript runs instantly.</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="whiteboard">
+  <div class="wrap reveal">
+    <h2>Simple <span class="grad">Whiteboard</span> ✏️</h2>
+    <p class="sub">Free to use right here — no account, nothing uploaded, your drawing stays on your device. Sketch an idea, explain a concept, then download it as a PNG. It is a simple built-in board in the Excalidraw style; for the full open-source Excalidraw, <a href="https://excalidraw.com" target="_blank" rel="noopener">open excalidraw.com ↗</a>.</p>
+    <div class="board-wrap">
+      <div class="board-tools" role="toolbar" aria-label="Whiteboard tools">
+        <button class="board-btn active" type="button" data-tool="pen" aria-pressed="true">✏️ Pen</button>
+        <button class="board-btn" type="button" data-tool="line" aria-pressed="false">╱ Line</button>
+        <button class="board-btn" type="button" data-tool="rect" aria-pressed="false">▭ Rectangle</button>
+        <button class="board-btn" type="button" data-tool="circle" aria-pressed="false">○ Circle</button>
+        <button class="board-btn" type="button" data-tool="arrow" aria-pressed="false">➔ Arrow</button>
+        <button class="board-btn" type="button" data-tool="text" aria-pressed="false">T Text</button>
+        <button class="board-btn" type="button" data-tool="eraser" aria-pressed="false">🧽 Eraser</button>
+        <span class="board-sep" aria-hidden="true"></span>
+        <button class="board-swatch active" type="button" data-color="#111827" style="background:#111827" aria-label="Black"></button>
+        <button class="board-swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="Red"></button>
+        <button class="board-swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+        <button class="board-swatch" type="button" data-color="#059669" style="background:#059669" aria-label="Green"></button>
+        <button class="board-swatch" type="button" data-color="#d97706" style="background:#d97706" aria-label="Orange"></button>
+        <button class="board-swatch" type="button" data-color="#7c3aed" style="background:#7c3aed" aria-label="Purple"></button>
+        <label>Colour <input type="color" id="boardColor" value="#111827" aria-label="Custom colour"></label>
+        <label>Stroke <input type="range" id="boardWidth" min="1" max="14" value="3" aria-label="Stroke width"> <span id="boardWidthVal">3</span></label>
+        <span class="board-sep" aria-hidden="true"></span>
+        <button class="board-btn" type="button" id="boardUndo">↩ Undo</button>
+        <button class="board-btn" type="button" id="boardClear">🗑 Clear</button>
+        <button class="board-btn" type="button" id="boardDownload">⬇ Download PNG</button>
+      </div>
+      <div class="board-stage"><canvas id="boardCanvas" aria-label="Drawing whiteboard"></canvas></div>
+      <p class="board-hint">Draw with mouse or touch. Pick a shape, then drag. Text asks you what to write, then places it where you clicked.</p>
     </div>
   </div>
 </section>
@@ -1054,6 +1214,195 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){autoRun();io.disconnect();}});},{threshold:.35});
     io.observe(demo);
   }else{autoRun();}
+})();
+</script>
+<script>
+(function(){
+  var tabPy=document.getElementById('tabPy'),tabJs=document.getElementById('tabJs');
+  var panelPy=document.getElementById('tryPyPanel'),panelJs=document.getElementById('tryJsPanel');
+  function selectTab(js){
+    if(!tabPy||!tabJs)return;
+    tabPy.setAttribute('aria-selected',String(!js));
+    tabJs.setAttribute('aria-selected',String(js));
+    panelPy.hidden=js;panelJs.hidden=!js;
+  }
+  if(tabPy)tabPy.addEventListener('click',function(){selectTab(false);});
+  if(tabJs)tabJs.addEventListener('click',function(){selectTab(true);});
+  var jsRun=document.getElementById('jsRun'),jsOut=document.getElementById('jsOut'),jsCode=document.getElementById('jsCode');
+  if(jsRun&&jsOut&&jsCode){
+    document.getElementById('jsClear').onclick=function(){jsOut.textContent='Output cleared.';};
+    function fmt(v){
+      if(typeof v==='string')return v;
+      if(v===undefined)return 'undefined';
+      if(v===null)return 'null';
+      try{var j=JSON.stringify(v);return j===undefined?String(v):j;}catch(e){return String(v);}
+    }
+    jsRun.onclick=async function(){
+      jsRun.disabled=true;
+      var lines=[];
+      function show(){jsOut.textContent=lines.length?lines.join('\n'):'Running…';}
+      function log(){lines.push(Array.prototype.map.call(arguments,fmt).join(' '));show();}
+      var fakeConsole={log:log,info:log,
+        warn:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));},
+        error:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));}};
+      function input(promptText){
+        var val=window.prompt(promptText||'');
+        if(val===null)val='';
+        lines.push((promptText||'')+val);show();
+        return val;
+      }
+      try{
+        show();
+        var fn=new Function('console','print','input','"use strict";return (async function(){'+jsCode.value+'\n})();');
+        var result=await fn(fakeConsole,log,input);
+        if(result!==undefined)lines.push(fmt(result));
+        jsOut.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try console.log(...))';
+      }catch(e){
+        lines.push('⚠ '+String((e&&e.message)||e));
+        lines.push('Check your code and press Run again.');
+        jsOut.textContent=lines.join('\n');
+      }
+      jsRun.disabled=false;
+    };
+  }
+
+  var canvas=document.getElementById('boardCanvas');
+  if(!canvas)return;
+  var ctx=canvas.getContext('2d');
+  var tool='pen',color='#111827',width=3,drawing=false,start=null,base=null,undoStack=[];
+  var widthInput=document.getElementById('boardWidth'),widthVal=document.getElementById('boardWidthVal');
+  var colorInput=document.getElementById('boardColor');
+  function snapshot(){return canvas.toDataURL();}
+  function pushUndo(){undoStack.push(snapshot());if(undoStack.length>30)undoStack.shift();}
+  function restore(dataUrl){
+    var img=new Image();
+    img.onload=function(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);ctx.restore();};
+    img.src=dataUrl;
+  }
+  function resize(preserve){
+    var rect=canvas.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var saved=preserve?snapshot():null;
+    canvas.width=Math.max(1,Math.round(rect.width*dpr));
+    canvas.height=Math.max(1,Math.round(rect.height*dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.lineCap='round';ctx.lineJoin='round';
+    if(saved)restore(saved);
+  }
+  resize(false);
+  var resizeTimer=null;
+  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){resize(true);},180);});
+  document.querySelectorAll('[data-tool]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      tool=btn.getAttribute('data-tool');
+      document.querySelectorAll('[data-tool]').forEach(function(b){
+        var on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+      });
+    });
+  });
+  document.querySelectorAll('.board-swatch').forEach(function(sw){
+    sw.addEventListener('click',function(){
+      color=sw.getAttribute('data-color');colorInput.value=color;
+      document.querySelectorAll('.board-swatch').forEach(function(b){b.classList.toggle('active',b===sw);});
+    });
+  });
+  colorInput.addEventListener('input',function(){
+    color=colorInput.value;
+    document.querySelectorAll('.board-swatch').forEach(function(b){b.classList.remove('active');});
+  });
+  widthInput.addEventListener('input',function(){width=Number(widthInput.value);widthVal.textContent=width;});
+  function pos(e){var r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+  function style(){
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
+    ctx.globalCompositeOperation=(tool==='eraser')?'destination-out':'source-over';
+    if(tool==='eraser')ctx.lineWidth=Math.max(width*6,18);
+  }
+  function drawShape(a,b){
+    style();ctx.beginPath();
+    if(tool==='line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}
+    else if(tool==='rect'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);}
+    else if(tool==='circle'){
+      ctx.ellipse(a.x+(b.x-a.x)/2,a.y+(b.y-a.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2);
+    }else if(tool==='arrow'){
+      ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+      var ang=Math.atan2(b.y-a.y,b.x-a.x),head=Math.max(12,width*4);
+      ctx.moveTo(b.x,b.y);
+      ctx.lineTo(b.x-head*Math.cos(ang-Math.PI/6),b.y-head*Math.sin(ang-Math.PI/6));
+      ctx.moveTo(b.x,b.y);
+      ctx.lineTo(b.x-head*Math.cos(ang+Math.PI/6),b.y-head*Math.sin(ang+Math.PI/6));
+    }
+    ctx.stroke();ctx.globalCompositeOperation='source-over';
+  }
+  canvas.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    var p=pos(e);
+    if(tool==='text'){
+      var text=window.prompt('Text to place on the board:');
+      if(text){pushUndo();style();ctx.globalCompositeOperation='source-over';
+        ctx.font='700 '+Math.max(18,width*7)+'px Manrope, sans-serif';
+        ctx.fillText(text,p.x,p.y);}
+      return;
+    }
+    pushUndo();
+    drawing=true;start=p;base=snapshot();
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    if(tool==='pen'||tool==='eraser'){
+      style();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.01,p.y+.01);ctx.stroke();
+      ctx.globalCompositeOperation='source-over';
+    }
+  });
+  canvas.addEventListener('pointermove',function(e){
+    if(!drawing)return;
+    var p=pos(e);
+    if(tool==='pen'||tool==='eraser'){
+      style();ctx.lineTo(p.x,p.y);ctx.stroke();
+      ctx.globalCompositeOperation='source-over';
+    }else{
+      var img=new Image(),a=start;
+      img.onload=function(){
+        ctx.save();ctx.setTransform(1,0,0,1,0,0);
+        ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);ctx.restore();
+        drawShape(a,p);
+      };
+      img.src=base;
+    }
+  });
+  function endDraw(e){
+    if(!drawing)return;
+    drawing=false;
+    if(tool!=='pen'&&tool!=='eraser'&&start){
+      var p=pos(e),img=new Image(),a=start;
+      img.onload=function(){
+        ctx.save();ctx.setTransform(1,0,0,1,0,0);
+        ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);ctx.restore();
+        drawShape(a,p);
+      };
+      img.src=base;
+    }
+    start=null;base=null;
+  }
+  canvas.addEventListener('pointerup',endDraw);
+  canvas.addEventListener('pointercancel',endDraw);
+  document.getElementById('boardUndo').addEventListener('click',function(){
+    var prev=undoStack.pop();
+    if(prev)restore(prev);
+  });
+  document.getElementById('boardClear').addEventListener('click',function(){
+    pushUndo();
+    ctx.save();ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
+  });
+  document.getElementById('boardDownload').addEventListener('click',function(){
+    var out=document.createElement('canvas');
+    out.width=canvas.width;out.height=canvas.height;
+    var octx=out.getContext('2d');
+    octx.fillStyle='#ffffff';octx.fillRect(0,0,out.width,out.height);
+    octx.drawImage(canvas,0,0);
+    var a=document.createElement('a');
+    a.download='whiteboard.png';
+    a.href=out.toDataURL('image/png');
+    a.click();
+  });
 })();
 </script>
 </body>
