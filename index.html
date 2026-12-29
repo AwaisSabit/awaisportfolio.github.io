@@ -1,317 +1,235 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-	<title> Awais Sabit -Bio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Awais Sabit — Python Developer &amp; Tech Instructor</title>
+<meta name="description" content="Awais Sabit — Python developer and tech instructor in Lahore, Pakistan. Django, Flask, FastAPI, machine learning and AI agents. Build it. Deploy it. Then teach it.">
 <style>
-body{
-		margin-top: -16px;
-		/*background-color: #1B1B1C;*/
-		background: linear-gradient(to left,#1B1B1C 95%, #17181A 5%);
-}
-html{
-	scroll-behavior: smooth;
-}
-
-::-webkit-scrollbar {
-		width: 10px;
-}
-::-webkit-scrollbar-track{
-		 background: white;
-		 border-radius: 8px; 
-}
-::-webkit-scrollbar-thumb{
-		 background: #FAD7A0;
-		 border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover{
-		 background: #EC9845;
-		 transition: 0.3s;
-}
-::-webkit-selection{
-		 background-color: #EC9845;
-		 color: white;
-}
-#main-menu{
-		width: 100%;
-}
-#nav-bar{
-		width: 80%;
-		display: inline-block;
-}
-#nav-bar ul{
-		margin-top: 50px;
-}
-#nav-bar ul li {
-		float: left;
-		margin-left: 70px;
-		list-style-type: none;
-		color: white;
-}
-#nav-bar ul li a{
-		padding-left: 90px;
-       text-decoration: none;
-       color: white;
-       font-size: 20px;
-}
-#nav-bar ul li a:hover{
-		text-decoration: none;	
-		color: #FCAD5F;
-		transition: 0.3s;
-}
-#active a{
-	    color: #FCAD5F !important; 
-}	
-#content  h3{
-		color: #EC9845;
-		text-align: left;
-		margin: 30px 0px 0px 100px; 
-}
-#content  h1{
-		color: white;
-		font-size: 88px;
-		margin: 25px 0px 0px 100px;
-}
-/*.........intro section...........*/
-.about{
-	display: inline-block;
-	margin-top: 100px;
-}
-.about_img{
-	float: left;
-	width: 50%;
-}
-.about_img img{
-	width: 50%;
-	padding-left: 165px;
-	margin: 110px 0px 0px 0px;
-}
-.about_text {
-	float: left;
-	width: 40%;
-}
-.about_text h4 {
-	color: #FCAD5F;
-    font-size: 25px;
-    padding: 55px 0px 0px 0px;
-}
-.about_text p{
-	color: white;
-    font-size: 18px;
-    letter-spacing: 5px;
-}
-.button {
-	width: 40%;
-    background-color: #5a5452;
-    color: #cba142;
-    border: none;
-    padding: 16px 32px;
-    text-align: center;
-    font-size: 16px;
-    margin: 0px 0px 0px 50%;
-    transition: 0.2s;
-    display: inline-block;
-    text-decoration: none;
-    cursor: pointer;
-}
-.button:hover {
-	opacity: 1;
-	background-color: white;
-	color: black;
-}
-
-/*.......................*/
-#Expertise{
-		display: inline-block;
-		margin-top: 100px;
-		width: 100%;
-		margin-left: 80px;
-}
-#Expertise_heading h1{
-		color: white;
-		text-align: left;
-		font-size: 50px;
-}
-#Expertise_1{
-		float: left;
-		width: 45%;
-		border-left: 1px dotted white;
-		padding-left: 15px;
-}
-#Expertise_1 p{
-		color: white;
-		padding: 0px 40px 0px 0px;
-}
-#Expertise_1 h3{
-		color: white;
-		font-size: 24px;
-}
-#Expertise_1 h4{
-		color: grey;
-}
-#Expertise_1 h2{
-		color: white;
-}
-#Expertise_2{
-		float: left;
-		width: 50%;
-		border-left: 1px dotted white;
-		padding-left: 15px;
-}
-#Expertise_2 p{
-		color: grey;
-		padding: 0px 40px 0px 0px;
-}
-#Expertise_2 h3{
-		color: white;
-		font-size: 24px;
-}
-#Expertise_2 h2{
-		color: white;
-}
-/*..........*/
-.skills-bars{
-margin-top: 50px;
-}
-.bars{margin-left: 20%;}
-.bars progress{
-		width: 65%;
-		margin-top: 5%;
-}
-.bars label{
-		color: white;
-}
-/*..........*/
-.touch{
-	margin-top: 80px;
-	margin-left: 7%;
-}
-.touch h4{
-	color: grey;
-}
-.touch h3{
-	    color: white;
-    font-size: 40px;
-    width: 73%;
-}
-/*.............*/
-.copywrite{
-		text-align: center;
-		color: grey;
-		float: left;
-		font-size: 20px;
-    	margin: 5% 34%;
-}
+:root{--bg:#0b0f17;--bg2:#111827;--card:#151d2e;--line:#24314d;--text:#e8edf7;--muted:#9fb0cc;--accent:#38bdf8;--accent2:#a78bfa;--accent3:#34d399}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.25rem}
+nav .logo{font-weight:800;font-size:1.1rem;color:var(--text)}
+nav .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;gap:1.4rem;list-style:none}
+nav ul a{color:var(--muted);font-weight:600;font-size:.95rem}
+nav ul a:hover{color:var(--text);text-decoration:none}
+@media(max-width:640px){nav ul{gap:.9rem}nav ul a{font-size:.85rem}}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:7rem 1.25rem 4rem;background:radial-gradient(900px 500px at 15% 10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(800px 500px at 85% 20%,rgba(167,139,250,.16),transparent 60%),radial-gradient(700px 500px at 50% 100%,rgba(52,211,153,.10),transparent 60%),var(--bg)}
+.hero .wrap{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center;width:100%}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center}}
+.hello{color:var(--accent3);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;margin:.5rem 0}
+h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.typing{font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--muted);min-height:2.2em;font-weight:600}
+.typing .cursor{display:inline-block;width:3px;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tagline{font-size:1.15rem;margin:1rem 0 1.8rem;color:var(--text)}
+.tagline b{color:var(--accent)}
+.btns{display:flex;gap:1rem;flex-wrap:wrap}
+@media(max-width:820px){.btns{justify-content:center}}
+.btn{display:inline-block;padding:.8rem 1.6rem;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);text-decoration:none}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#08111f;box-shadow:0 8px 30px rgba(56,189,248,.35)}
+.btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.avatar{width:min(320px,80vw);aspect-ratio:1;border-radius:28px;object-fit:cover;border:3px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 8px rgba(56,189,248,.08);animation:float 6s ease-in-out infinite;display:block;margin:auto}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+section{padding:5rem 1.25rem}
+.wrap{max-width:1120px;margin:auto}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:.6rem}
+h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:720px;margin-bottom:2.4rem}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.avatar,h1 .grad{animation:none}html{scroll-behavior:auto}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.8rem;text-align:center}
+.stat .num{font-size:2.6rem;font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--muted);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.3rem}
+@media(max-width:400px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:1.6rem;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column;gap:.6rem}
+.card:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.card h3{font-size:1.25rem}
+.card h3 a{color:var(--text)}
+.card h3 a:hover{color:var(--accent);text-decoration:none}
+.card p{color:var(--muted);flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.45rem}
+.tag{font-size:.75rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;background:rgba(56,189,248,.12);color:var(--accent);border:1px solid rgba(56,189,248,.3)}
+.tag.p{background:rgba(167,139,250,.12);color:var(--accent2);border-color:rgba(167,139,250,.35)}
+.tag.g{background:rgba(52,211,153,.12);color:var(--accent3);border-color:rgba(52,211,153,.35)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.3rem}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.skill h3{margin-bottom:.9rem;font-size:1.1rem}
+.badges{display:flex;flex-wrap:wrap;gap:.5rem}
+.badge{padding:.4rem .9rem;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:600;font-size:.92rem;transition:border-color .2s,transform .2s}
+.badge:hover{border-color:var(--accent2);transform:translateY(-2px)}
+.routine{background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(167,139,250,.12));border:1px solid var(--line);border-radius:22px;padding:2.4rem}
+.routine .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem;margin-top:1.6rem}
+.step{background:rgba(11,15,23,.55);border:1px solid var(--line);border-radius:16px;padding:1.4rem}
+.step .icon{font-size:1.8rem}
+.step h3{margin:.5rem 0 .3rem}
+.step p{color:var(--muted)}
+.contact{text-align:center}
+.contact .btns{justify-content:center;margin-top:1.6rem}
+footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--muted)}
 </style>
 </head>
 <body>
-<header>
-		<div id="nav-bar">
-			<ul>
-				<li id="active"><a href="#!">HOME</a></li>
-				<li><a href="#maincontent">INTRO</a></li>
-				<li><a href="#about">ABOUT</a></li>
-				<li><a href="#skills-bars">SKILLS</a></li>
-			</ul>
-		</div>
-	</div>
-	<br><br>
-	<hr width="40%">
-	<hr width="25%">
-	<!-- END -->
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Awais <span>Sabit</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#routine">Daily Builds</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="hello">Hello, I'm</p>
+      <h1>Awais <span class="grad">Sabit</span></h1>
+      <p class="typing" aria-live="polite"><span id="typed">Python Developer</span><span class="cursor" aria-hidden="true"></span></p>
+      <p class="tagline"><b>Build it. Deploy it. Then teach it.</b><br>
+      I build real software with Python — Django apps, APIs, machine learning tools and AI agents — then I teach hundreds of students to do the same. Based in Lahore, Pakistan.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="https://github.com/AwaisSabit" target="_blank" rel="noopener">GitHub profile</a>
+      </div>
+    </div>
+    <div>
+      <img class="avatar" src="https://github.com/AwaisSabit.png" alt="Awais Sabit working on a laptop" width="320" height="320">
+    </div>
+  </div>
 </header>
-   <!-- this is main content  -->
-<div id="maincontent">
-	<div id="content">
-		<h3>¬  HELLO WORLD</h3>
-		<h1>I am Awais Sabit, <br> <font color="#EC9845"> Machine Learning Engineer<br>& Data Scientist </font><br> based in<br>Lahore, Pakistan</h1>
-	</div>
-</div>
-<!-- about section -->
-<span id="about"></span>
-<div class="about">
-	<div class="about_img">
-		<img src="image/ab.png" alt="profile pic here">
-	</div>
 
-	<div class="about_text">
-		<h4>¬ ABOUT</h4>
-		<p>I am a passionate, customer-focused, creative Software Engineer who believes in out of the box thinking.
-		I create solutions with minimum complexity but maximum output. I am a very much energetic <font color="#EC9845"> 
-		Machine Learing Engineer </font>
-		who can provide perfect solution to his customer. <br>
-		I have expertise in  <font color="#EC9845"> Data Science </font>
-		, and <font color="#EC9845"> Web development</font>
-		I have worked with multiple Databases such as, MySQL and SQL Server. The best part is "I KNOW
-		WHAT I AM DOING".</p>
-	</div>
+<section id="about">
+  <div class="wrap reveal">
+    <h2>About <span class="grad">me</span></h2>
+    <p class="sub">Python developer and tech instructor — developer by craft, teacher by impact. Google Certified Educator. I like tools that solve real problems, honest numbers over hype, and shipping finished, tested work in the open.</p>
+    <div class="stats">
+      <div class="stat"><div class="num"><span class="count" data-to="40">0</span>+</div><div class="lbl">Public GitHub projects</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="3">0</span></div><div class="lbl">Builds shipped every day</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="19">0</span></div><div class="lbl">Reusable AI agent skills</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="100">0</span>s</div><div class="lbl">Of students trained</div></div>
+    </div>
+  </div>
+</section>
 
-	<button class="button" download>Download RESUME</button>
+<section id="projects">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Featured <span class="grad">projects</span></h2>
+      <p class="sub">Every project is finished, tested and documented with honest limits — no half-done demos. Click any card to open the code on GitHub.</p>
+    </div>
+    <div class="grid" id="projectGrid"></div>
+  </div>
+</section>
 
-</div>
+<section id="skills">
+  <div class="wrap reveal">
+    <h2>Tech I <span class="grad">work with</span></h2>
+    <p class="sub">One language, many tools — from classroom demos to production-style systems.</p>
+    <div class="skills">
+      <div class="skill"><h3>🐍 Backend</h3><div class="badges"><span class="badge">Python</span><span class="badge">Django</span><span class="badge">Django REST</span><span class="badge">Flask</span><span class="badge">FastAPI</span><span class="badge">Channels / WebSockets</span></div></div>
+      <div class="skill"><h3>🤖 AI &amp; Agents</h3><div class="badges"><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">CrewAI</span><span class="badge">AutoGen</span><span class="badge">LlamaIndex</span><span class="badge">PydanticAI</span></div></div>
+      <div class="skill"><h3>📊 Data &amp; ML</h3><div class="badges"><span class="badge">scikit-learn</span><span class="badge">Pandas</span><span class="badge">Streamlit</span><span class="badge">OpenCV</span><span class="badge">PostgreSQL</span><span class="badge">SQLite</span></div></div>
+      <div class="skill"><h3>🛠️ Craft</h3><div class="badges"><span class="badge">Git &amp; GitHub</span><span class="badge">Pytest</span><span class="badge">REST APIs</span><span class="badge">CLI tools</span><span class="badge">HTML / CSS / JS</span><span class="badge">Teaching</span></div></div>
+    </div>
+  </div>
+</section>
 
-<!-- div of Frequently_Ask_Questions -->
-<div id="Expertise">
-	  <div id="Expertise_heading">
-	  		<h1>EXPERTISE</h1>
-	  </div>
+<section id="routine">
+  <div class="wrap reveal">
+    <div class="routine">
+      <h2>The daily <span class="grad">build routine</span></h2>
+      <p class="sub" style="margin-bottom:0">Consistency beats intensity. Every single day I build in the open — then push it all at night.</p>
+      <div class="steps">
+        <div class="step"><div class="icon">🏗️</div><h3>Two projects</h3><p>Two finished projects a day in two different stacks — Django, Flask, FastAPI, Python CLI, machine learning, Streamlit.</p></div>
+        <div class="step"><div class="icon">🤖</div><h3>One AI agent</h3><p>One agent a day with a real framework — LangChain, LangGraph, CrewAI and friends — tools, memory and tests included.</p></div>
+        <div class="step"><div class="icon">🌙</div><h3>Pushed at night</h3><p>Everything is tested, documented with honest limits, and pushed to GitHub the same night. Watch the graph grow.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <div id="Expertise_1">
-   	    <h2>¬ EDUCATION</h2>
-   	    
-	    <h3>Superior University</h3>	
-	    	<p>	BSCS  </p>
-				<h4>2020-Cont.</h4>
+<section id="contact" class="contact">
+  <div class="wrap reveal">
+    <h2>Let's <span class="grad">build something</span></h2>
+    <p class="sub" style="margin-inline:auto">Hiring an instructor, need a Python/Django build, or want to talk AI agents? My inbox is open.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:awaissabit@gmail.com">awaissabit@gmail.com</a>
+      <a class="btn ghost" href="https://github.com/AwaisSabit" target="_blank" rel="noopener">github.com/AwaisSabit</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/awaissabit" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
 
-		<h3>GOV. Degree College</h3>
-	    	<p>Intermidiate  --ICS</p>	
-				<h4>2018-2020</h4>
-	  </div>
-	  <div id="Expertise_2">
-	    <h2>¬ SKILLS</h2>
-	    <h3>Web Development</h3>
-	    	<p>Front End / Backend</p>
-	    <h3>Graphics Designer</h3>
-			<p>UI/UX Design,Figma</p>
-	    <h3>Machine Learning</h3>
-			<p>Python,Numpy,Pandas,Sci-kit Learn,Matplotlib</p>
-	    <h3>Database Certification</h3>
-	    <p>structures query language </p>
-	  </div>  
-</div>
-<!-- ........progress skills bars.................. -->
-<div class="skills-bars">
-		<div class="bars">
-			<label for="html">HTML 90%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-	    	<progress id="html" value="90" max="100"> 90% </progress>
-	    					<br>
-	    	<label for="css">style sheet 60% &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-	    	<progress id="css" value="60" max="100"> 60% </progress>
-	    					<br>
-	    	<label for="gd">GR.DESIGN 90%&nbsp;&nbsp;&nbsp;&nbsp;</label>
-	    	<progress id="gd" value="90" max="100"> 90% </progress>
-	    					<br>
-	    	<label for="db">Python 90%&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-	    	<progress id="db" value="80" max="100"> 90% </progress>
-	    	<br>
-			<label for="db">Sci-kit Learn 80%&nbsp;&nbsp;&nbsp;&nbsp;</label>
-	    	<progress id="db" value="80" max="100"> 80% </progress>
-	    	<br>
-		</div>
-</div>
+<footer>
+  <p>Awais Sabit · Lahore, Pakistan · <b>Build it. Deploy it. Then teach it.</b></p>
+</footer>
 
-<!-- ........... -->
-<div class="touch">
-	<h4>¬ GET IN TOUCH -</h4>
-	<h3>
-		I love to hear from you. Wheather you have a question or just want to Know My More Skills — leave a message.
-</h3>
-</div>
+<script>
+const roles=["Python Developer","Django & Machine Learning","AI Agent Builder","Tech Instructor & Trainer","Build it. Deploy it. Then teach it."];
+const typed=document.getElementById('typed');
+let ri=0,ci=roles[0].length,del=false;
+function tick(){
+  const word=roles[ri];
+  if(!del){ci++;if(ci>=word.length){ci=word.length;del=true;setTimeout(tick,1600);typed.textContent=word;return;}}
+  else{ci--;if(ci<=0){ci=0;del=false;ri=(ri+1)%roles.length;}}
+  typed.textContent=roles[ri].slice(0,ci);
+  setTimeout(tick,del?38:75);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){typed.textContent='';ci=0;setTimeout(tick,400);}
 
-<div class="copywrite">
-	<p> &copy; Copyright 2023 all rights reserved by <font color="#EC9845"> Awais Sabit</font>
-		
-</p>
-</div>
+const projects=[
+["JudgeFlow","python-judgeflow-django","Python coding judge for the classroom — 104 exercises, hidden tests, commented solution unlocked after your first submission.",["Django","Education"]],
+["BoardFlow","boardflow-django","Collaborative whiteboard — infinite canvas, bound arrows, laser pointer, presenter follow, spreadsheet and textbook frames.",["Django","Channels"]],
+["PDFForge","pdfforge-flask","Flask PDF toolkit with 33 tools — merge, split, protect, extract, convert, compare and batch process, plus REST API and CLI.",["Flask","Tools"]],
+["ChatFlow","chatflow-django","Real-time chat in Django Channels — rooms, private conversations, typing indicators, presence and unread badges.",["Django","WebSockets"]],
+["TeachFlow","teachflow-django","A full Udemy-style course platform — enrolment, coupons, quizzes, certificates, progress and instructor earnings.",["Django","EdTech"]],
+["ClientFlow","clientflow-django","Freelancer workspace — clients, projects, tasks and invoices in one Django app.",["Django","SaaS"]],
+["CVMatch","smart-cv-screener-job-matcher","Screens CVs against a job description and scores every candidate out of 100.",["ML","NLP"]],
+["QRForge","advanced-qr-generator","Advanced QR generator — styled codes, decode-and-verify, dynamic tracked QRs and a Flask web demo.",["Python","CLI"]],
+["System Design Simulator","system-design-simulator","Load balancing, caching, sharding, queues and replication — simulated live with a real discrete-event engine.",["Python","Flask"]],
+["Agent Skills","agent-skills","19 reusable skills for AI coding agents — code review, debugging, testing, security and more, each independent.",["AI Agents","Open Source"]],
+["Lahore House Price Predictor","lahore-house-price-predictor","House prices from 12,781 real Zameen.com listings — three models compared with honest held-out numbers.",["ML","Real Data"]],
+["NamazTimes","namaz-times-flask","Prayer times from real solar maths — 12 methods, Qibla direction, Hijri conversion, printable timetables.",["Flask","Astronomy"]],
+["ClinicQueue","clinicqueue-django","Clinic queue system — doctor schedules, public booking with daily tokens, urgent-first call-next, wait estimates.",["Django","Health"]],
+["ParcelTrack","parceltrack-fastapi","Parcel tracking API — hub network across Pakistan, scan history, delivery estimates and rupee charges.",["FastAPI","Logistics"]],
+["DemandCast","demandcast-ml","Retail demand forecasting and reorder points — leakage-safe features, time-based backtesting, honest metrics.",["ML","Forecasting"]],
+["GradeLens","gradelens-streamlit","Exam-results dashboard — cohort and subject filters, grade distribution, transparent at-risk rules.",["Streamlit","Analytics"]]
+];
+const grid=document.getElementById('projectGrid');
+projects.forEach(([name,repo,desc,tags],i)=>{
+  const card=document.createElement('article');
+  card.className='card reveal';
+  card.style.transitionDelay=(i%3*90)+'ms';
+  card.innerHTML='<h3><a href="https://github.com/AwaisSabit/'+repo+'" target="_blank" rel="noopener">'+name+' ↗</a></h3><p>'+desc+'</p><div class="tags">'+tags.map((t,j)=>'<span class="tag'+(j?' p':'')+'">'+t+'</span>').join('')+'</div>';
+  grid.appendChild(card);
+});
 
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const to=+e.target.dataset.to,t0=performance.now();
+  (function step(t){const p=Math.min((t-t0)/1400,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);})(t0);
+}),{threshold:.5});
+document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+</script>
 </body>
 </html>
