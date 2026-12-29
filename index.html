@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Awais Sabit — Python Developer &amp; Tech Instructor</title>
-<meta name="description" content="Awais Sabit — Python developer and tech instructor in Lahore, Pakistan. Django, Flask, FastAPI, machine learning and AI agents. Build it. Deploy it. Then teach it.">
+<title>Awais Sabit — AI Engineer, Python Developer &amp; Tech Instructor</title>
+<meta name="description" content="Awais Sabit — AI Engineer, Python developer and tech instructor in Lahore, Pakistan. Django, Flask, FastAPI, machine learning and AI agents. Build it. Deploy it. Then teach it.">
 <style>
 :root{--bg:#0b0f17;--bg2:#111827;--card:#151d2e;--line:#24314d;--text:#e8edf7;--muted:#9fb0cc;--accent:#38bdf8;--accent2:#a78bfa;--accent3:#34d399}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -79,6 +79,20 @@ h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 .step p{color:var(--muted)}
 .contact{text-align:center}
 .contact .btns{justify-content:center;margin-top:1.6rem}
+
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.3rem}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
+.chart h3{margin-bottom:.4rem}.chart .note{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+.bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:.7rem;align-items:center;margin:.55rem 0;font-size:.92rem}
+.bar-track{height:14px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.donut-wrap{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.legend{list-style:none;font-size:.92rem;color:var(--muted)}
+.legend li{margin:.3rem 0}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:.5rem}
+.week{display:flex;align-items:flex-end;gap:.6rem;height:150px;padding-top:1rem}
+.day{flex:1;text-align:center;color:var(--muted);font-size:.8rem}
+.day .col{margin:0 auto .4rem;width:70%;height:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--accent3),var(--accent));transition:height 1.1s cubic-bezier(.2,.8,.2,1)}
+.latest-meta{color:var(--muted);font-size:.85rem}
 footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--muted)}
 </style>
 </head>
@@ -89,7 +103,9 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#agentic">Agentic AI</a></li>
+      <li><a href="#graphs">Graphs</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#latest">Latest</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#routine">Daily Builds</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -98,13 +114,14 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 </nav>
 
 <header class="hero" id="top">
+  <canvas id="particles" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55"></canvas>
   <div class="wrap">
     <div>
       <p class="hello">Hello, I'm</p>
       <h1>Awais <span class="grad">Sabit</span></h1>
-      <p class="typing" aria-live="polite"><span id="typed">Python Developer</span><span class="cursor" aria-hidden="true"></span></p>
+      <p class="typing" aria-live="polite"><span id="typed">AI Engineer</span><span class="cursor" aria-hidden="true"></span></p>
       <p class="tagline"><b>Build it. Deploy it. Then teach it.</b><br>
-      I build real software with Python — Django apps, APIs, machine learning tools and AI agents — then I teach hundreds of students to do the same. Based in Lahore, Pakistan.</p>
+      AI Engineer, Python developer and tech instructor. I build real software with Python — Django apps, APIs, machine learning tools and AI agents — then I teach hundreds of students to do the same. Based in Lahore, Pakistan.</p>
       <div class="btns">
         <a class="btn primary" href="#projects">See my projects</a>
         <a class="btn ghost" href="https://github.com/AwaisSabit" target="_blank" rel="noopener">GitHub profile</a>
@@ -153,6 +170,39 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
   </div>
 </section>
 
+
+<section id="graphs">
+  <div class="wrap reveal">
+    <h2>Work in <span class="grad">graphs</span></h2>
+    <p class="sub">Real numbers, animated — language mix and repo counts load live from the GitHub API; the weekly graph shows my daily build routine.</p>
+    <div class="charts">
+      <div class="chart">
+        <h3>🧑‍💻 Languages across my repos</h3>
+        <p class="note">Live from GitHub — public repositories, counted by primary language.</p>
+        <div class="donut-wrap">
+          <svg id="langDonut" width="170" height="170" viewBox="0 0 42 42" role="img" aria-label="Donut chart of repository languages"></svg>
+          <ul class="legend" id="langLegend"><li>Loading from GitHub…</li></ul>
+        </div>
+      </div>
+      <div class="chart">
+        <h3>⚡ Core strengths</h3>
+        <p class="note">Where my daily building time goes.</p>
+        <div id="skillBars"></div>
+      </div>
+      <div class="chart">
+        <h3>📈 Builds per week — the routine</h3>
+        <p class="note">Two projects + one AI agent, every day. 21 builds a week, pushed at night.</p>
+        <div class="week" id="weekGraph"></div>
+      </div>
+      <div class="chart">
+        <h3>🟩 GitHub contribution activity</h3>
+        <p class="note">My real recent contribution graph from GitHub.</p>
+        <img src="https://github-readme-activity-graph.vercel.app/graph?username=AwaisSabit&theme=tokyo-night&hide_border=true" alt="GitHub contribution activity graph for AwaisSabit" style="width:100%;border-radius:12px" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
   <div class="wrap">
     <div class="reveal">
@@ -160,6 +210,17 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <p class="sub">Every project is finished, tested and documented with honest limits — no half-done demos. Click any card to open the code on GitHub.</p>
     </div>
     <div class="grid" id="projectGrid"></div>
+  </div>
+</section>
+
+
+<section id="latest">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Latest on GitHub — <span class="grad">auto-updated</span> 🔄</h2>
+      <p class="sub">This section loads live from the GitHub API every time the page opens. When I push a new project or commit, it appears here automatically — no page edit needed. <span id="latestStatus">Loading…</span></p>
+    </div>
+    <div class="grid" id="latestGrid"></div>
   </div>
 </section>
 
@@ -207,7 +268,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 </footer>
 
 <script>
-const roles=["Python Developer","Django & Machine Learning","AI Agent Builder","Tech Instructor & Trainer","Build it. Deploy it. Then teach it."];
+const roles=["AI Engineer","Python Developer","Django & Machine Learning","AI Agent Builder","Tech Instructor & Trainer","Build it. Deploy it. Then teach it."];
 const typed=document.getElementById('typed');
 let ri=0,ci=roles[0].length,del=false;
 function tick(){
@@ -255,6 +316,66 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{
   (function step(t){const p=Math.min((t-t0)/1400,1);e.target.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);})(t0);
 }),{threshold:.5});
 document.querySelectorAll('.count').forEach(el=>cio.observe(el));
+
+// --- Animated skill bars ---
+const skills=[["Python",96],["Django / Flask / FastAPI",92],["Agentic AI & Agents",90],["Machine Learning",85],["Teaching & Training",94],["Streamlit / Data Apps",82]];
+document.getElementById('skillBars').innerHTML=skills.map(([n,v])=>'<div class="bar-row"><span>'+n+'</span><div class="bar-track"><div class="bar-fill" data-w="'+v+'"></div></div><span>'+v+'%</span></div>').join('');
+// --- Weekly routine graph: 3 builds/day ---
+const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+document.getElementById('weekGraph').innerHTML=days.map(d=>'<div class="day"><div class="col" data-h="118"></div>3 builds<br>'+d+'</div>').join('');
+const chartIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chartIO.unobserve(e.target);
+  e.target.querySelectorAll('.bar-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120));
+  e.target.querySelectorAll('.col').forEach((c,i)=>setTimeout(()=>c.style.height=c.dataset.h+'px',i*110));
+}),{threshold:.25});
+document.querySelectorAll('.chart').forEach(el=>chartIO.observe(el));
+
+// --- Hero particles ---
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const cv=document.getElementById('particles'),ctx=cv.getContext('2d');let W,H,pts=[];
+  function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+    pts=Array.from({length:Math.min(70,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6}));}
+  size();addEventListener('resize',size);
+  (function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(56,189,248,.8)';
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();});
+    ctx.strokeStyle='rgba(167,139,250,.16)';
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=(a.x-b.x)**2+(a.y-b.y)**2;
+      if(d<11000){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+    requestAnimationFrame(draw);})();
+})();
+
+// --- Live GitHub data: latest repos + language graph (auto-updates on new pushes) ---
+const EXCLUDE=new Set(["AwaisSabit","awaisportfolio.github.io"]);
+const COLORS=["#38bdf8","#a78bfa","#34d399","#fbbf24","#f472b6","#60a5fa","#94a3b8"];
+function esc(t){const d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
+fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=updated')
+ .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+ .then(repos=>{
+   const own=repos.filter(r=>!r.fork&&!EXCLUDE.has(r.name));
+   // Latest cards (newest activity first)
+   document.getElementById('latestGrid').innerHTML=own.slice(0,9).map(r=>
+     '<article class="card reveal in"><h3><a href="'+r.html_url+'" target="_blank" rel="noopener">'+esc(r.name)+' ↗</a></h3>'+
+     '<p>'+esc(r.description||'No description yet.')+'</p>'+
+     '<div class="tags">'+(r.language?'<span class="tag">'+esc(r.language)+'</span>':'')+
+     '<span class="tag p">★ '+r.stargazers_count+'</span></div>'+
+     '<p class="latest-meta">Updated '+new Date(r.pushed_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'</p></article>').join('');
+   document.getElementById('latestStatus').textContent='Showing the 9 most recently updated of '+own.length+' public projects.';
+   // Language donut from real repo data
+   const counts={};own.forEach(r=>{if(r.language)counts[r.language]=(counts[r.language]||0)+1;});
+   const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);
+   const total=entries.reduce((a,e)=>a+e[1],0)||1;let offset=25,svg='';
+   entries.forEach(([lang,n],i)=>{const pct=n/total*100;
+     svg+='<circle r="15.915" cx="21" cy="21" fill="transparent" stroke="'+COLORS[i%COLORS.length]+'" stroke-width="5" stroke-dasharray="'+pct+' '+(100-pct)+'" stroke-dashoffset="'+offset+'"><title>'+esc(lang)+': '+n+' repos</title></circle>';
+     offset-=pct;});
+   document.getElementById('langDonut').innerHTML=svg+'<text x="21" y="20" text-anchor="middle" fill="#e8edf7" font-size="6" font-weight="800">'+own.length+'</text><text x="21" y="25.5" text-anchor="middle" fill="#9fb0cc" font-size="3.2">public repos</text>';
+   document.getElementById('langLegend').innerHTML=entries.map(([lang,n],i)=>'<li><span class="dot" style="background:'+COLORS[i%COLORS.length]+'"></span>'+esc(lang)+' — '+n+' repos ('+Math.round(n/total*100)+'%)</li>').join('');
+ })
+ .catch(()=>{
+   document.getElementById('latestStatus').innerHTML='Live list could not load right now (GitHub API limit) — see everything at <a href="https://github.com/AwaisSabit?tab=repositories" target="_blank" rel="noopener">github.com/AwaisSabit</a>.';
+   document.getElementById('langLegend').innerHTML='<li>Live language data unavailable right now.</li>';
+ });
+
 </script>
 </body>
 </html>
