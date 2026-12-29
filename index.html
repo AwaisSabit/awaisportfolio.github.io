@@ -1616,20 +1616,47 @@ window.__awaitifyInput=function(code){
   var pages=[{template:'grid',elements:[]}];
   var pageIdx=0,selected=-1,selectedIndices=[],draft=null,laserTrail=[],marquee=null,textEditor=null;
   var undoStack=[],redoStack=[];
-  var drag=null,imageCache={},laserFrame=null;
-  function laserPoint(p){return {x:p.x,y:p.y,t:performance.now()};}
+  var drag=null,imageCache={},laserFrame=null,laserHead=null,laserTarget=null,laserLastT=0;
+  var LASER_LIFE=850;
+  function laserFade(age){var f=Math.max(0,Math.min(1,1-age/LASER_LIFE));return f*f*(3-2*f);}
   function animateLaser(){
     if(laserFrame)return;
-    var step=function(){
+    var step=function(now){
       laserFrame=null;
-      var cutoff=performance.now()-800;
+      now=now||performance.now();
+      var dt=Math.min(50,Math.max(1,now-(laserLastT||now-16)));laserLastT=now;
+      var moving=false;
+      if(laserHead&&laserTarget){
+        var dx=laserTarget.x-laserHead.x,dy=laserTarget.y-laserHead.y,dist=Math.hypot(dx,dy);
+        if(dist>0.4){
+          moving=true;
+          var k=1-Math.exp(-dt/42);
+          var nx=laserHead.x+dx*k,ny=laserHead.y+dy*k;
+          var last=laserTrail[laserTrail.length-1];
+          var seg=last?Math.hypot(nx-last.x,ny-last.y):0;
+          var steps=Math.max(1,Math.ceil(seg/5));
+          for(var s=1;s<=steps;s++){
+            var px=last?last.x+(nx-last.x)*s/steps:nx,py=last?last.y+(ny-last.y)*s/steps:ny;
+            laserTrail.push({x:px,y:py,t:now,v:seg/Math.max(1,dt)});
+          }
+          laserHead={x:nx,y:ny};
+        }else laserHead={x:laserTarget.x,y:laserTarget.y};
+      }
+      var cutoff=now-LASER_LIFE;
       laserTrail=laserTrail.filter(function(p){return (p.t||0)>cutoff;});
+      if(laserTrail.length>220)laserTrail=laserTrail.slice(-220);
       render();
-      if(laserTrail.length)laserFrame=requestAnimationFrame(step);
+      if(laserTrail.length||moving)laserFrame=requestAnimationFrame(step);
+      else laserLastT=0;
     };
     laserFrame=requestAnimationFrame(step);
   }
-  function pushLaser(p){laserTrail.push(laserPoint(p));if(laserTrail.length>90)laserTrail.shift();render();animateLaser();}
+  function pushLaser(p){
+    laserTarget={x:p.x,y:p.y};
+    if(!laserHead){laserHead={x:p.x,y:p.y};laserTrail.push({x:p.x,y:p.y,t:performance.now(),v:0});}
+    animateLaser();
+  }
+  function resetLaser(p){laserTrail=[];laserHead=p?{x:p.x,y:p.y}:null;laserTarget=p?{x:p.x,y:p.y}:null;if(p)laserTrail.push({x:p.x,y:p.y,t:performance.now(),v:0});animateLaser();}
   function page(){return pages[pageIdx];}
   function els(){return page().elements;}
   function setSelection(list){
@@ -1830,17 +1857,21 @@ window.__awaitifyInput=function(code){
       ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
       for(var li=1;li<laserTrail.length;li++){
         var a=laserTrail[li-1],b=laserTrail[li];
-        var age=Math.max(0,now-(b.t||now)),fade=Math.max(0,1-age/750);
+        var age=Math.max(0,now-(b.t||now)),fade=laserFade(age);
         if(fade<=0)continue;
-        var grad=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+        var prev=laserTrail[Math.max(0,li-2)];
+        var mx1=(prev.x+a.x)/2,my1=(prev.y+a.y)/2,mx2=(a.x+b.x)/2,my2=(a.y+b.y)/2;
+        var grad=ctx.createLinearGradient(mx1,my1,mx2,my2);
         grad.addColorStop(0,'rgba(249,115,22,'+(.10*fade)+')');
         grad.addColorStop(.55,'rgba(239,68,68,'+(.55*fade)+')');
         grad.addColorStop(1,'rgba(255,255,255,'+(.95*fade)+')');
-        ctx.strokeStyle=grad;ctx.lineWidth=(3+7*(li/laserTrail.length)*fade)/view.scale;
+        var taper=.35+.65*(li/laserTrail.length);
+        var velW=Math.max(4,Math.min(11,11-(b.v||0)*3.2));
+        ctx.strokeStyle=grad;ctx.lineWidth=(velW*taper*(0.35+0.65*fade))/view.scale;
         ctx.shadowColor='rgba(239,68,68,'+(.9*fade)+')';ctx.shadowBlur=18*fade/view.scale;
-        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(mx1,my1);ctx.quadraticCurveTo(a.x,a.y,mx2,my2);ctx.stroke();
       }
-      var last=laserTrail[laserTrail.length-1],lastFade=Math.max(0,1-Math.max(0,now-(last.t||now))/750);
+      var last=laserTrail[laserTrail.length-1],lastFade=laserFade(Math.max(0,now-(last.t||now)));
       if(lastFade>0){
         var r=16/view.scale;
         var glow=ctx.createRadialGradient(last.x,last.y,0,last.x,last.y,r);
@@ -2043,7 +2074,7 @@ window.__awaitifyInput=function(code){
     try{canvas.setPointerCapture(e.pointerId);}catch(err){}
     var p=toBoard(e);
     if(tool==='pan'||e.button===1){drag={kind:'pan',sx:e.clientX,sy:e.clientY,ox:view.ox,oy:view.oy};canvas.style.cursor='grabbing';return;}
-    if(tool==='laser'){drag={kind:'laser'};laserTrail=[];pushLaser(p);return;}
+    if(tool==='laser'){drag={kind:'laser'};resetLaser(p);return;}
     if(tool==='text'||tool==='sticky'){
       startTextEditor(p,tool,-1);
       return;
@@ -2098,7 +2129,12 @@ window.__awaitifyInput=function(code){
   }
   canvas.addEventListener('pointermove',function(e){
     var p=toBoard(e);
-    if(tool==='laser'&&!drag){pushLaser(p);return;}
+    if(tool==='laser'){
+      var coalesced=(e.getCoalescedEvents?e.getCoalescedEvents():[]);
+      if(coalesced.length>1){coalesced.forEach(function(ce){pushLaser(toBoard(ce));});}
+      else pushLaser(p);
+      return;
+    }
     if(!drag){updateHoverCursor(p);return;}
     updateHoverCursor(p);
     if(drag.kind==='pan'){view.ox=drag.ox+(e.clientX-drag.sx);view.oy=drag.oy+(e.clientY-drag.sy);render();}
@@ -2425,7 +2461,7 @@ window.__awaitifyInput=function(code){
   loadSaved(true);
   syncButtons();render();
   /* exposed for automated checks */
-  window.__teachingBoard={get pages(){return pages;},get pageIdx(){return pageIdx;},get selected(){return selected;},get selectedIndices(){return selectedIndices.slice();},get tool(){return tool;},get color(){return color;},setTool:setTool,render:render,gotoPage:gotoPage,duplicateSelected:duplicateSelected,deleteSelected:deleteSelected,setSelection:setSelection,setTemplate:setTemplate,startTextEditor:startTextEditor,commitTextEditor:commitTextEditor,cancelTextEditor:cancelTextEditor,runBoardCode:runBoardCode,setBoardCodeLang:setBoardCodeLang,addImageFile:addImageFile,restoreFullscreenAfterImage:restoreFullscreenAfterImage,get wasFullscreenBeforeImage(){return wasFullscreenBeforeImage;},set wasFullscreenBeforeImage(v){wasFullscreenBeforeImage=!!v;},get laserTrail(){return laserTrail.slice();},cornerAt:cornerAt,updateHoverCursor:updateHoverCursor,drawTemplate:drawTemplate,drawElement:drawElement,bbox:bbox};
+  window.__teachingBoard={get pages(){return pages;},get pageIdx(){return pageIdx;},get selected(){return selected;},get selectedIndices(){return selectedIndices.slice();},get tool(){return tool;},get color(){return color;},setTool:setTool,render:render,gotoPage:gotoPage,duplicateSelected:duplicateSelected,deleteSelected:deleteSelected,setSelection:setSelection,setTemplate:setTemplate,startTextEditor:startTextEditor,commitTextEditor:commitTextEditor,cancelTextEditor:cancelTextEditor,runBoardCode:runBoardCode,setBoardCodeLang:setBoardCodeLang,addImageFile:addImageFile,restoreFullscreenAfterImage:restoreFullscreenAfterImage,get wasFullscreenBeforeImage(){return wasFullscreenBeforeImage;},set wasFullscreenBeforeImage(v){wasFullscreenBeforeImage=!!v;},get laserTrail(){return laserTrail.slice();},get laserHead(){return laserHead?{x:laserHead.x,y:laserHead.y}:null;},pushLaser:pushLaser,resetLaser:resetLaser,laserFade:laserFade,cornerAt:cornerAt,updateHoverCursor:updateHoverCursor,drawTemplate:drawTemplate,drawElement:drawElement,bbox:bbox};
 })();
 </script>
 </body>
