@@ -13,14 +13,20 @@ body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-ap
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,15,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-nav .wrap{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.85rem 1.25rem}
-nav .logo{font-weight:800;font-size:1.1rem;color:var(--text)}
-nav .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-nav ul{display:flex;gap:1.4rem;list-style:none}
-nav ul a{color:var(--muted);font-weight:600;font-size:.95rem}
-nav ul a:hover{color:var(--text);text-decoration:none}
-@media(max-width:760px){nav .wrap{flex-wrap:wrap;gap:.4rem}nav ul{gap:.85rem;flex-wrap:wrap}nav ul a{font-size:.82rem}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:linear-gradient(90deg,rgba(11,15,23,.78),rgba(22,28,52,.72),rgba(11,15,23,.78));backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(56,189,248,.28);box-shadow:0 10px 34px rgba(0,0,0,.38)}
+nav .wrap{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.25rem;gap:1rem}
+nav .logo{font-weight:900;font-size:1.18rem;color:var(--text);letter-spacing:.01em;transition:transform .25s,filter .25s}
+nav .logo:hover{text-decoration:none;transform:scale(1.05);filter:drop-shadow(0 0 10px rgba(56,189,248,.65))}
+nav .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3),var(--accent));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s linear infinite}
+nav ul{display:flex;gap:.35rem;list-style:none;align-items:center}
+nav ul a{position:relative;display:inline-block;color:var(--muted);font-weight:650;font-size:.93rem;padding:.42rem .62rem;border-radius:999px;transition:color .22s,transform .22s,background .22s,text-shadow .22s}
+nav ul a:after{content:'';position:absolute;left:50%;bottom:2px;height:2px;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:translateX(-50%);transition:width .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 10px rgba(56,189,248,.8)}
+nav ul a:hover,nav ul a.active{color:#fff;text-decoration:none;transform:translateY(-2px) scale(1.06);background:rgba(56,189,248,.12);text-shadow:0 0 14px rgba(56,189,248,.75)}
+nav ul a:hover:after,nav ul a.active:after{width:72%}
+#navToggle{display:none;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.4);color:var(--text);border-radius:10px;padding:.35rem .65rem;font-size:1.15rem;cursor:pointer;transition:transform .2s,background .2s}
+#navToggle:hover{transform:scale(1.08);background:rgba(56,189,248,.25)}
+@media(max-width:920px){#navToggle{display:block}nav ul{display:none;position:absolute;top:100%;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:.15rem;padding:.7rem;background:rgba(13,19,34,.96);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 50px rgba(0,0,0,.55)}nav ul.open{display:flex;animation:navDrop .28s ease}nav ul a{display:block;padding:.6rem .8rem}@keyframes navDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}}
+@media(prefers-reduced-motion:reduce){nav .logo span{animation:none}nav ul a,nav .logo{transition:none}}
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding:7rem 1.25rem 4rem;background:radial-gradient(900px 500px at 15% 10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(800px 500px at 85% 20%,rgba(167,139,250,.16),transparent 60%),radial-gradient(700px 500px at 50% 100%,rgba(52,211,153,.10),transparent 60%),var(--bg)}
 .hero .wrap{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center;width:100%}
 @media(max-width:820px){.hero .wrap{grid-template-columns:1fr;text-align:center}}
@@ -125,6 +131,14 @@ h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 .about-detail{color:var(--muted);max-width:820px;margin-top:1.2rem;font-size:1.02rem}
 .about-detail b{color:var(--text)}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.jcard{transition:none}}
+.cta-banner{position:relative;overflow:hidden;margin-top:1.3rem;text-align:center;padding:3rem 1.6rem;border-radius:24px;border:1px solid rgba(56,189,248,.45);background:linear-gradient(120deg,rgba(56,189,248,.20),rgba(167,139,250,.20),rgba(52,211,153,.16));background-size:220% 220%;animation:ctaShift 9s ease infinite}
+@keyframes ctaShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.cta-banner p{color:var(--text);max-width:680px;margin:.7rem auto 1.6rem;font-size:1.08rem}
+.cta-banner .btns{justify-content:center}
+.cta-glow{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(56,189,248,.28),transparent 45%),radial-gradient(circle at 75% 70%,rgba(167,139,250,.28),transparent 45%);animation:ctaGlow 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ctaGlow{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.08)}}
+.cta-banner>*{position:relative}
+@media(prefers-reduced-motion:reduce){.cta-banner,.cta-glow{animation:none}}
 footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--muted)}
 </style>
 </head>
@@ -132,7 +146,8 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top">Awais <span>Sabit</span></a>
-    <ul>
+    <button id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+    <ul id="navMenu">
       <li><a href="#about">About</a></li>
       <li><a href="#agentic">Agentic AI</a></li>
       <li><a href="#graphs">Graphs</a></li>
@@ -278,8 +293,8 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 <section id="services">
   <div class="wrap">
     <div class="reveal">
-      <h2>API development &amp; <span class="grad">services</span></h2>
-      <p class="sub">What I can build for you — real systems, tested and documented, with honest limits stated up front.</p>
+      <h2>Solution Provider &amp; <span class="grad">Services</span></h2>
+      <p class="sub">I am a solution provider: you bring the problem, I design, build, test and deploy the working system — then explain it clearly, with honest limits stated up front. Manual work to automate, an idea that needs a web app, data that needs answers, or a team that needs training — that is the work I do.</p>
     </div>
     <div class="grid">
       <article class="card reveal"><h3>🔌 REST API Development</h3><p>Clean, documented APIs with Django REST Framework, FastAPI and Flask — JWT/OAuth authentication, validation, pagination, rate limiting and OpenAPI docs.</p><div class="tags"><span class="tag">Django REST</span><span class="tag p">FastAPI</span><span class="tag">JWT / OAuth</span></div></article>
@@ -288,6 +303,26 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <article class="card reveal"><h3>🤖 AI Agents &amp; Automation</h3><p>Working agents with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI — tools, memory/state, multi-agent workflows, tested before delivery.</p><div class="tags"><span class="tag">LangGraph</span><span class="tag p">CrewAI</span><span class="tag">Automation</span></div></article>
       <article class="card reveal"><h3>📊 ML Tools &amp; Data Apps</h3><p>Machine learning with honest held-out numbers — forecasting, classification, dashboards in Streamlit, data cleaning and reporting pipelines.</p><div class="tags"><span class="tag">scikit-learn</span><span class="tag p">Streamlit</span><span class="tag">Pandas</span></div></article>
       <article class="card reveal"><h3>🎓 Training &amp; Workshops</h3><p>Project-based training in Python, Django, AI and agentic development — hundreds of students trained, curriculum design and hands-on bootcamps.</p><div class="tags"><span class="tag">Python</span><span class="tag p">AI Training</span><span class="tag">Workshops</span></div></article>
+    </div>
+
+    <div class="routine reveal" style="margin-top:1.3rem">
+      <h2>My complete <span class="grad">skill set</span></h2>
+      <p class="sub" style="margin-bottom:1.2rem">Everything below is used in real, tested projects on my GitHub — not just listed.</p>
+      <div class="skills">
+        <div class="skill"><h3>🐍 Languages &amp; Backend</h3><div class="badges"><span class="badge">Python</span><span class="badge">Django</span><span class="badge">Django REST Framework</span><span class="badge">Flask</span><span class="badge">FastAPI</span><span class="badge">Channels / WebSockets</span><span class="badge">SQL</span><span class="badge">JavaScript</span></div></div>
+        <div class="skill"><h3>🤖 Agentic AI &amp; Automation</h3><div class="badges"><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">CrewAI</span><span class="badge">AutoGen</span><span class="badge">LlamaIndex</span><span class="badge">PydanticAI</span><span class="badge">Agent Skills</span><span class="badge">Prompt Engineering</span><span class="badge">OpenAI / Gemini / Groq APIs</span></div></div>
+        <div class="skill"><h3>📊 Data &amp; Machine Learning</h3><div class="badges"><span class="badge">scikit-learn</span><span class="badge">NumPy</span><span class="badge">Pandas</span><span class="badge">Matplotlib / Seaborn</span><span class="badge">OpenCV</span><span class="badge">Streamlit</span><span class="badge">PostgreSQL</span><span class="badge">SQLite</span></div></div>
+        <div class="skill"><h3>🎨 Frontend &amp; Craft</h3><div class="badges"><span class="badge">HTML5</span><span class="badge">CSS3</span><span class="badge">Tailwind CSS</span><span class="badge">Bootstrap</span><span class="badge">Git &amp; GitHub</span><span class="badge">Pytest</span><span class="badge">REST APIs</span><span class="badge">CLI Tools</span><span class="badge">Teaching &amp; Curriculum</span></div></div>
+      </div>
+    </div>
+    <div class="cta-banner reveal">
+      <div class="cta-glow" aria-hidden="true"></div>
+      <h2>🚀 Let’s talk about <span class="grad">your project</span></h2>
+      <p>Have an idea, a business problem, or a team to train? Tell me what you want to build — I will reply with a clear plan, honest timeline and next step.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://wa.me/923094423454?text=Assalam-o-Alaikum%20Sir%20Awais%2C%20I%20found%20you%20through%20your%20GitHub%20portfolio.%20I%20would%20like%20to%20talk%20about%20my%20project%20with%20you.%20Please%20let%20me%20know%20a%20suitable%20time%20to%20talk.%20Thank%20you." target="_blank" rel="noopener">💬 Talk on WhatsApp</a>
+        <a class="btn ghost" href="mailto:awaissabit@gmail.com?subject=Let%27s%20talk%20about%20my%20project">✉️ Email me</a>
+      </div>
     </div>
     <div class="routine reveal" style="margin-top:1.3rem">
       <h2>Currently <span class="grad">exploring</span></h2>
@@ -582,6 +617,7 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
 #chatForm{display:flex;gap:8px;padding:12px;border-top:1px solid #26355c}
 #chatInput{flex:1;background:#0a1120;border:1px solid #26355c;border-radius:10px;color:#e8edf7;padding:10px;font-size:13.5px}
 #chatSend{background:#2e9bff;border:none;color:#fff;border-radius:10px;padding:0 16px;cursor:pointer;font-weight:700}
+.streamCursor{display:inline-block;color:#38bdf8;animation:blink 0.8s steps(1) infinite;margin-left:1px}
 @media(max-width:560px){#chatFab .fabLabel{display:none}#chatFab{padding:0;width:56px;justify-content:center}}
 @media(prefers-reduced-motion:reduce){#chatFab,#waFab,.msg,.chip,.thinkDots span{animation:none}#chatPanel{transition:none}}
 </style>
@@ -598,7 +634,7 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
 const KB=[
  {k:['agent skill','skills repo','19 skills'],a:"His Agent Skills project is a set of 19 reusable, validated skills for AI coding agents — code review, debugging, test writing, security audit, refactoring, performance and more. Each skill is independent, with instructions, references, runnable examples and a validation script. See github.com/AwaisSabit/agent-skills"},
  {k:['agentic','agent','langchain','langgraph','crewai','autogen','llamaindex','pydanticai'],a:"Agentic AI is a daily focus: he builds one AI agent every day, rotating LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI — agents with real tools, memory/state, tests and runnable demos, tested with mock models and free APIs."},
- {k:['api','service','build for','hire him','offer','freelance'],a:"Services: REST API development (Django REST, FastAPI, Flask, JWT/OAuth), third-party and AI API integration (OpenAI, Gemini, Groq), Django web applications, AI agents and automation, ML tools and Streamlit data apps, plus Python/AI training and workshops. Message him on WhatsApp or email awaissabit@gmail.com to discuss."},
+ {k:['api','service','build for','hire him','offer','freelance'],a:"As a solution provider he offers: Django web applications, REST API development (Django REST, FastAPI, Flask, JWT/OAuth), third-party and AI API integration (OpenAI, Gemini, Groq), Django web applications, AI agents and automation, ML tools and Streamlit data apps, plus Python/AI training and workshops. Message him on WhatsApp or email awaissabit@gmail.com to discuss."},
  {k:['whatsapp','message him','chat with'],a:"You can message him on WhatsApp — tap the green WhatsApp button on this page and a professional message is already written for you. Or email awaissabit@gmail.com."},
  {k:['project','built','portfolio','github','repo'],a:"He has 40+ public projects on GitHub (github.com/AwaisSabit). Highlights: JudgeFlow (Python coding judge, 104 exercises), BoardFlow (collaborative whiteboard), PDFForge (33 PDF tools), ChatFlow (real-time chat), TeachFlow (course platform), Agent Skills (19 agent skills), Lahore House Price Predictor (12,781 real listings), ClinicQueue, ParcelTrack, DemandCast and GradeLens. He builds two projects plus one AI agent daily and pushes at night — the Latest on GitHub section above updates automatically."},
  {k:['skill','stack','technolog','language','framework'],a:"Core skills: Python, Django, Flask, FastAPI, Streamlit, machine learning (scikit-learn, pandas, NumPy), PostgreSQL/SQLite, REST APIs, and Agentic AI with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI. He also builds reusable Agent Skills for AI coding agents."},
@@ -617,9 +653,19 @@ function answer(q){q=' '+q.toLowerCase()+' ';let best=null,score=0;KB.forEach(e=
 const panel=document.getElementById('chatPanel'),msgs=document.getElementById('chatMsgs'),chips=document.getElementById('chatChips');
 function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
 function showThinking(){const d=document.createElement('div');d.className='msg bot thinking';d.innerHTML='Thinking… <span class="thinkDots"><span></span><span></span><span></span></span>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
-function ask(q){add(q,'user');const t=showThinking();setTimeout(()=>{t.remove();add(answer(q),'bot');},900);}
+let streamTimer=null;
+function streamAnswer(text){
+  const d=document.createElement('div');d.className='msg bot streaming';msgs.appendChild(d);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.textContent=text;d.classList.remove('streaming');msgs.scrollTop=msgs.scrollHeight;return;}
+  const words=text.split(/(\s+)/);let i=0;
+  const cursor=document.createElement('span');cursor.className='streamCursor';cursor.textContent='▍';
+  const body=document.createElement('span');d.appendChild(body);d.appendChild(cursor);
+  streamTimer=setInterval(()=>{body.textContent+=words.slice(i,i+3).join('');i+=3;msgs.scrollTop=msgs.scrollHeight;
+    if(i>=words.length){clearInterval(streamTimer);streamTimer=null;cursor.remove();d.classList.remove('streaming');}},24);
+}
+function ask(q){add(q,'user');const t=showThinking();setTimeout(()=>{t.remove();streamAnswer(answer(q));},900);}
 function renderChips(){chips.innerHTML='';CHIP_QUESTIONS.forEach((q,i)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=q;b.style.animationDelay=(i*0.08)+'s';b.onclick=()=>ask(q);chips.appendChild(b);});}
-function resetChat(){msgs.innerHTML='';add(GREETING,'bot');renderChips();}
+function resetChat(){if(streamTimer){clearInterval(streamTimer);streamTimer=null;}msgs.innerHTML='';add(GREETING,'bot');renderChips();}
 let greeted=false;
 document.getElementById('chatFab').onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')&&!greeted){greeted=true;resetChat();}};
 document.getElementById('chatClose').onclick=()=>panel.classList.remove('open');
@@ -628,6 +674,22 @@ const chipsToggle=document.getElementById('chatChipsToggle');
 chipsToggle.onclick=()=>{const hidden=chips.classList.toggle('hidden');chipsToggle.textContent=hidden?'Suggestions ▴':'Suggestions ▾';chipsToggle.setAttribute('aria-expanded',String(!hidden));};
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('chatInput');const q=i.value.trim();if(!q)return;i.value='';ask(q);};
 if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
+})();
+</script>
+
+<script>
+(function(){
+  var toggle=document.getElementById('navToggle'),menu=document.getElementById('navMenu');
+  if(toggle&&menu){
+    toggle.addEventListener('click',function(){var open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',open);toggle.textContent=open?'✕':'☰';});
+    menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰';}});
+  }
+  var links=[].slice.call(document.querySelectorAll('#navMenu a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.remove('active');});var a=map[en.target.id];if(a)a.classList.add('active');}});
+  },{rootMargin:'-35% 0px -55% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
 })();
 </script>
 </body>
