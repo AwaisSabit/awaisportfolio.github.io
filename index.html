@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 <section id="try">
   <div class="wrap reveal">
     <h2>Try Python in your <span class="grad">browser</span></h2>
-    <p class="sub">A real Python compiler (Pyodide) running fully on your device — edit the code and press Run — input() works too, it will ask you. Nothing is sent to a server.</p>
+    <p class="sub">A real Python compiler (Pyodide) running fully on your device — edit the code and press Run — input() works too, it will ask you. Nothing is sent to a server.<br><strong>⏳ First run can take a few seconds</strong> while Python loads in your browser — after that, runs are fast.</p>
     <div class="compiler glass">
       <label for="pyCode"><b>Python code</b></label>
       <textarea id="pyCode" spellcheck="false">skills = ["Python", "Django", "LangGraph", "CrewAI"]
@@ -799,7 +799,7 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     btn.disabled=true;
     try{
       if(!pyodide){
-        out.textContent='Loading Python in your browser…';
+        out.textContent='⏳ Loading Python… first run takes a few seconds, please wait.';
         if(!loading)loading=loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
         await loading;
         pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
