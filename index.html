@@ -108,6 +108,23 @@ h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 .timeline p{color:var(--muted);font-size:.95rem}
 .cert{list-style:none}.cert li{padding:.55rem 0;border-bottom:1px solid var(--line);color:var(--muted)}
 .cert li:last-child{border-bottom:none}.cert b{color:var(--text)}
+
+.marquee{overflow:hidden;margin:2rem 0 .4rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:.8rem;width:max-content;animation:marqueeRun 28s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marqueeRun{to{transform:translateX(-50%)}}
+.mq{white-space:nowrap;padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:.92rem}
+.mq b{color:var(--accent)}
+.journey{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:1rem;overflow-x:auto;padding:1.4rem .2rem 1.2rem;scroll-snap-type:x mandatory}
+.jcard{scroll-snap-align:start;background:linear-gradient(160deg,rgba(56,189,248,.12),rgba(167,139,250,.10));border:1px solid var(--line);border-radius:18px;padding:1.3rem;transition:transform .35s,border-color .35s;transform-style:preserve-3d;will-change:transform}
+.jcard:hover{border-color:var(--accent)}
+.jcard .yr{font-size:1.5rem;font-weight:900}
+.jcard h3{margin:.35rem 0;font-size:1.05rem}
+.jcard p{color:var(--muted);font-size:.92rem}
+.jcard .icon{font-size:1.7rem}
+.about-detail{color:var(--muted);max-width:820px;margin-top:1.2rem;font-size:1.02rem}
+.about-detail b{color:var(--text)}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.jcard{transition:none}}
 footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--muted)}
 </style>
 </head>
@@ -160,6 +177,10 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <div class="stat"><div class="num"><span class="count" data-to="19">0</span></div><div class="lbl">Reusable AI agent skills</div></div>
       <div class="stat"><div class="num"><span class="count" data-to="100">0</span>s</div><div class="lbl">Of students trained</div></div>
     </div>
+    <p class="about-detail">In detail: I am an <b>AI Engineer</b>, <b>Python Developer</b> and <b>Tech Instructor</b> from Lahore, and a <b>Google Certified Educator</b>. For 4+ years I have taught <b>hundreds of students</b> Python, Django, machine learning and AI across institutes and online — always project-first, so learners ship real software, not just theory. On GitHub I build in the open: <b>40+ public projects</b>, and every day I ship <b>two finished projects plus one AI agent</b> (LangChain, LangGraph, CrewAI and friends), tested and documented with honest limits. My <b>Agent Skills</b> library gives AI coding agents 19 reusable skills — code review, debugging, testing, security — each independent and validated. Build it. Deploy it. Then teach it.</p>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"></div></div>
+    <div class="journey" id="journey" aria-label="My journey timeline"></div>
+
   </div>
 </section>
 
@@ -205,6 +226,11 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
         <h3>⚡ Core strengths</h3>
         <p class="note">Where my daily building time goes.</p>
         <div id="skillBars"></div>
+      </div>
+      <div class="chart">
+        <h3>🧱 Projects by stack</h3>
+        <p class="note">Live from GitHub — my public repos grouped by stack, from their names and topics.</p>
+        <div id="stackBars"><p class="note">Loading from GitHub…</p></div>
       </div>
       <div class="chart">
         <h3>🟩 GitHub contribution activity</h3>
@@ -422,6 +448,46 @@ document.querySelectorAll('.chart').forEach(el=>chartIO.observe(el));
     requestAnimationFrame(draw);})();
 })();
 
+
+// --- About marquee + journey (3D-tilt cards) ---
+(function(){
+  const roles=["AI Engineer","Python Developer","Tech Instructor","Django","Flask","FastAPI","LangChain","LangGraph","CrewAI","Agent Skills","Machine Learning","Streamlit","Google Certified Educator","Build it. Deploy it. Then teach it."];
+  const half=roles.map(r=>'<span class="mq"><b>✦</b> '+r+'</span>').join('');
+  document.getElementById('mqTrack').innerHTML=half+half;
+  const journey=[
+   ["2023","🎓","Specialist Skills College","Started teaching full-stack Python in Lahore — Python, Django and web development, project by project."],
+   ["2023–25","🌍","Bytex Trainings (Remote)","Taught Python and Django to remote students: frontend, backend, REST APIs and real-world projects."],
+   ["2024","🎓","BS Computer Science","Graduated from Superior University, Lahore — and kept building and teaching side by side."],
+   ["2025","🤖","KIPS School","Tech & Robotics Trainer — AI and Arduino robotics sessions for school students."],
+   ["2025","🏛️","University of Engineering & Technology, Lahore","Python, Web, AI/ML Trainer — structured courses, assignments, quizzes and hands-on projects."],
+   ["2026","🚀","Enablers HQ, Johar Town","AI & Python Trainer — bootcamps on AI automation and building AI websites with Django."],
+   ["Now","🧠","AI Engineer — daily builds","Two projects + one AI agent shipped every day, 40+ public repos, and 19 Agent Skills for coding agents."]
+  ];
+  document.getElementById('journey').innerHTML=journey.map(([yr,icon,t,d])=>'<article class="jcard"><div class="icon">'+icon+'</div><div class="yr grad">'+yr+'</div><h3>'+t+'</h3><p>'+d+'</p></article>').join('');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.jcard').forEach(card=>{
+      card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();
+        const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        card.style.transform='perspective(700px) rotateY('+(x*10)+'deg) rotateX('+(-y*10)+'deg) translateY(-4px)';});
+      card.addEventListener('mouseleave',()=>card.style.transform='');
+    });
+  }
+})();
+
+// --- Projects by stack graph (from live repo data) ---
+function renderStackBars(repos){
+  const rules=[["Django",/-django|django/],["Flask",/-flask|flask/],["FastAPI",/-fastapi|fastapi/],["Python CLI",/-cli|toolkit|forge/],["Machine Learning",/-ml|predictor|analyzer|sentiment|forecast/],["Streamlit",/-streamlit|streamlit/],["AI Agents & Skills",/agent|langchain|langgraph|crewai/]];
+  const counts={};let other=0;
+  repos.forEach(r=>{const hay=(r.name+' '+((r.topics||[]).join(' '))).toLowerCase();
+    const hit=rules.find(([,re])=>re.test(hay));
+    if(hit)counts[hit[0]]=(counts[hit[0]]||0)+1;else other++;});
+  const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  if(other)entries.push(["Other",other]);
+  const max=Math.max(...entries.map(e=>e[1]),1);
+  document.getElementById('stackBars').innerHTML=entries.map(([n,v])=>'<div class="bar-row"><span>'+n+'</span><div class="bar-track"><div class="bar-fill" data-w="'+Math.round(v/max*100)+'"></div></div><span>'+v+'</span></div>').join('');
+  requestAnimationFrame(()=>setTimeout(()=>document.querySelectorAll('#stackBars .bar-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120)),60));
+}
+
 // --- Live GitHub data: latest repos + language graph (auto-updates on new pushes) ---
 const EXCLUDE=new Set(["AwaisSabit","awaisportfolio.github.io"]);
 const COLORS=["#38bdf8","#a78bfa","#34d399","#fbbf24","#f472b6","#60a5fa","#94a3b8"];
@@ -454,6 +520,7 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
                   .sort((a,b)=>new Date(b.pushed_at)-new Date(a.pushed_at));
    if(!own.length)throw new Error('no repos');
    document.getElementById('latestGrid').innerHTML=own.slice(0,9).map(repoCard).join('');
+   renderStackBars(own);
    document.getElementById('latestStatus').textContent='Showing the 9 most recently updated of '+own.length+' public projects — live from GitHub.';
    const counts={};own.forEach(r=>{if(r.language)counts[r.language]=(counts[r.language]||0)+1;});
    const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,7);
@@ -467,6 +534,7 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
  .catch(()=>{
    document.getElementById('latestStatus').innerHTML='Showing a recent snapshot — live list could not load right now (GitHub API limit). Everything at <a href="https://github.com/AwaisSabit?tab=repositories" target="_blank" rel="noopener">github.com/AwaisSabit</a>.';
    document.getElementById('langLegend').innerHTML='<li>Live language data unavailable right now.</li>';
+   document.getElementById('stackBars').innerHTML='<p class="note">Live stack data unavailable right now — see all projects on GitHub.</p>';
  });
 
 </script>
