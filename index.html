@@ -139,6 +139,21 @@ h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 @keyframes ctaGlow{from{transform:translate(-3%,-2%) scale(1)}to{transform:translate(3%,2%) scale(1.08)}}
 .cta-banner>*{position:relative}
 @media(prefers-reduced-motion:reduce){.cta-banner,.cta-glow{animation:none}}
+
+/* 3D + videos + compiler (concise) */
+#three3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+.hero .wrap{position:relative;z-index:1}
+.tilt{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(8px)}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.3rem}
+.vid{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid h3{padding:.9rem 1.1rem .2rem}.vid p{padding:0 1.1rem 1rem;color:var(--muted)}
+.compiler{border:1px solid var(--line);border-radius:16px;padding:1.2rem;background:linear-gradient(145deg,rgba(56,189,248,.08),rgba(167,139,250,.06))}
+.compiler textarea{width:100%;min-height:150px;background:#0b1020;color:#e5e7eb;border:1px solid var(--line);border-radius:12px;padding:1rem;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;box-sizing:border-box}
+.compiler pre{background:#05070f;color:#a7f3d0;border:1px solid var(--line);border-radius:12px;padding:1rem;min-height:64px;white-space:pre-wrap;word-break:break-word}
+@media(prefers-reduced-motion:reduce){.tilt{transition:none}}
 footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;color:var(--muted)}
 </style>
 </head>
@@ -156,13 +171,14 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <li><a href="#skills">Skills</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#routine">Daily Builds</a></li>
-      <li><a href="#cv">CV</a></li>
+      <li><a href="#watch">Videos</a></li><li><a href="#try">Try Python</a></li><li><a href="#cv">CV</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
+  <canvas id="three3d" aria-hidden="true"></canvas>
   <canvas id="particles" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55"></canvas>
   <div class="wrap">
     <div>
@@ -177,7 +193,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       </div>
     </div>
     <div>
-      <img class="avatar" src="https://github.com/AwaisSabit.png" alt="Awais Sabit working on a laptop" width="320" height="320">
+      <img class="avatar tilt glass" src="https://github.com/AwaisSabit.png" alt="Awais Sabit working on a laptop" width="320" height="320">
     </div>
   </div>
 </header>
@@ -284,7 +300,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
     <div class="skills">
       <div class="skill"><h3>🐍 Backend</h3><div class="badges"><span class="badge">Python</span><span class="badge">Django</span><span class="badge">Django REST</span><span class="badge">Flask</span><span class="badge">FastAPI</span><span class="badge">Channels / WebSockets</span></div></div>
       <div class="skill"><h3>🤖 AI &amp; Agents</h3><div class="badges"><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">CrewAI</span><span class="badge">AutoGen</span><span class="badge">LlamaIndex</span><span class="badge">PydanticAI</span></div></div>
-      <div class="skill"><h3>📊 Data &amp; ML</h3><div class="badges"><span class="badge">scikit-learn</span><span class="badge">Pandas</span><span class="badge">Streamlit</span><span class="badge">OpenCV</span><span class="badge">PostgreSQL</span><span class="badge">SQLite</span></div></div>
+      <div class="skill"><h3>🐍 Python Ecosystem (explored)</h3><div class="badges"><span class="badge">NumPy</span><span class="badge">Pandas</span><span class="badge">Matplotlib</span><span class="badge">Seaborn</span><span class="badge">scikit-learn</span><span class="badge">OpenCV</span><span class="badge">Pillow</span><span class="badge">Streamlit</span><span class="badge">Requests</span><span class="badge">OpenPyXL</span><span class="badge">python-docx</span><span class="badge">ReportLab</span><span class="badge">PyAutoGUI</span><span class="badge">Pyperclip</span><span class="badge">GitPython</span><span class="badge">PyGitHub</span></div></div>
       <div class="skill"><h3>🛠️ Craft</h3><div class="badges"><span class="badge">Git &amp; GitHub</span><span class="badge">Pytest</span><span class="badge">REST APIs</span><span class="badge">CLI tools</span><span class="badge">HTML / CSS / JS</span><span class="badge">Teaching</span></div></div>
     </div>
   </div>
@@ -311,7 +327,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <div class="skills">
         <div class="skill"><h3>🐍 Languages &amp; Backend</h3><div class="badges"><span class="badge">Python</span><span class="badge">Django</span><span class="badge">Django REST Framework</span><span class="badge">Flask</span><span class="badge">FastAPI</span><span class="badge">Channels / WebSockets</span><span class="badge">SQL</span><span class="badge">JavaScript</span></div></div>
         <div class="skill"><h3>🤖 Agentic AI &amp; Automation</h3><div class="badges"><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">CrewAI</span><span class="badge">AutoGen</span><span class="badge">LlamaIndex</span><span class="badge">PydanticAI</span><span class="badge">Agent Skills</span><span class="badge">Prompt Engineering</span><span class="badge">OpenAI / Gemini / Groq APIs</span></div></div>
-        <div class="skill"><h3>📊 Data &amp; Machine Learning</h3><div class="badges"><span class="badge">scikit-learn</span><span class="badge">NumPy</span><span class="badge">Pandas</span><span class="badge">Matplotlib / Seaborn</span><span class="badge">OpenCV</span><span class="badge">Streamlit</span><span class="badge">PostgreSQL</span><span class="badge">SQLite</span></div></div>
+        <div class="skill"><h3>🐍 Python Ecosystem &amp; Data</h3><div class="badges"><span class="badge">NumPy</span><span class="badge">Pandas</span><span class="badge">Matplotlib</span><span class="badge">Seaborn</span><span class="badge">scikit-learn</span><span class="badge">OpenCV</span><span class="badge">Pillow</span><span class="badge">Streamlit</span><span class="badge">Requests</span><span class="badge">OpenPyXL</span><span class="badge">python-docx</span><span class="badge">ReportLab</span><span class="badge">PyAutoGUI</span><span class="badge">Pyperclip</span><span class="badge">GitPython</span><span class="badge">PyGitHub</span><span class="badge">PostgreSQL</span><span class="badge">SQLite</span></div></div>
         <div class="skill"><h3>🎨 Frontend &amp; Craft</h3><div class="badges"><span class="badge">HTML5</span><span class="badge">CSS3</span><span class="badge">Tailwind CSS</span><span class="badge">Bootstrap</span><span class="badge">Git &amp; GitHub</span><span class="badge">Pytest</span><span class="badge">REST APIs</span><span class="badge">CLI Tools</span><span class="badge">Teaching &amp; Curriculum</span></div></div>
       </div>
     </div>
@@ -327,6 +343,39 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
     <div class="routine reveal" style="margin-top:1.3rem">
       <h2>Currently <span class="grad">exploring</span></h2>
       <p class="sub" style="margin-bottom:0">Agentic frameworks in depth — LangGraph state machines, CrewAI multi-agent crews, LlamaIndex document agents and PydanticAI typed agents — one new agent built and tested every day.</p>
+    </div>
+  </div>
+</section>
+
+
+<section id="watch">
+  <div class="wrap reveal">
+    <h2>Watch me <span class="grad">build &amp; teach</span></h2>
+    <p class="sub">Two videos from my channel — real builds, explained step by step.</p>
+    <div class="vid-grid">
+      <article class="vid tilt glass"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/WSQ1cVtFpps" title="Django ChatGPT clone — Awais Sabit" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><h3>Django ChatGPT Clone</h3><p>Building a ChatGPT-style app with Django.</p></article>
+      <article class="vid tilt glass"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/A5Tm54zub30" title="Python Automation and AI — Awais Sabit" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><h3>Python Automation &amp; AI</h3><p>Automating real work with Python and AI tools.</p></article>
+    </div>
+  </div>
+</section>
+<section id="try">
+  <div class="wrap reveal">
+    <h2>Try Python in your <span class="grad">browser</span></h2>
+    <p class="sub">A real Python compiler (Pyodide) running fully on your device — edit the code and press Run. Nothing is sent to a server.</p>
+    <div class="compiler glass">
+      <label for="pyCode"><b>Python code</b></label>
+      <textarea id="pyCode" spellcheck="false">skills = ["Python", "Django", "LangGraph", "CrewAI"]
+
+def factorial(n):
+    return 1 if n &lt;= 1 else n * factorial(n - 1)
+
+print("Awais builds with:", ", ".join(skills))
+print("5! =", factorial(5))</textarea>
+      <div class="btns" style="margin:1rem 0">
+        <button class="btn primary" id="pyRun" type="button">▶ Run Python</button>
+        <button class="btn ghost" id="pyClear" type="button">Clear output</button>
+      </div>
+      <pre id="pyOut" aria-live="polite">Output will appear here. First run loads Python (a few seconds)…</pre>
     </div>
   </div>
 </section>
@@ -637,7 +686,7 @@ const KB=[
  {k:['api','service','build for','hire him','offer','freelance'],a:"As a solution provider he offers: Django web applications, REST API development (Django REST, FastAPI, Flask, JWT/OAuth), third-party and AI API integration (OpenAI, Gemini, Groq), Django web applications, AI agents and automation, ML tools and Streamlit data apps, plus Python/AI training and workshops. Message him on WhatsApp or email awaissabit@gmail.com to discuss."},
  {k:['whatsapp','message him','chat with'],a:"You can message him on WhatsApp — tap the green WhatsApp button on this page and a professional message is already written for you. Or email awaissabit@gmail.com."},
  {k:['project','built','portfolio','github','repo'],a:"He has 40+ public projects on GitHub (github.com/AwaisSabit). Highlights: JudgeFlow (Python coding judge, 104 exercises), BoardFlow (collaborative whiteboard), PDFForge (33 PDF tools), ChatFlow (real-time chat), TeachFlow (course platform), Agent Skills (19 agent skills), Lahore House Price Predictor (12,781 real listings), ClinicQueue, ParcelTrack, DemandCast and GradeLens. He builds two projects plus one AI agent daily and pushes at night — the Latest on GitHub section above updates automatically."},
- {k:['skill','stack','technolog','language','framework'],a:"Core skills: Python, Django, Flask, FastAPI, Streamlit, machine learning (scikit-learn, pandas, NumPy), PostgreSQL/SQLite, REST APIs, and Agentic AI with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI. He also builds reusable Agent Skills for AI coding agents."},
+ {k:['skill','stack','technolog','language','framework'],a:"Core skills: Python, Django, Flask, FastAPI, Streamlit, machine learning and the Python ecosystem he has explored (NumPy, Pandas, Matplotlib, Seaborn, scikit-learn, OpenCV, Pillow, Streamlit, Requests, OpenPyXL, python-docx, ReportLab, PyAutoGUI, Pyperclip, GitPython, PyGitHub), PostgreSQL/SQLite, REST APIs, and Agentic AI with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI. He also builds reusable Agent Skills for AI coding agents."},
  {k:['experience','work','job','teach','trainer','instructor','career'],a:"Experience: AI/Python Trainer at Enablers Headquarters, Lahore (May 2026–present); Python, Web, AI/ML Trainer at University of Engineering & Technology, Lahore (Mar 2025–present); Tech & Robotics Trainer at KIPS School (Apr 2025–Nov 2026); Full Stack Python Trainer at Bytex Trainings, remote (Oct 2023–Feb 2025); and Specialist Skills College (Aug 2023–Jul 2024). He has trained hundreds of students in Python, web development and AI."},
  {k:['education','degree','university','study','bs'],a:"He holds a BS in Computer Science from Superior University, Lahore (graduated 2024)."},
  {k:['certif','google','credential'],a:"Certifications: Google Certified Educator Level 1 and Level 2, Generative AI for Educators (Gemini), Claude Code 101 (Anthropic), Data Science & Analytics (HP LIFE) and Python Developer (SoloLearn)."},
@@ -692,5 +741,83 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)obs.observe(el);});
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var canvas=document.getElementById('three3d');
+  if(canvas&&typeof THREE!=='undefined'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var renderer=null;
+    try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}catch(e){canvas.style.display='none';}
+    if(renderer){
+      var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,1,.1,100);camera.position.z=9;
+      var group=new THREE.Group();scene.add(group);
+      var geos=[new THREE.IcosahedronGeometry(.7,0),new THREE.TorusGeometry(.55,.2,10,24),new THREE.OctahedronGeometry(.65,0),new THREE.TorusKnotGeometry(.42,.14,64,10),new THREE.BoxGeometry(.8,.8,.8)];
+      var cols=[0x38bdf8,0xa78bfa,0x34d399,0xf472b6,0xfbbf24],meshes=[];
+      for(var i=0;i<22;i++){
+        var m=new THREE.Mesh(geos[i%geos.length],new THREE.MeshStandardMaterial({color:cols[i%cols.length],wireframe:i%3===0,transparent:true,opacity:.75,roughness:.35,metalness:.25}));
+        m.position.set((Math.random()-.5)*14,(Math.random()-.5)*7,(Math.random()-.5)*5);
+        m.rotation.set(Math.random()*3,Math.random()*3,0);
+        m.userData={rx:(Math.random()-.5)*.012,ry:(Math.random()-.5)*.012,ph:Math.random()*6.28};
+        group.add(m);meshes.push(m);
+      }
+      scene.add(new THREE.AmbientLight(0xffffff,.75));
+      var light=new THREE.PointLight(0x38bdf8,1.6,40);light.position.set(5,4,6);scene.add(light);
+      var mx=0,my=0,visible=true,raf=null;
+      addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;},{passive:true});
+      function resize(){var r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));camera.aspect=r.width/Math.max(r.height,1);camera.updateProjectionMatrix();}
+      resize();addEventListener('resize',resize);
+      var t0=performance.now();
+      function frame(now){
+        if(!visible){raf=null;return;}
+        var t=(now-t0)/1000;
+        meshes.forEach(function(m){m.rotation.x+=m.userData.rx;m.rotation.y+=m.userData.ry;m.position.y+=Math.sin(t+m.userData.ph)*.0018;});
+        group.rotation.y+=(mx*.35-group.rotation.y)*.04;
+        group.rotation.x+=(-my*.22-group.rotation.x)*.04;
+        renderer.render(scene,camera);raf=requestAnimationFrame(frame);
+      }
+      new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(frame);}).observe(canvas);
+      raf=requestAnimationFrame(frame);
+    }
+  } else if(canvas){canvas.style.display='none';}
+  if(matchMedia('(hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.tilt,.card,.chart,.skill,.step,.stat').forEach(function(el){
+      el.classList.add('tilt');
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='perspective(800px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-3px)';});
+      el.addEventListener('pointerleave',function(){el.style.transform='';});
+    });
+  }
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('pyRun'),out=document.getElementById('pyOut'),code=document.getElementById('pyCode');
+  if(!btn)return;
+  var pyodide=null,loading=null;
+  document.getElementById('pyClear').onclick=function(){out.textContent='Output cleared.';};
+  function loadScript(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
+  btn.onclick=async function(){
+    btn.disabled=true;
+    try{
+      if(!pyodide){
+        out.textContent='Loading Python in your browser…';
+        if(!loading)loading=loadScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+        await loading;
+        pyodide=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});
+      }
+      out.textContent='Running…';
+      var lines=[];
+      pyodide.setStdout({batched:function(t){lines.push(t);}});
+      pyodide.setStderr({batched:function(t){lines.push(t);}});
+      await pyodide.runPythonAsync(code.value);
+      out.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try print(...))';
+    }catch(e){
+      out.textContent='Could not run Python here: '+((e&&e.message)||e)+'\nCheck your connection and press Run again — or run the same code locally with Python 3.';
+      pyodide=null;loading=null;
+    }
+    btn.disabled=false;
+  };
+})();
+</script>
+
 </body>
 </html>
