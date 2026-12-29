@@ -311,7 +311,7 @@ nav ul a.nav-board:hover,nav ul a.nav-board.active{color:#1c0a00;background:line
 .board-share .board-note{color:var(--muted);font-size:.92rem}
 .board-wrap:fullscreen{background:#0b1220;padding:.6rem;overflow:auto}
 .board-wrap:fullscreen .board-stage{height:calc(100vh - 190px)!important}
-.board-tools{position:sticky;top:0;z-index:3}
+.board-tools{position:static}
 .board-tools .board-group{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .board-tools select{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.45rem .55rem;font:inherit;font-weight:700;font-size:.86rem}
 .board-tools select option{color:#111827}
@@ -341,48 +341,19 @@ nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .8rem}
   #navMoreBtn{display:none}
   nav ul a.nav-try,nav ul a.nav-board{text-align:center;margin-top:.35rem}
 }
-#whiteboard{scroll-margin-top:76px}
-#whiteboard .wrap{max-width:1400px}
-.board-wrap{display:grid;grid-template-columns:78px minmax(0,1fr) 176px;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "left stage right" "status status status";height:calc(100vh - 118px);min-height:600px}
-.board-topbar{grid-area:top;position:sticky;top:64px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.6rem .9rem;background:linear-gradient(90deg,rgba(16,185,129,.20),rgba(34,211,238,.14),rgba(245,158,11,.18)),rgba(11,18,32,.96);border-bottom:1px solid rgba(16,185,129,.45);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.board-title{font-family:Sora,Manrope,sans-serif;font-weight:900;font-size:1.05rem;color:#fff;letter-spacing:.01em}
-.board-top-group{display:flex;align-items:center;gap:.5rem}
-.board-fs{background:linear-gradient(90deg,#f59e0b,#fb7185);color:#1c0a00;border-color:transparent;font-weight:900}
-.board-left{grid-area:left;display:flex;flex-direction:column;gap:.35rem;padding:.55rem .45rem;background:rgba(255,255,255,.04);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:thin}
-.board-btn.tool{display:flex;flex-direction:column;align-items:center;gap:.12rem;padding:.5rem .15rem;font-size:.68rem;line-height:1.15;border-radius:14px;position:relative}
-.board-btn.tool .tool-ico{font-size:1.15rem;line-height:1}
-.board-btn.tool .tool-T{font-family:Sora,Manrope,sans-serif;font-weight:900;font-size:1.35rem;color:#6ee7b7}
-.board-btn.tool.active .tool-T{color:#04150e}
-.board-btn.tool kbd{font-family:"JetBrains Mono",monospace;font-size:.58rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 .25rem}
-.board-btn.tool.active kbd{color:#04150e;border-color:rgba(4,21,14,.4)}
-.board-right{grid-area:right;display:flex;flex-direction:column;gap:.7rem;padding:.65rem;background:rgba(255,255,255,.04);border-left:1px solid var(--line);overflow-y:auto;scrollbar-width:thin}
-.board-panel{display:flex;flex-direction:column;gap:.45rem;padding-bottom:.65rem;border-bottom:1px solid var(--line)}
-.board-panel:last-child{border-bottom:0}
-.board-panel h4{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#6ee7b7;margin:0}
-.board-btn.wide{width:100%;text-align:left}
-.board-row{display:flex;align-items:center;gap:.45rem;justify-content:space-between}
-.board-row .board-btn{flex:1}
-.board-swatches{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
-.board-right input[type="color"]{width:34px;height:30px;border:1px solid var(--line);border-radius:9px;background:transparent;cursor:pointer;padding:2px}
-.board-right input[type="range"]{accent-color:#10b981;width:86px}
-.board-right select{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.45rem .55rem;font:inherit;font-weight:700;font-size:.86rem;width:100%}
-.board-right select option{color:#111827}
-.board-lab{color:var(--muted);font-size:.84rem;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
-.board-mini{color:var(--muted);font-size:.76rem;line-height:1.45;margin:0}
-.board-stage{grid-area:stage;height:auto;min-height:0}
-.board-status{grid-area:status}
-.board-wrap:fullscreen{height:100vh;min-height:0;padding:0;border-radius:0;background:#0b1220;overflow:hidden}
-.board-wrap:fullscreen .board-topbar{top:0}
-.board-wrap:fullscreen .board-stage{height:auto!important}
-@media(max-width:760px){
-  .board-wrap{grid-template-columns:58px minmax(0,1fr) 128px;height:calc(100vh - 104px);min-height:520px}
-  .board-btn.tool span:not(.tool-ico){display:none}
-  .board-btn.tool{padding:.55rem .1rem}
-  .board-title{font-size:.92rem}
-  .board-keys{display:none}
-}
-@media(prefers-reduced-motion:reduce){.board-btn.tool{transition:none}}
-
+#whiteboard{scroll-margin-top:88px}
+#whiteboard .wrap{max-width:1280px}
+.board-wrap{display:block;height:auto;min-height:0}
+.board-tools{position:static}
+.board-tools .board-group{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.board-group-label{font-family:"JetBrains Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#6ee7b7;margin-right:.15rem}
+.board-btn .tool-T{font-family:Sora,Manrope,sans-serif;font-weight:900;font-size:1.05rem;color:#6ee7b7}
+.board-btn.active .tool-T{color:#04150e}
+.board-stage{height:78vh;min-height:520px}
+.board-wrap:fullscreen{background:#0b1220;padding:.6rem;overflow:auto}
+.board-wrap:fullscreen .board-stage{height:calc(100vh - 210px)!important;min-height:0}
+@media(max-width:640px){.board-stage{height:68vh;min-height:440px}.board-keys{display:none}}
+@media(prefers-reduced-motion:reduce){.board-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -809,43 +780,28 @@ console.log("5! =", factorial(5));
       <span class="board-note" id="boardShareMsg" aria-live="polite">Share it with students or fellow teachers — everyone opens their own free board.</span>
     </div>
     <div class="board-wrap" id="boardWrap">
-      <div class="board-topbar">
-        <span class="board-title">✏️ Teaching Whiteboard</span>
-        <span class="board-top-group">
-          <button class="board-btn small" type="button" id="boardPrevPage" title="Previous page (PageUp)">◀</button>
-          <span id="boardPageLabel" aria-live="polite"><b>Page 1 / 1</b></span>
-          <button class="board-btn small" type="button" id="boardNextPage" title="Next page (PageDown)">▶</button>
-        </span>
-        <span class="board-top-group">
-          <button class="board-btn small" type="button" id="boardShareTop" title="Copy the whiteboard link to share with your class">🔗 Share</button>
-          <button class="board-btn small board-fs" type="button" id="boardFullscreen" title="Blasting full-screen board for class (Esc to exit)">⛶ Fullscreen</button>
-        </span>
-      </div>
-      <div class="board-left" role="toolbar" aria-label="Drawing and selection tools">
-        <button class="board-btn tool" type="button" data-tool="select" aria-pressed="false" title="Select / move / resize (V) — drag corner handle to resize"><span class="tool-ico">↖</span><span>Select</span><kbd>V</kbd></button>
-        <button class="board-btn tool active" type="button" data-tool="pen" aria-pressed="true" title="Pen (P)"><span class="tool-ico">✏️</span><span>Pen</span><kbd>P</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="highlighter" aria-pressed="false" title="Highlighter (H)"><span class="tool-ico">🖍</span><span>Highlight</span><kbd>H</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="line" aria-pressed="false" title="Line (L)"><span class="tool-ico">╱</span><span>Line</span><kbd>L</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="arrow" aria-pressed="false" title="Arrow (A)"><span class="tool-ico">➔</span><span>Arrow</span><kbd>A</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="rect" aria-pressed="false" title="Rectangle (R)"><span class="tool-ico">▭</span><span>Rect</span><kbd>R</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="circle" aria-pressed="false" title="Circle (C)"><span class="tool-ico">○</span><span>Circle</span><kbd>C</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="triangle" aria-pressed="false" title="Triangle (G)"><span class="tool-ico">△</span><span>Triangle</span><kbd>G</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="diamond" aria-pressed="false" title="Diamond (D)"><span class="tool-ico">◇</span><span>Diamond</span><kbd>D</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="text" aria-pressed="false" title="Text (T)"><span class="tool-ico tool-T">T</span><span>Text</span><kbd>T</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="sticky" aria-pressed="false" title="Sticky note (N)"><span class="tool-ico">🗒</span><span>Sticky</span><kbd>N</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="eraser" aria-pressed="false" title="Eraser — tap an item to remove it (E)"><span class="tool-ico">🧽</span><span>Eraser</span><kbd>E</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="laser" aria-pressed="false" title="Laser pointer (X)"><span class="tool-ico">🔴</span><span>Laser</span><kbd>X</kbd></button>
-        <button class="board-btn tool" type="button" data-tool="pan" aria-pressed="false" title="Pan / move board view (Space-drag or middle mouse too)"><span class="tool-ico">✋</span><span>Pan</span></button>
-      </div>
-      <div class="board-stage" id="boardStage"><canvas id="boardCanvas" aria-label="Teaching whiteboard — draw with mouse, touch or stylus"></canvas></div>
-      <div class="board-right" role="toolbar" aria-label="Colours, pages and board actions">
-        <div class="board-panel"><h4>Selection</h4>
-          <button class="board-btn small wide" type="button" id="boardDuplicateSel" title="Duplicate selected item (Ctrl+D)">⧉ Duplicate</button>
-          <button class="board-btn small wide" type="button" id="boardDeleteSel" title="Delete selected (Delete)">✕ Delete selected</button>
-          <p class="board-mini">Select tool: drag to move, drag the blue corner handle to resize.</p>
+      <div class="board-tools" role="toolbar" aria-label="Drawing and selection tools">
+        <span class="board-group-label">Tools</span>
+        <div class="board-group">
+          <button class="board-btn small" type="button" data-tool="select" aria-pressed="false" title="Select / move / resize (V) — drag corner handle to resize">↖ Select</button>
+          <button class="board-btn small active" type="button" data-tool="pen" aria-pressed="true" title="Pen (P)">✏️ Pen</button>
+          <button class="board-btn small" type="button" data-tool="highlighter" aria-pressed="false" title="Highlighter (H)">🖍 Highlight</button>
+          <button class="board-btn small" type="button" data-tool="line" aria-pressed="false" title="Line (L)">╱ Line</button>
+          <button class="board-btn small" type="button" data-tool="arrow" aria-pressed="false" title="Arrow (A)">➔ Arrow</button>
+          <button class="board-btn small" type="button" data-tool="rect" aria-pressed="false" title="Rectangle (R)">▭ Rect</button>
+          <button class="board-btn small" type="button" data-tool="circle" aria-pressed="false" title="Circle (C)">○ Circle</button>
+          <button class="board-btn small" type="button" data-tool="triangle" aria-pressed="false" title="Triangle (G)">△ Triangle</button>
+          <button class="board-btn small" type="button" data-tool="diamond" aria-pressed="false" title="Diamond (D)">◇ Diamond</button>
+          <button class="board-btn small" type="button" data-tool="text" aria-pressed="false" title="Text (T)"><span class="tool-T">T</span> Text</button>
+          <button class="board-btn small" type="button" data-tool="sticky" aria-pressed="false" title="Sticky note (N)">🗒 Sticky</button>
+          <button class="board-btn small" type="button" data-tool="eraser" aria-pressed="false" title="Eraser — tap an item to remove it (E)">🧽 Eraser</button>
+          <button class="board-btn small" type="button" data-tool="laser" aria-pressed="false" title="Laser pointer (X)">🔴 Laser</button>
+          <button class="board-btn small" type="button" data-tool="pan" aria-pressed="false" title="Pan / move board view (Space-drag or middle mouse too)">✋ Pan</button>
         </div>
-        <div class="board-panel"><h4>Colours</h4>
-          <div class="board-swatches">
+      </div>
+      <div class="board-tools" role="toolbar" aria-label="Colours, pages and board actions">
+        <div class="board-group">
+          <span class="board-group-label">Colour</span>
             <button class="board-swatch active" type="button" data-color="#111827" style="background:#111827" aria-label="Black" title="Black"></button>
             <button class="board-swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="Red" title="Red"></button>
             <button class="board-swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Blue" title="Blue"></button>
@@ -854,16 +810,24 @@ console.log("5! =", factorial(5));
             <button class="board-swatch" type="button" data-color="#7c3aed" style="background:#7c3aed" aria-label="Purple" title="Purple"></button>
             <button class="board-swatch" type="button" data-color="#db2777" style="background:#db2777" aria-label="Pink" title="Pink"></button>
             <input type="color" id="boardColor" value="#111827" aria-label="Custom colour" title="Custom colour">
-          </div>
-          <label class="board-lab">Stroke <input type="range" id="boardWidth" min="1" max="20" value="3" aria-label="Stroke width"> <span id="boardWidthVal">3</span></label>
-          <button class="board-btn small wide" type="button" id="boardFill" aria-pressed="false" title="Fill shapes">🎨 Fill: off</button>
-          <button class="board-btn small wide active" type="button" id="boardGrid" aria-pressed="true" title="Toggle grid">▦ Grid</button>
+          <label>Stroke <input type="range" id="boardWidth" min="1" max="20" value="3" aria-label="Stroke width"> <span id="boardWidthVal">3</span></label>
+          <button class="board-btn small" type="button" id="boardFill" aria-pressed="false" title="Fill shapes">🎨 Fill: off</button>
+          <button class="board-btn small active" type="button" id="boardGrid" aria-pressed="true" title="Toggle grid">▦ Grid</button>
         </div>
-        <div class="board-panel"><h4>Pages</h4>
-          <button class="board-btn small wide" type="button" id="boardAddPage" title="Add a new page">＋ New page</button>
-          <button class="board-btn small wide" type="button" id="boardDupPage" title="Duplicate this page">⧉ Duplicate page</button>
-          <button class="board-btn small wide" type="button" id="boardDelPage" title="Delete this page">🗑 Delete page</button>
-          <label class="board-lab">Template
+        <div class="board-group">
+          <span class="board-group-label">Selection</span>
+          <button class="board-btn small" type="button" id="boardDuplicateSel" title="Duplicate selected item (Ctrl+D)">⧉ Duplicate</button>
+          <button class="board-btn small" type="button" id="boardDeleteSel" title="Delete selected (Delete)">✕ Delete selected</button>
+        </div>
+        <div class="board-group">
+          <span class="board-group-label">Pages</span>
+          <button class="board-btn small" type="button" id="boardPrevPage" title="Previous page (PageUp)">◀</button>
+          <span id="boardPageLabel" aria-live="polite"><b>Page 1 / 1</b></span>
+          <button class="board-btn small" type="button" id="boardNextPage" title="Next page (PageDown)">▶</button>
+          <button class="board-btn small" type="button" id="boardAddPage" title="Add a new page">＋ New page</button>
+          <button class="board-btn small" type="button" id="boardDupPage" title="Duplicate this page">⧉ Duplicate page</button>
+          <button class="board-btn small" type="button" id="boardDelPage" title="Delete this page">🗑 Delete page</button>
+          <label>Template
             <select id="boardTemplate" aria-label="Page template">
               <option value="blank">Blank</option>
               <option value="grid" selected>Grid</option>
@@ -873,32 +837,31 @@ console.log("5! =", factorial(5));
             </select>
           </label>
         </div>
-        <div class="board-panel"><h4>History &amp; view</h4>
-          <div class="board-row">
-            <button class="board-btn small" type="button" id="boardUndo" title="Undo (Ctrl+Z)">↩ Undo</button>
-            <button class="board-btn small" type="button" id="boardRedo" title="Redo (Ctrl+Shift+Z)">↪ Redo</button>
-          </div>
-          <button class="board-btn small wide" type="button" id="boardClear" title="Clear this page (Undo brings it back)">🧹 Clear page</button>
-          <div class="board-row">
-            <button class="board-btn small" type="button" id="boardZoomOut" title="Zoom out (-)">−</button>
-            <span id="boardZoomLabel"><b>100%</b></span>
-            <button class="board-btn small" type="button" id="boardZoomIn" title="Zoom in (+)">＋</button>
-          </div>
-          <button class="board-btn small wide" type="button" id="boardZoomReset" title="Reset zoom and pan">Reset view</button>
-          <div class="board-row">
-            <button class="board-btn small" type="button" id="boardTaller" title="Make board taller">⇕ Taller</button>
-            <button class="board-btn small" type="button" id="boardShorter" title="Make board shorter">⇕ Shorter</button>
-          </div>
+        <div class="board-group">
+          <span class="board-group-label">History &amp; view</span>
+          <button class="board-btn small" type="button" id="boardUndo" title="Undo (Ctrl+Z)">↩ Undo</button>
+          <button class="board-btn small" type="button" id="boardRedo" title="Redo (Ctrl+Shift+Z)">↪ Redo</button>
+          <button class="board-btn small" type="button" id="boardClear" title="Clear this page (Undo brings it back)">🧹 Clear page</button>
+          <button class="board-btn small" type="button" id="boardZoomOut" title="Zoom out (-)">−</button>
+          <span id="boardZoomLabel"><b>100%</b></span>
+          <button class="board-btn small" type="button" id="boardZoomIn" title="Zoom in (+)">＋</button>
+          <button class="board-btn small" type="button" id="boardZoomReset" title="Reset zoom and pan">Reset view</button>
+          <button class="board-btn small" type="button" id="boardTaller" title="Make board taller">⇕ Taller</button>
+          <button class="board-btn small" type="button" id="boardShorter" title="Make board shorter">⇕ Shorter</button>
+          <button class="board-btn small" type="button" id="boardFullscreen" title="Full-screen board for class (Esc to exit)">⛶ Fullscreen</button>
         </div>
-        <div class="board-panel"><h4>Save &amp; share</h4>
-          <button class="board-btn small wide" type="button" id="boardSave" title="Save board in this browser">💾 Save</button>
-          <button class="board-btn small wide" type="button" id="boardLoad" title="Load the saved board">📂 Load saved</button>
-          <label class="board-btn small wide" for="boardImageInput" style="cursor:pointer;text-align:center" title="Add an image onto the board">🖼 Add image</label>
+        <div class="board-group">
+          <span class="board-group-label">Save &amp; share</span>
+          <button class="board-btn small" type="button" id="boardSave" title="Save board in this browser">💾 Save</button>
+          <button class="board-btn small" type="button" id="boardLoad" title="Load the saved board">📂 Load saved</button>
+          <label class="board-btn small" for="boardImageInput" style="cursor:pointer" title="Add an image onto the board">🖼 Add image</label>
           <input type="file" id="boardImageInput" accept="image/*" hidden>
-          <button class="board-btn small wide" type="button" id="boardDownload" title="Download this page as PNG">⬇ PNG</button>
-          <button class="board-btn small wide" type="button" id="boardPrint" title="Print or save as PDF">🖨 PDF / Print</button>
+          <button class="board-btn small" type="button" id="boardDownload" title="Download this page as PNG">⬇ PNG</button>
+          <button class="board-btn small" type="button" id="boardPrint" title="Print or save as PDF">🖨 PDF / Print</button>
+          <button class="board-btn small" type="button" id="boardShareTop" title="Copy the whiteboard link to share with your class">🔗 Share</button>
         </div>
       </div>
+      <div class="board-stage" id="boardStage"><canvas id="boardCanvas" aria-label="Teaching whiteboard — draw with mouse, touch or stylus"></canvas></div>
       <div class="board-status">
         <span id="boardStatus" aria-live="polite">Ready — pick a tool and teach. Board autosaves on this device.</span>
         <span class="board-keys">Keys: V select · P pen · H highlight · L line · A arrow · R rect · C circle · G triangle · D diamond · T text · N sticky · E eraser · X laser · Ctrl+D duplicate · Ctrl+Z undo · Del delete · +/− zoom · PgUp/PgDn pages</span>
@@ -1806,10 +1769,10 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     var chosen=e.target.value;pushUndo();page().template=chosen;syncButtons();autosave();render();
     setStatus('Template: '+e.target.options[e.target.selectedIndex].text+' (page '+(pageIdx+1)+').');
   });
-  var stageH=100;
+  var stageH=78;
   function setStageH(vh){
-    stageH=Math.max(60,Math.min(140,vh));wrapEl.style.height='calc('+stageH+'vh - 118px)';render();
-    setStatus('Board height '+stageH+'% of screen — or use Fullscreen for class.');
+    stageH=Math.max(45,Math.min(115,vh));stage.style.height=stageH+'vh';render();
+    setStatus('Board height '+stageH+'vh — or use Fullscreen for class.');
   }
   document.getElementById('boardTaller').addEventListener('click',function(){setStageH(stageH+12);});
   document.getElementById('boardShorter').addEventListener('click',function(){setStageH(stageH-12);});
