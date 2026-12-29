@@ -141,7 +141,7 @@ h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 @media(prefers-reduced-motion:reduce){.cta-banner,.cta-glow{animation:none}}
 
 /* 3D + videos + compiler (concise) */
-#three3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+#three3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
 .hero .wrap{position:relative;z-index:1}
 .tilt{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;will-change:transform}
 .glass{background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(8px)}
@@ -749,30 +749,82 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     var renderer=null;
     try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}catch(e){canvas.style.display='none';}
     if(renderer){
-      var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(60,1,.1,100);camera.position.z=9;
+      var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,1,.1,100);camera.position.z=10;
       var group=new THREE.Group();scene.add(group);
-      var geos=[new THREE.IcosahedronGeometry(.7,0),new THREE.TorusGeometry(.55,.2,10,24),new THREE.OctahedronGeometry(.65,0),new THREE.TorusKnotGeometry(.42,.14,64,10),new THREE.BoxGeometry(.8,.8,.8)];
-      var cols=[0x38bdf8,0xa78bfa,0x34d399,0xf472b6,0xfbbf24],meshes=[];
-      for(var i=0;i<22;i++){
-        var m=new THREE.Mesh(geos[i%geos.length],new THREE.MeshStandardMaterial({color:cols[i%cols.length],wireframe:i%3===0,transparent:true,opacity:.75,roughness:.35,metalness:.25}));
-        m.position.set((Math.random()-.5)*14,(Math.random()-.5)*7,(Math.random()-.5)*5);
-        m.rotation.set(Math.random()*3,Math.random()*3,0);
-        m.userData={rx:(Math.random()-.5)*.012,ry:(Math.random()-.5)*.012,ph:Math.random()*6.28};
-        group.add(m);meshes.push(m);
+
+      // One elegant globe-like structure: layered wireframe spheres in brand colours.
+      var globe=new THREE.Group();group.add(globe);
+      var outer=new THREE.Mesh(
+        new THREE.IcosahedronGeometry(2.35,2),
+        new THREE.MeshBasicMaterial({color:0x38bdf8,wireframe:true,transparent:true,opacity:.16})
+      );
+      globe.add(outer);
+      var inner=new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.72,1),
+        new THREE.MeshBasicMaterial({color:0xa78bfa,wireframe:true,transparent:true,opacity:.13})
+      );
+      globe.add(inner);
+      // Soft solid core so the structure reads as depth, not clutter.
+      var core=new THREE.Mesh(
+        new THREE.SphereGeometry(1.58,40,28),
+        new THREE.MeshBasicMaterial({color:0x1e3a5f,transparent:true,opacity:.16})
+      );
+      globe.add(core);
+      // Nodes on the globe surface.
+      var nodeGeo=new THREE.BufferGeometry(),nodePos=[],nodeCols=[];
+      var palette=[new THREE.Color(0x38bdf8),new THREE.Color(0xa78bfa),new THREE.Color(0x34d399)];
+      var nodeCount=innerWidth<720?90:150;
+      for(var n=0;n<nodeCount;n++){
+        var phi=Math.acos(1-2*(n+.5)/nodeCount),theta=Math.PI*(1+Math.sqrt(5))*n,r=2.35;
+        nodePos.push(r*Math.sin(phi)*Math.cos(theta),r*Math.cos(phi),r*Math.sin(phi)*Math.sin(theta));
+        var c=palette[n%palette.length];nodeCols.push(c.r,c.g,c.b);
       }
-      scene.add(new THREE.AmbientLight(0xffffff,.75));
-      var light=new THREE.PointLight(0x38bdf8,1.6,40);light.position.set(5,4,6);scene.add(light);
-      var mx=0,my=0,visible=true,raf=null;
+      nodeGeo.setAttribute('position',new THREE.Float32BufferAttribute(nodePos,3));
+      nodeGeo.setAttribute('color',new THREE.Float32BufferAttribute(nodeCols,3));
+      var nodes=new THREE.Points(nodeGeo,new THREE.PointsMaterial({size:.055,vertexColors:true,transparent:true,opacity:.85,depthWrite:false}));
+      globe.add(nodes);
+      // Two fine orbit rings, tilted like a professional network globe.
+      [[3.05,0x38bdf8,.30,1.15,.35],[3.35,0x34d399,.18,1.35,-.25]].forEach(function(ring){
+        var orbit=new THREE.Mesh(
+          new THREE.TorusGeometry(ring[0],.008,8,160),
+          new THREE.MeshBasicMaterial({color:ring[1],transparent:true,opacity:ring[2]})
+        );
+        orbit.rotation.set(ring[3],0,ring[4]);globe.add(orbit);
+      });
+
+      // Subtle starfield behind everything.
+      var starGeo=new THREE.BufferGeometry(),starPos=[],starCols=[];
+      var starCount=innerWidth<720?160:340;
+      for(var i=0;i<starCount;i++){
+        starPos.push((Math.random()-.5)*18,(Math.random()-.5)*10,-2-Math.random()*5);
+        var sc=palette[i%palette.length];starCols.push(sc.r,sc.g,sc.b);
+      }
+      starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));
+      starGeo.setAttribute('color',new THREE.Float32BufferAttribute(starCols,3));
+      var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({size:.035,vertexColors:true,transparent:true,opacity:.5,depthWrite:false}));
+      group.add(stars);
+
+      var mx=0,my=0,visible=true,raf=null,last=performance.now();
       addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5)*2;my=(e.clientY/innerHeight-.5)*2;},{passive:true});
-      function resize(){var r=canvas.parentElement.getBoundingClientRect();renderer.setSize(r.width,r.height,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));camera.aspect=r.width/Math.max(r.height,1);camera.updateProjectionMatrix();}
+      function resize(){
+        var r=canvas.parentElement.getBoundingClientRect();
+        renderer.setSize(r.width,r.height,false);
+        renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<720?1.5:1.75));
+        camera.aspect=r.width/Math.max(r.height,1);camera.updateProjectionMatrix();
+        // Globe sits behind/right of the text on desktop, centred and smaller on mobile.
+        if(r.width<720){globe.position.set(0,.55,-1.4);globe.scale.setScalar(.82);}
+        else{globe.position.set(3.15,0,-.6);globe.scale.setScalar(1);}
+      }
       resize();addEventListener('resize',resize);
-      var t0=performance.now();
       function frame(now){
         if(!visible){raf=null;return;}
-        var t=(now-t0)/1000;
-        meshes.forEach(function(m){m.rotation.x+=m.userData.rx;m.rotation.y+=m.userData.ry;m.position.y+=Math.sin(t+m.userData.ph)*.0018;});
-        group.rotation.y+=(mx*.35-group.rotation.y)*.04;
-        group.rotation.x+=(-my*.22-group.rotation.x)*.04;
+        var dt=Math.min((now-last)/1000,.05);last=now;
+        globe.rotation.y+=dt*.07;          // slow, calm rotation
+        inner.rotation.y-=dt*.045;
+        inner.rotation.x+=dt*.018;
+        stars.rotation.y+=dt*.008;
+        group.rotation.y+=(mx*.14-group.rotation.y)*.035;   // gentle mouse parallax
+        group.rotation.x+=(-my*.09-group.rotation.x)*.035;
         renderer.render(scene,camera);raf=requestAnimationFrame(frame);
       }
       new IntersectionObserver(function(en){visible=en[0].isIntersecting;if(visible&&!raf)raf=requestAnimationFrame(frame);}).observe(canvas);
