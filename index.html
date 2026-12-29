@@ -361,7 +361,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 <section id="try">
   <div class="wrap reveal">
     <h2>Try Python in your <span class="grad">browser</span></h2>
-    <p class="sub">A real Python compiler (Pyodide) running fully on your device — edit the code and press Run. Nothing is sent to a server.</p>
+    <p class="sub">A real Python compiler (Pyodide) running fully on your device — edit the code and press Run — input() works too, it will ask you. Nothing is sent to a server.</p>
     <div class="compiler glass">
       <label for="pyCode"><b>Python code</b></label>
       <textarea id="pyCode" spellcheck="false">skills = ["Python", "Django", "LangGraph", "CrewAI"]
@@ -806,13 +806,34 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       }
       out.textContent='Running…';
       var lines=[];
-      pyodide.setStdout({batched:function(t){lines.push(t);}});
-      pyodide.setStderr({batched:function(t){lines.push(t);}});
+      function show(){out.textContent=lines.length?lines.join('\n'):'Running…';}
+      pyodide.setStdout({batched:function(t){lines.push(t);show();}});
+      pyodide.setStderr({batched:function(t){lines.push(t);show();}});
+      window.__pyInput=function(promptText){
+        var val=window.prompt(promptText||'');
+        if(val===null)val='';
+        lines.push((promptText||'')+val);show();
+        return val;
+      };
+      await pyodide.runPythonAsync(
+        'import builtins, js\n'+
+        'def _portfolio_input(prompt=""):\n'+
+        '    _v = js.window.__pyInput(str(prompt))\n'+
+        '    return "" if _v is None else str(_v)\n'+
+        'builtins.input = _portfolio_input\n'
+      );
       await pyodide.runPythonAsync(code.value);
       out.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try print(...))';
     }catch(e){
-      out.textContent='Could not run Python here: '+((e&&e.message)||e)+'\nCheck your connection and press Run again — or run the same code locally with Python 3.';
-      pyodide=null;loading=null;
+      var msg=String((e&&e.message)||e);
+      var parts=msg.split('\n').filter(function(l){return l.trim();});
+      var last=parts.length?parts[parts.length-1].trim():msg;
+      if(pyodide){
+        out.textContent='⚠ '+last+'\nCheck your code and press Run again.';
+      }else{
+        out.textContent='⚠ Could not load Python here ('+last+').\nCheck your connection and press Run again — or run the same code locally with Python 3.';
+        loading=null;
+      }
     }
     btn.disabled=false;
   };
