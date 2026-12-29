@@ -80,7 +80,7 @@ h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-
 .contact{text-align:center}
 .contact .btns{justify-content:center;margin-top:1.6rem}
 
-.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.3rem}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.3rem}.charts .chart:last-child{grid-column:1/-1}
 .chart{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem}
 .chart h3{margin-bottom:.4rem}.chart .note{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
 .bar-row{display:grid;grid-template-columns:110px 1fr 44px;gap:.7rem;align-items:center;margin:.55rem 0;font-size:.92rem}
@@ -122,6 +122,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <li><a href="#projects">Projects</a></li>
       <li><a href="#latest">Latest</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#routine">Daily Builds</a></li>
       <li><a href="#cv">CV</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -190,7 +191,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
 <section id="graphs">
   <div class="wrap reveal">
     <h2>Work in <span class="grad">graphs</span></h2>
-    <p class="sub">Real numbers, animated — language mix and repo counts load live from the GitHub API; the weekly graph shows my daily build routine.</p>
+    <p class="sub">Real numbers, animated — language mix, repo counts and contribution activity load live from GitHub.</p>
     <div class="charts">
       <div class="chart">
         <h3>🧑‍💻 Languages across my repos</h3>
@@ -204,11 +205,6 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
         <h3>⚡ Core strengths</h3>
         <p class="note">Where my daily building time goes.</p>
         <div id="skillBars"></div>
-      </div>
-      <div class="chart">
-        <h3>📈 Builds per week — the routine</h3>
-        <p class="note">Two projects + one AI agent, every day. 21 builds a week, pushed at night.</p>
-        <div class="week" id="weekGraph"></div>
       </div>
       <div class="chart">
         <h3>🟩 GitHub contribution activity</h3>
@@ -249,6 +245,27 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;text-align:center;c
       <div class="skill"><h3>🤖 AI &amp; Agents</h3><div class="badges"><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">CrewAI</span><span class="badge">AutoGen</span><span class="badge">LlamaIndex</span><span class="badge">PydanticAI</span></div></div>
       <div class="skill"><h3>📊 Data &amp; ML</h3><div class="badges"><span class="badge">scikit-learn</span><span class="badge">Pandas</span><span class="badge">Streamlit</span><span class="badge">OpenCV</span><span class="badge">PostgreSQL</span><span class="badge">SQLite</span></div></div>
       <div class="skill"><h3>🛠️ Craft</h3><div class="badges"><span class="badge">Git &amp; GitHub</span><span class="badge">Pytest</span><span class="badge">REST APIs</span><span class="badge">CLI tools</span><span class="badge">HTML / CSS / JS</span><span class="badge">Teaching</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>API development &amp; <span class="grad">services</span></h2>
+      <p class="sub">What I can build for you — real systems, tested and documented, with honest limits stated up front.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><h3>🔌 REST API Development</h3><p>Clean, documented APIs with Django REST Framework, FastAPI and Flask — JWT/OAuth authentication, validation, pagination, rate limiting and OpenAPI docs.</p><div class="tags"><span class="tag">Django REST</span><span class="tag p">FastAPI</span><span class="tag">JWT / OAuth</span></div></article>
+      <article class="card reveal"><h3>🧩 Third-Party &amp; AI API Integration</h3><p>Connecting your product to outside services — OpenAI, Gemini and Groq APIs, payment and messaging integrations, webhooks and automation that saves hours.</p><div class="tags"><span class="tag">OpenAI API</span><span class="tag p">Gemini API</span><span class="tag">Groq API</span></div></article>
+      <article class="card reveal"><h3>🌐 Django Web Applications</h3><p>Full web apps from database to deployment — dashboards, booking systems, course platforms, real-time chat with Channels/WebSockets, admin and reports.</p><div class="tags"><span class="tag">Django</span><span class="tag p">PostgreSQL</span><span class="tag">WebSockets</span></div></article>
+      <article class="card reveal"><h3>🤖 AI Agents &amp; Automation</h3><p>Working agents with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI — tools, memory/state, multi-agent workflows, tested before delivery.</p><div class="tags"><span class="tag">LangGraph</span><span class="tag p">CrewAI</span><span class="tag">Automation</span></div></article>
+      <article class="card reveal"><h3>📊 ML Tools &amp; Data Apps</h3><p>Machine learning with honest held-out numbers — forecasting, classification, dashboards in Streamlit, data cleaning and reporting pipelines.</p><div class="tags"><span class="tag">scikit-learn</span><span class="tag p">Streamlit</span><span class="tag">Pandas</span></div></article>
+      <article class="card reveal"><h3>🎓 Training &amp; Workshops</h3><p>Project-based training in Python, Django, AI and agentic development — hundreds of students trained, curriculum design and hands-on bootcamps.</p><div class="tags"><span class="tag">Python</span><span class="tag p">AI Training</span><span class="tag">Workshops</span></div></article>
+    </div>
+    <div class="routine reveal" style="margin-top:1.3rem">
+      <h2>Currently <span class="grad">exploring</span></h2>
+      <p class="sub" style="margin-bottom:0">Agentic frameworks in depth — LangGraph state machines, CrewAI multi-agent crews, LlamaIndex document agents and PydanticAI typed agents — one new agent built and tested every day.</p>
     </div>
   </div>
 </section>
@@ -384,12 +401,8 @@ document.querySelectorAll('.count').forEach(el=>cio.observe(el));
 // --- Animated skill bars ---
 const skills=[["Python",96],["Django / Flask / FastAPI",92],["Agentic AI & Agents",90],["Machine Learning",85],["Teaching & Training",94],["Streamlit / Data Apps",82]];
 document.getElementById('skillBars').innerHTML=skills.map(([n,v])=>'<div class="bar-row"><span>'+n+'</span><div class="bar-track"><div class="bar-fill" data-w="'+v+'"></div></div><span>'+v+'%</span></div>').join('');
-// --- Weekly routine graph: 3 builds/day ---
-const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-document.getElementById('weekGraph').innerHTML=days.map(d=>'<div class="day"><span class="val">3 builds</span><div class="track"><div class="col" data-h="104"></div></div><span class="lbl">'+d+'</span></div>').join('');
 const chartIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;chartIO.unobserve(e.target);
   e.target.querySelectorAll('.bar-fill').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.w+'%',i*120));
-  e.target.querySelectorAll('.col').forEach((c,i)=>setTimeout(()=>c.style.height=c.dataset.h+'px',i*110));
 }),{threshold:.25});
 document.querySelectorAll('.chart').forEach(el=>chartIO.observe(el));
 
@@ -490,7 +503,12 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
 .thinkDots span{width:7px;height:7px;border-radius:50%;background:#2e9bff;animation:thinkDot 1.1s infinite}
 .thinkDots span:nth-child(2){animation-delay:.15s;background:#8b5cf6}
 .thinkDots span:nth-child(3){animation-delay:.3s;background:#25d366}
-#chatChips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+#chatChipsWrap{padding:0 14px 10px}
+#chatChipsToggle{background:none;border:none;color:#7cc4ff;cursor:pointer;font-size:12px;font-weight:700;padding:2px 0 6px}
+#chatChipsToggle:hover{color:#fff}
+#chatChips{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
+#chatChips.hidden{display:none}
+.chip{flex:0 0 auto;white-space:nowrap}
 .chip{background:#16264a;border:1px solid #2e9bff;color:#bcd9ff;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer;animation:chipIn .35s ease both;transition:background .15s,color .15s,transform .15s}
 .chip:hover{background:#2e9bff;color:#fff;transform:translateY(-1px)}
 #chatForm{display:flex;gap:8px;padding:12px;border-top:1px solid #26355c}
@@ -504,7 +522,7 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
 <div id="chatPanel" role="dialog" aria-label="Ask about Awais">
   <div id="chatHead"><div><b>Ask about Awais</b><small>Assistant answering from this portfolio's info</small></div><div id="chatHeadBtns"><button id="chatReset" aria-label="Reset chat" title="Reset chat">↺ Reset</button><button id="chatClose" aria-label="Close chat">×</button></div></div>
   <div id="chatMsgs"></div>
-  <div id="chatChips"></div>
+  <div id="chatChipsWrap"><button id="chatChipsToggle" type="button" aria-expanded="true" aria-controls="chatChips">Suggestions ▾</button><div id="chatChips"></div></div>
   <form id="chatForm"><input id="chatInput" type="text" placeholder="Ask about projects, skills, experience…" autocomplete="off"><button id="chatSend" type="submit">Send</button></form>
 </div>
 <script>
@@ -512,6 +530,7 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
 const KB=[
  {k:['agent skill','skills repo','19 skills'],a:"His Agent Skills project is a set of 19 reusable, validated skills for AI coding agents — code review, debugging, test writing, security audit, refactoring, performance and more. Each skill is independent, with instructions, references, runnable examples and a validation script. See github.com/AwaisSabit/agent-skills"},
  {k:['agentic','agent','langchain','langgraph','crewai','autogen','llamaindex','pydanticai'],a:"Agentic AI is a daily focus: he builds one AI agent every day, rotating LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI — agents with real tools, memory/state, tests and runnable demos, tested with mock models and free APIs."},
+ {k:['api','service','build for','hire him','offer','freelance'],a:"Services: REST API development (Django REST, FastAPI, Flask, JWT/OAuth), third-party and AI API integration (OpenAI, Gemini, Groq), Django web applications, AI agents and automation, ML tools and Streamlit data apps, plus Python/AI training and workshops. Message him on WhatsApp or email awaissabit@gmail.com to discuss."},
  {k:['whatsapp','message him','chat with'],a:"You can message him on WhatsApp — tap the green WhatsApp button on this page and a professional message is already written for you. Or email awaissabit@gmail.com."},
  {k:['project','built','portfolio','github','repo'],a:"He has 40+ public projects on GitHub (github.com/AwaisSabit). Highlights: JudgeFlow (Python coding judge, 104 exercises), BoardFlow (collaborative whiteboard), PDFForge (33 PDF tools), ChatFlow (real-time chat), TeachFlow (course platform), Agent Skills (19 agent skills), Lahore House Price Predictor (12,781 real listings), ClinicQueue, ParcelTrack, DemandCast and GradeLens. He builds two projects plus one AI agent daily and pushes at night — the Latest on GitHub section above updates automatically."},
  {k:['skill','stack','technolog','language','framework'],a:"Core skills: Python, Django, Flask, FastAPI, Streamlit, machine learning (scikit-learn, pandas, NumPy), PostgreSQL/SQLite, REST APIs, and Agentic AI with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI. He also builds reusable Agent Skills for AI coding agents."},
@@ -537,6 +556,8 @@ let greeted=false;
 document.getElementById('chatFab').onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')&&!greeted){greeted=true;resetChat();}};
 document.getElementById('chatClose').onclick=()=>panel.classList.remove('open');
 document.getElementById('chatReset').onclick=()=>{resetChat();};
+const chipsToggle=document.getElementById('chatChipsToggle');
+chipsToggle.onclick=()=>{const hidden=chips.classList.toggle('hidden');chipsToggle.textContent=hidden?'Suggestions ▴':'Suggestions ▾';chipsToggle.setAttribute('aria-expanded',String(!hidden));};
 document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('chatInput');const q=i.value.trim();if(!q)return;i.value='';ask(q);};
 if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
 })();
