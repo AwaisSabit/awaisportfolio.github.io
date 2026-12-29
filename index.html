@@ -374,6 +374,25 @@ nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .8rem}
 #boardCode{width:100%;min-height:220px;resize:vertical;border:0;outline:none;padding:.8rem;background:transparent;color:#f8fafc;caret-color:#34d399;font:14px/1.55 "JetBrains Mono",monospace;tab-size:4}
 .board-code-out{margin:0;padding:.8rem;min-height:72px;max-height:220px;overflow:auto;background:#020617;color:#a7f3d0;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;border-top:1px solid rgba(148,163,184,.25)}
 .board-stage.drag-over{outline:3px dashed #10b981;outline-offset:-8px}
+
+/* --- Round: streaming How-I-work, inline runner input, navbar CTA spacing --- */
+.hiw-out p.hiw-line{animation:hiwLineIn .35s ease both;white-space:pre-wrap;word-break:break-word}
+@keyframes hiwLineIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hiw-stream-cursor{display:inline-block;width:.55em;height:1.05em;margin-left:.15em;vertical-align:-.18em;background:#34d399;border-radius:2px;box-shadow:0 0 12px rgba(52,211,153,.85);animation:hiwBlink .8s steps(1) infinite}
+@keyframes hiwBlink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.hiw-out p.hiw-line{animation:none}.hiw-stream-cursor{display:none}}
+.inline-input-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;margin-top:.65rem;padding:.7rem .8rem;border:1px solid rgba(52,211,153,.55);border-radius:14px;background:rgba(16,185,129,.10);color:#e2e8f0;font-family:"JetBrains Mono",monospace;font-size:.88rem}
+.inline-input-row label{font-weight:700;color:#a7f3d0}
+.inline-input-row input{flex:1 1 180px;min-width:0;padding:.55rem .7rem;border-radius:10px;border:1px solid rgba(148,163,184,.55);background:#020617;color:#f8fafc;font:inherit;outline:none}
+.inline-input-row input:focus{border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.inline-input-row button{padding:.55rem 1rem;border:0;border-radius:999px;background:linear-gradient(90deg,#10b981,#22d3ee);color:#04150e;font:inherit;font-weight:800;cursor:pointer}
+.inline-input-row button:hover{filter:brightness(1.08)}
+nav ul{gap:.5rem}
+nav ul li.nav-cta{margin-left:.7rem}
+nav ul li.nav-cta-try{margin-left:1.25rem}
+nav ul a.nav-try,nav ul a.nav-board{padding:.55rem 1.05rem}
+@media(max-width:1240px){nav ul{gap:.32rem}nav ul li.nav-cta{margin-left:.45rem}nav ul li.nav-cta-try{margin-left:.8rem}nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .78rem}}
+@media(max-width:1080px){nav ul{gap:.35rem}nav ul li.nav-cta,nav ul li.nav-cta-try{margin-left:0;margin-top:.45rem}nav ul a.nav-try,nav ul a.nav-board{padding:.65rem 1rem}}
 </style>
 </head>
 <body>
@@ -399,8 +418,8 @@ nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .8rem}
           <li><a href="#routine">📅 Daily Builds</a></li>
         </ul>
       </li>
-      <li><a class="nav-try" href="#try">▶ Try Python / JS</a></li>
-      <li><a class="nav-board" href="#whiteboard">✏️ Whiteboard</a></li>
+      <li class="nav-cta nav-cta-try"><a class="nav-try" href="#try">▶ Try Python / JS</a></li>
+      <li class="nav-cta nav-cta-board"><a class="nav-board" href="#whiteboard">✏️ Whiteboard</a></li>
     </ul>
   </div>
 </nav>
@@ -433,7 +452,7 @@ nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .8rem}
 <section id="how-i-work">
   <div class="wrap reveal">
     <h2>How I work, <span class="grad">in one run</span></h2>
-    <p class="sub">A real <b>print()</b> program — the cursor glides to Run on its own, clicks it, and the output prints line by line. Press Run any time to play it again.</p>
+    <p class="sub">A real <b>print()</b> program — the cursor glides to Run on its own, clicks it, and the output streams in line by line. Press Run any time to play it again.</p>
     <div class="hiw" id="hiwDemo">
       <div id="hiwCursor" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" width="26" height="26"><path d="M5 3l14 7-6.2 1.8L9 18 5 3z" fill="#fff" stroke="#0b1220" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
       <div class="hiw-head">
@@ -673,7 +692,7 @@ nav ul a.nav-try,nav ul a.nav-board{padding:.5rem .8rem}
 <section id="try">
   <div class="wrap reveal">
     <h2>Try Python &amp; JavaScript in your <span class="grad">browser</span></h2>
-    <p class="sub">Real code, running fully on your device — edit it and press Run. Python runs through Pyodide and <code>input()</code> works too, it will ask you. JavaScript runs instantly with <code>console.log()</code> and <code>input()</code>. Nothing is sent to a server.<br><strong>⏳ Python's first run can take a few seconds</strong> while it loads in your browser — after that, runs are fast.</p>
+    <p class="sub">Real code, running fully on your device — edit it and press Run. Python runs through Pyodide and <code>input()</code> works too, it will ask you in the output panel below. JavaScript runs instantly with <code>console.log()</code> and <code>input()</code>. Nothing is sent to a server.<br><strong>⏳ Python's first run can take a few seconds</strong> while it loads in your browser — after that, runs are fast.</p>
     <div class="compiler glass">
       <div class="try-tabs" role="tablist" aria-label="Choose language">
         <button class="try-tab" id="tabPy" type="button" role="tab" aria-selected="true" aria-controls="tryPyPanel">🐍 Python</button>
@@ -1290,6 +1309,76 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
   }
 })();
 </script>
+
+<script>
+/* Inline runner input: never a browser prompt dialog (that exits fullscreen).
+   Shows a field in the output panel; execution pauses until Enter. */
+window.__askInlineInput=function(outEl,promptText,echo){
+  return new Promise(function(resolve){
+    var row=document.createElement('form');
+    row.className='inline-input-row';
+    var label=document.createElement('label');
+    label.textContent=(promptText&&String(promptText).trim())?String(promptText):'Enter value:';
+    var field=document.createElement('input');
+    field.type='text';field.autocomplete='off';field.setAttribute('aria-label',label.textContent);
+    field.placeholder='Type here, then press Enter';
+    var btn=document.createElement('button');
+    btn.type='submit';btn.textContent='Enter ↵';
+    row.appendChild(label);row.appendChild(field);row.appendChild(btn);
+    if(outEl&&outEl.parentNode)outEl.parentNode.insertBefore(row,outEl.nextSibling);
+    else document.body.appendChild(row);
+    row.addEventListener('submit',function(e){
+      e.preventDefault();
+      var val=field.value;
+      if(echo)echo((promptText||'')+val);
+      if(row.parentNode)row.parentNode.removeChild(row);
+      resolve(val);
+    });
+    setTimeout(function(){try{field.focus();}catch(e){}},30);
+  });
+};
+/* Insert `await` before bare input( calls so async inline input works
+   with normal-looking code: name = input("...") . Skips strings/comments. */
+window.__awaitifyInput=function(code){
+  var out='',i=0,n=code.length,state=null;
+  function prevWord(pos){
+    var j=pos-1;while(j>=0&&/\s/.test(code[j]))j--;
+    var end=j+1;while(j>=0&&/[A-Za-z_$]/.test(code[j]))j--;
+    return code.slice(j+1,end);
+  }
+  while(i<n){
+    var c=code[i],next=code[i+1]||'';
+    if(state){
+      out+=c;
+      if(c==='\\'&&i+1<n){out+=code[i+1];i+=2;continue;}
+      if(state.length===3){
+        if(code.slice(i,i+3)===state){out+=code.slice(i+1,i+3);i+=3;state=null;continue;}
+      }else if(c===state){state=null;}
+      i++;continue;
+    }
+    if((c==='"'||c==="'")&&code.slice(i,i+3)===c+c+c){state=c+c+c;out+=c;i++;continue;}
+    if(c==='"'||c==="'"||c==='`'){state=c;out+=c;i++;continue;}
+    if(c==='#'){while(i<n&&code[i]!=='\n'){out+=code[i];i++;}continue;}
+    if(c==='/'&&next==='/'){while(i<n&&code[i]!=='\n'){out+=code[i];i++;}continue;}
+    if(c==='/'&&next==='*'){out+='/*';i+=2;while(i<n&&!(code[i]==='*'&&code[i+1]==='/')){out+=code[i];i++;}if(i<n){out+='*/';i+=2;}continue;}
+    if(/[A-Za-z_$]/.test(c)){
+      var j=i;while(j<n&&/[A-Za-z0-9_$]/.test(code[j]))j++;
+      var word=code.slice(i,j);
+      if(word==='input'){
+        var k=j;while(k<n&&/\s/.test(code[k]))k++;
+        var before=prevWord(i);
+        var prevChar='';var m=i-1;while(m>=0&&/\s/.test(code[m]))m--;if(m>=0)prevChar=code[m];
+        if(code[k]==='('&&before!=='await'&&before!=='def'&&before!=='function'&&prevChar!=='.'){
+          out+='await ';
+        }
+      }
+      out+=word;i=j;continue;
+    }
+    out+=c;i++;
+  }
+  return out;
+};
+</script>
 <script>
 (function(){
   var btn=document.getElementById('pyRun'),out=document.getElementById('pyOut'),code=document.getElementById('pyCode');
@@ -1312,19 +1401,16 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
       pyodide.setStdout({batched:function(t){lines.push(t);show();}});
       pyodide.setStderr({batched:function(t){lines.push(t);show();}});
       window.__pyInput=function(promptText){
-        var val=window.prompt(promptText||'');
-        if(val===null)val='';
-        lines.push((promptText||'')+val);show();
-        return val;
+        return window.__askInlineInput(out,promptText,function(echoLine){lines.push(echoLine);show();});
       };
       await pyodide.runPythonAsync(
         'import builtins, js\n'+
-        'def _portfolio_input(prompt=""):\n'+
-        '    _v = js.window.__pyInput(str(prompt))\n'+
+        'async def _portfolio_input(prompt=""):\n'+
+        '    _v = await js.window.__pyInput(str(prompt))\n'+
         '    return "" if _v is None else str(_v)\n'+
         'builtins.input = _portfolio_input\n'
       );
-      await pyodide.runPythonAsync(code.value);
+      await pyodide.runPythonAsync(window.__awaitifyInput(code.value));
       out.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try print(...))';
     }catch(e){
       var msg=String((e&&e.message)||e);
@@ -1362,18 +1448,54 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     'Deploy — ship it live, tested',
     'Teach — project-based training, concept to deployment'];
   var timers=[],running=false,reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var streamToken=0;
+  function clearTimers(){timers.forEach(function(t){clearTimeout(t);clearInterval(t);});timers=[];}
+  function finishStream(token){
+    if(token!==streamToken)return;
+    var cur=out.querySelector('.hiw-stream-cursor');if(cur)cur.remove();
+    done.hidden=false;running=false;
+  }
   function play(){
     if(running)return;running=true;
-    timers.forEach(clearTimeout);timers=[];done.hidden=true;
+    var token=++streamToken;
+    clearTimers();done.hidden=true;
     out.innerHTML='<p class="dim">$ python how_i_work.py</p>';
-    lines.forEach(function(line,i){
-      timers.push(setTimeout(function(){
-        var p=document.createElement('p');p.textContent=line;
+    if(reduced){
+      lines.forEach(function(line,i){
+        var p=document.createElement('p');p.className='hiw-line';p.textContent=line;
         if(i===0)p.style.cssText='font-weight:800;color:#34d399;letter-spacing:.06em';
         out.appendChild(p);
-        if(i===lines.length-1){done.hidden=false;running=false;}
-      }, reduced?0:420*(i+1)));
-    });
+      });
+      finishStream(token);return;
+    }
+    /* Stream like AI output: each line types in, one line after another,
+       with a blinking streaming cursor at the writing point. */
+    var lineIdx=0;
+    function streamLine(){
+      if(token!==streamToken)return;
+      if(lineIdx>=lines.length){finishStream(token);return;}
+      var line=lines[lineIdx];
+      out.querySelectorAll('.hiw-stream-cursor').forEach(function(c){c.remove();});
+      var p=document.createElement('p');p.className='hiw-line';
+      if(lineIdx===0)p.style.cssText='font-weight:800;color:#34d399;letter-spacing:.06em';
+      var textSpan=document.createElement('span');
+      var cursor=document.createElement('span');cursor.className='hiw-stream-cursor';cursor.setAttribute('aria-hidden','true');
+      p.appendChild(textSpan);p.appendChild(cursor);out.appendChild(p);
+      var words=line.split(' '),wi=0;
+      var typer=setInterval(function(){
+        if(token!==streamToken){clearInterval(typer);return;}
+        wi++;
+        textSpan.textContent=words.slice(0,wi).join(' ');
+        if(wi>=words.length){
+          clearInterval(typer);
+          /* keep the streaming cursor blinking between lines */
+          lineIdx++;
+          timers.push(setTimeout(streamLine,260));
+        }
+      },55);
+      timers.push(typer);
+    }
+    timers.push(setTimeout(streamLine,350));
   }
   run.addEventListener('click',play);
   if(again)again.addEventListener('click',play);
@@ -1427,14 +1549,11 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
         warn:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));},
         error:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));}};
       function input(promptText){
-        var val=window.prompt(promptText||'');
-        if(val===null)val='';
-        lines.push((promptText||'')+val);show();
-        return val;
+        return window.__askInlineInput(jsOut,promptText,function(echoLine){lines.push(echoLine);show();});
       }
       try{
         show();
-        var fn=new Function('console','print','input','"use strict";return (async function(){'+jsCode.value+'\n})();');
+        var fn=new Function('console','print','input','"use strict";return (async function(){'+window.__awaitifyInput(jsCode.value)+'\n})();');
         var result=await fn(fakeConsole,log,input);
         if(result!==undefined)lines.push(fmt(result));
         jsOut.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try console.log(...))';
@@ -2223,15 +2342,14 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     function show(){boardCodeOut.textContent=lines.length?lines.join('\n'):'Running…';}
     function fmt(v){if(typeof v==='string')return v;if(v===undefined)return 'undefined';if(v===null)return 'null';try{var j=JSON.stringify(v);return j===undefined?String(v):j;}catch(e){return String(v);}}
     function boardInput(promptText){
-      var val=window.prompt(promptText||'');if(val===null)val='';
-      lines.push((promptText||'')+val);show();return val;
+      return window.__askInlineInput(boardCodeOut,promptText,function(echoLine){lines.push(echoLine);show();});
     }
     try{
       if(boardCodeLang==='javascript'){
         show();
         var log=function(){lines.push(Array.prototype.map.call(arguments,fmt).join(' '));show();};
         var fakeConsole={log:log,info:log,warn:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));},error:function(){log.apply(null,['⚠'].concat([].slice.call(arguments)));}};
-        var fn=new Function('console','print','input','"use strict";return (async function(){'+boardCode.value+'\n})();');
+        var fn=new Function('console','print','input','"use strict";return (async function(){'+window.__awaitifyInput(boardCode.value)+'\n})();');
         var result=await fn(fakeConsole,log,boardInput);
         if(result!==undefined)lines.push(fmt(result));
         boardCodeOut.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try console.log(...))';
@@ -2251,8 +2369,8 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
         py.setStdout({batched:function(t){lines.push(t);show();}});
         py.setStderr({batched:function(t){lines.push(t);show();}});
         window.__boardPyInput=boardInput;
-        await py.runPythonAsync('import builtins, js\ndef _board_input(prompt=""):\n    _v = js.window.__boardPyInput(str(prompt))\n    return "" if _v is None else str(_v)\nbuiltins.input = _board_input\n');
-        await py.runPythonAsync(boardCode.value);
+        await py.runPythonAsync('import builtins, js\nasync def _board_input(prompt=""):\n    _v = await js.window.__boardPyInput(str(prompt))\n    return "" if _v is None else str(_v)\nbuiltins.input = _board_input\n');
+        await py.runPythonAsync(window.__awaitifyInput(boardCode.value));
         boardCodeOut.textContent=lines.length?lines.join('\n'):'(ran successfully — no output; try print(...))';
       }
     }catch(e){
