@@ -276,6 +276,28 @@ nav ul a.nav-try:hover,nav ul a.nav-try.active{color:#04150e;background:linear-g
 .board-hint{padding:.75rem 1rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);background:rgba(255,255,255,.03)}
 @media(max-width:640px){#boardCanvas{height:440px}.board-btn{padding:.48rem .62rem;font-size:.83rem}}
 
+
+/* --- Tech I work with (improved) --- */
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.15rem}
+@media(max-width:400px){.tech-grid{grid-template-columns:1fr}}
+.tech-card{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:1.3rem;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.tech-card:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--c1,#10b981),var(--c2,#22d3ee))}
+.tech-card:after{content:'';position:absolute;width:170px;height:170px;border-radius:50%;right:-70px;top:-70px;background:radial-gradient(circle,var(--c1,#10b981) 0%,transparent 70%);opacity:.14;pointer-events:none;transition:opacity .3s}
+.tech-card:hover{transform:translateY(-5px);border-color:rgba(16,185,129,.6);box-shadow:0 18px 42px rgba(0,0,0,.48)}
+.tech-card:hover:after{opacity:.28}
+.tech-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.45rem;position:relative;z-index:1}
+.tech-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;font-size:1.3rem;border-radius:13px;background:linear-gradient(135deg,var(--c1,#10b981),var(--c2,#22d3ee));box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .3s}
+.tech-card:hover .tech-icon{transform:rotate(-6deg) scale(1.08)}
+.tech-card h3{font-size:1.05rem;line-height:1.25}
+.tech-card .tech-desc{color:var(--muted);font-size:.9rem;margin-bottom:1rem;position:relative;z-index:1}
+.tech-chips{display:flex;flex-wrap:wrap;gap:.45rem;position:relative;z-index:1}
+.tech-chip{display:inline-flex;align-items:center;gap:.42rem;padding:.4rem .78rem;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-weight:650;font-size:.86rem;cursor:default;transition:transform .2s,border-color .2s,background .2s,color .2s,box-shadow .2s}
+.tech-chip i{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--c1,#10b981),var(--c2,#22d3ee));flex:0 0 8px}
+.tech-chip:hover{transform:translateY(-2px) scale(1.05);border-color:rgba(52,211,153,.8);background:rgba(16,185,129,.15);color:#d1fae5;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.tech-chip.hot{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.12);color:#a7f3d0}
+.skillset.in .skill-card:nth-child(7){transition-delay:.42s}
+@media(prefers-reduced-motion:reduce){.tech-card,.tech-icon,.tech-chip{transition:none}.tech-card:hover,.tech-chip:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -466,12 +488,7 @@ nav ul a.nav-try:hover,nav ul a.nav-try.active{color:#04150e;background:linear-g
   <div class="wrap reveal">
     <h2>Tech I <span class="grad">work with</span></h2>
     <p class="sub">One language, many tools — from classroom demos to production-style systems.</p>
-    <div class="skills">
-      <div class="skill"><h3>🐍 Backend</h3><div class="badges"><span class="badge">Python</span><span class="badge">Django</span><span class="badge">Django REST</span><span class="badge">Flask</span><span class="badge">FastAPI</span><span class="badge">Channels / WebSockets</span></div></div>
-      <div class="skill"><h3>🤖 AI &amp; Agents</h3><div class="badges"><span class="badge">LangChain</span><span class="badge">LangGraph</span><span class="badge">CrewAI</span><span class="badge">AutoGen</span><span class="badge">LlamaIndex</span><span class="badge">PydanticAI</span></div></div>
-      <div class="skill"><h3>🐍 Python Ecosystem (explored)</h3><div class="badges"><span class="badge">NumPy</span><span class="badge">Pandas</span><span class="badge">Matplotlib</span><span class="badge">Seaborn</span><span class="badge">scikit-learn</span><span class="badge">OpenCV</span><span class="badge">Pillow</span><span class="badge">Streamlit</span><span class="badge">Requests</span><span class="badge">OpenPyXL</span><span class="badge">python-docx</span><span class="badge">ReportLab</span><span class="badge">PyAutoGUI</span><span class="badge">Pyperclip</span><span class="badge">GitPython</span><span class="badge">PyGitHub</span></div></div>
-      <div class="skill"><h3>🛠️ Craft</h3><div class="badges"><span class="badge">Git &amp; GitHub</span><span class="badge">Pytest</span><span class="badge">REST APIs</span><span class="badge">CLI tools</span><span class="badge">HTML / CSS / JS</span><span class="badge">Teaching</span></div></div>
-    </div>
+    <div class="tech-grid"><article class="tech-card" style="--c1:#10b981;--c2:#059669"><div class="tech-top"><span class="tech-icon" aria-hidden="true">🐍</span><h3>Backend</h3></div><p class="tech-desc">The core of every build — APIs, dashboards and real-time apps.</p><div class="tech-chips"><span class="tech-chip hot"><i></i>Python</span><span class="tech-chip hot"><i></i>Django</span><span class="tech-chip"><i></i>Django REST Framework</span><span class="tech-chip"><i></i>Flask</span><span class="tech-chip hot"><i></i>FastAPI</span><span class="tech-chip"><i></i>Streamlit</span><span class="tech-chip"><i></i>Channels / WebSockets</span></div></article><article class="tech-card" style="--c1:#22d3ee;--c2:#0ea5e9"><div class="tech-top"><span class="tech-icon" aria-hidden="true">🤖</span><h3>AI &amp; Agents</h3></div><p class="tech-desc">One tested agent a day, across the major agent frameworks.</p><div class="tech-chips"><span class="tech-chip"><i></i>LangChain</span><span class="tech-chip hot"><i></i>LangGraph</span><span class="tech-chip hot"><i></i>CrewAI</span><span class="tech-chip"><i></i>AutoGen</span><span class="tech-chip"><i></i>LlamaIndex</span><span class="tech-chip"><i></i>PydanticAI</span><span class="tech-chip hot"><i></i>Agent Skills</span></div></article><article class="tech-card" style="--c1:#a78bfa;--c2:#22d3ee"><div class="tech-top"><span class="tech-icon" aria-hidden="true">🔌</span><h3>AI APIs</h3></div><p class="tech-desc">Model APIs wired into real products, with honest fallbacks.</p><div class="tech-chips"><span class="tech-chip hot"><i></i>OpenAI API</span><span class="tech-chip hot"><i></i>Gemini API</span><span class="tech-chip"><i></i>Groq API</span><span class="tech-chip"><i></i>Prompt Engineering</span></div></article><article class="tech-card" style="--c1:#34d399;--c2:#10b981"><div class="tech-top"><span class="tech-icon" aria-hidden="true">📊</span><h3>Data &amp; ML</h3></div><p class="tech-desc">Models and dashboards judged on held-out numbers.</p><div class="tech-chips"><span class="tech-chip hot"><i></i>scikit-learn</span><span class="tech-chip"><i></i>OpenCV</span><span class="tech-chip"><i></i>NumPy</span><span class="tech-chip hot"><i></i>Pandas</span><span class="tech-chip"><i></i>Matplotlib</span><span class="tech-chip"><i></i>Seaborn</span></div></article><article class="tech-card" style="--c1:#f59e0b;--c2:#f97316"><div class="tech-top"><span class="tech-icon" aria-hidden="true">🎨</span><h3>Frontend</h3></div><p class="tech-desc">Clean, responsive interfaces — including this page.</p><div class="tech-chips"><span class="tech-chip"><i></i>HTML5</span><span class="tech-chip"><i></i>CSS3</span><span class="tech-chip hot"><i></i>JavaScript</span><span class="tech-chip hot"><i></i>Tailwind CSS</span><span class="tech-chip"><i></i>Bootstrap</span><span class="tech-chip"><i></i>Three.js</span></div></article><article class="tech-card" style="--c1:#fb7185;--c2:#f59e0b"><div class="tech-top"><span class="tech-icon" aria-hidden="true">🗄️</span><h3>Databases &amp; APIs</h3></div><p class="tech-desc">Data modelled properly, APIs documented and secured.</p><div class="tech-chips"><span class="tech-chip hot"><i></i>PostgreSQL</span><span class="tech-chip"><i></i>SQLite</span><span class="tech-chip hot"><i></i>REST APIs</span><span class="tech-chip"><i></i>JWT / OAuth</span><span class="tech-chip"><i></i>SQL</span></div></article><article class="tech-card" style="--c1:#38bdf8;--c2:#34d399"><div class="tech-top"><span class="tech-icon" aria-hidden="true">🛠️</span><h3>Tools &amp; Workflow</h3></div><p class="tech-desc">Tested, version-controlled, shipped — every day.</p><div class="tech-chips"><span class="tech-chip hot"><i></i>Git &amp; GitHub</span><span class="tech-chip"><i></i>VS Code</span><span class="tech-chip hot"><i></i>Pytest</span><span class="tech-chip"><i></i>Postman</span><span class="tech-chip"><i></i>Jupyter Notebook</span><span class="tech-chip"><i></i>CLI Tools</span></div></article></div>
   </div>
 </section>
 
@@ -528,11 +545,18 @@ nav ul a.nav-try:hover,nav ul a.nav-try.active{color:#04150e;background:linear-g
           <div class="skill-chips"><span class="skill-chip">Pillow</span><span class="skill-chip hot">Requests</span><span class="skill-chip">OpenPyXL</span><span class="skill-chip">python-docx</span><span class="skill-chip">ReportLab</span><span class="skill-chip hot">PyAutoGUI</span><span class="skill-chip">Pyperclip</span><span class="skill-chip">GitPython</span><span class="skill-chip">PyGitHub</span><span class="skill-chip">CLI Tools</span></div>
         </article>
         <article class="skill-card" style="--c1:#a78bfa;--c2:#22d3ee;--w:80%">
-          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🎨</span><h3>Frontend / Tools</h3></div>
-          <p class="skill-desc">Clean, responsive interfaces and a tested, version-controlled workflow.</p>
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🎨</span><h3>Frontend</h3></div>
+          <p class="skill-desc">Clean, responsive interfaces that work on every screen — like this page.</p>
           <div class="focus-row"><span>Focus</span><b>Every build</b></div>
           <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
-          <div class="skill-chips"><span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span><span class="skill-chip hot">JavaScript</span><span class="skill-chip">Tailwind CSS</span><span class="skill-chip">Bootstrap</span><span class="skill-chip hot">Git &amp; GitHub</span><span class="skill-chip">Pytest</span><span class="skill-chip">Three.js</span></div>
+          <div class="skill-chips"><span class="skill-chip">HTML5</span><span class="skill-chip">CSS3</span><span class="skill-chip hot">JavaScript</span><span class="skill-chip hot">Tailwind CSS</span><span class="skill-chip">Bootstrap</span><span class="skill-chip">Three.js</span><span class="skill-chip">Responsive UI</span></div>
+        </article>
+        <article class="skill-card" style="--c1:#38bdf8;--c2:#34d399;--w:84%">
+          <div class="skill-top"><span class="skill-icon" aria-hidden="true">🛠️</span><h3>Tools</h3></div>
+          <p class="skill-desc">A tested, version-controlled workflow — code shipped and proven daily.</p>
+          <div class="focus-row"><span>Focus</span><b>Daily workflow</b></div>
+          <div class="focus-track" aria-hidden="true"><div class="focus-fill"></div></div>
+          <div class="skill-chips"><span class="skill-chip hot">Git &amp; GitHub</span><span class="skill-chip hot">VS Code</span><span class="skill-chip">Pytest</span><span class="skill-chip">Postman</span><span class="skill-chip">Jupyter Notebook</span><span class="skill-chip">Google Colab</span><span class="skill-chip">PyCharm</span><span class="skill-chip">CLI Tools</span></div>
         </article>
         <article class="skill-card" style="--c1:#fb7185;--c2:#f59e0b;--w:94%">
           <div class="skill-top"><span class="skill-icon" aria-hidden="true">🎓</span><h3>Teaching</h3></div>
