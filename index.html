@@ -298,6 +298,32 @@ nav ul a.nav-try:hover,nav ul a.nav-try.active{color:#04150e;background:linear-g
 .skillset.in .skill-card:nth-child(7){transition-delay:.42s}
 @media(prefers-reduced-motion:reduce){.tech-card,.tech-icon,.tech-chip{transition:none}.tech-card:hover,.tech-chip:hover{transform:none}}
 
+
+/* --- Teaching Whiteboard (full teaching board at page end) --- */
+nav ul a.nav-board{background:linear-gradient(90deg,#f59e0b,#fb7185);color:#1c0a00;font-weight:800;padding:.5rem .95rem;box-shadow:0 6px 22px rgba(245,158,11,.45);animation:boardPulse 2.6s ease-in-out infinite}
+nav ul a.nav-board:after{display:none}
+nav ul a.nav-board:hover,nav ul a.nav-board.active{color:#1c0a00;background:linear-gradient(90deg,#fbbf24,#fda4af);text-shadow:none;transform:translateY(-2px) scale(1.05)}
+@keyframes boardPulse{0%,100%{box-shadow:0 6px 22px rgba(245,158,11,.40)}50%{box-shadow:0 6px 30px rgba(251,113,133,.65)}}
+@media(max-width:920px){nav ul a.nav-board{text-align:center;margin-top:.35rem}}
+@media(prefers-reduced-motion:reduce){nav ul a.nav-board{animation:none}}
+#whiteboard .wrap{max-width:1280px}
+.board-share{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:0 0 1.1rem}
+.board-share .board-note{color:var(--muted);font-size:.92rem}
+.board-wrap:fullscreen{background:#0b1220;padding:.6rem;overflow:auto}
+.board-wrap:fullscreen .board-stage{height:calc(100vh - 190px)!important}
+.board-tools{position:sticky;top:0;z-index:3}
+.board-tools .board-group{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.board-tools select{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:.45rem .55rem;font:inherit;font-weight:700;font-size:.86rem}
+.board-tools select option{color:#111827}
+.board-btn.small{padding:.42rem .62rem;font-size:.83rem}
+.board-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.board-stage{height:78vh;min-height:520px;overflow:hidden;background:#ffffff}
+#boardCanvas{width:100%;height:100%;min-height:0;cursor:crosshair}
+.board-status{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;padding:.65rem 1rem;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line);background:rgba(255,255,255,.03)}
+.board-status b{color:var(--text)}
+.board-keys{font-family:"JetBrains Mono",monospace;font-size:.76rem;line-height:1.7}
+@media(max-width:640px){.board-stage{height:68vh;min-height:440px}.board-tools{position:static}}
+
 </style>
 </head>
 <body>
@@ -308,23 +334,23 @@ nav ul a.nav-try:hover,nav ul a.nav-try.active{color:#04150e;background:linear-g
     <ul id="navMenu">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
       <li class="nav-more">
         <button type="button" id="navMoreBtn" aria-haspopup="true" aria-expanded="false">More ▾</button>
         <ul class="nav-drop" aria-label="More sections">
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#services">Services</a></li>
+          <li><a href="#cv">CV</a></li>
           <li><a href="#how-i-work">How I Work</a></li>
           <li><a href="#agentic">Agentic AI</a></li>
           <li><a href="#graphs">Graphs</a></li>
           <li><a href="#latest">Latest on GitHub</a></li>
           <li><a href="#routine">Daily Builds</a></li>
           <li><a href="#watch">Videos</a></li>
-          <li><a href="#whiteboard">Whiteboard</a></li>
         </ul>
       </li>
-      <li><a href="#cv">CV</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="nav-try" href="#try">▶ Try Python / JS</a></li>
+      <li><a class="nav-board" href="#whiteboard">✏️ Whiteboard</a></li>
     </ul>
   </div>
 </nav>
@@ -640,38 +666,6 @@ console.log("5! =", factorial(5));
 </section>
 
 
-<section id="whiteboard">
-  <div class="wrap reveal">
-    <h2>Simple <span class="grad">Whiteboard</span> ✏️</h2>
-    <p class="sub">Free to use right here — no account, nothing uploaded, your drawing stays on your device. Sketch an idea, explain a concept, then download it as a PNG. It is a simple built-in board in the Excalidraw style; for the full open-source Excalidraw, <a href="https://excalidraw.com" target="_blank" rel="noopener">open excalidraw.com ↗</a>.</p>
-    <div class="board-wrap">
-      <div class="board-tools" role="toolbar" aria-label="Whiteboard tools">
-        <button class="board-btn active" type="button" data-tool="pen" aria-pressed="true">✏️ Pen</button>
-        <button class="board-btn" type="button" data-tool="line" aria-pressed="false">╱ Line</button>
-        <button class="board-btn" type="button" data-tool="rect" aria-pressed="false">▭ Rectangle</button>
-        <button class="board-btn" type="button" data-tool="circle" aria-pressed="false">○ Circle</button>
-        <button class="board-btn" type="button" data-tool="arrow" aria-pressed="false">➔ Arrow</button>
-        <button class="board-btn" type="button" data-tool="text" aria-pressed="false">T Text</button>
-        <button class="board-btn" type="button" data-tool="eraser" aria-pressed="false">🧽 Eraser</button>
-        <span class="board-sep" aria-hidden="true"></span>
-        <button class="board-swatch active" type="button" data-color="#111827" style="background:#111827" aria-label="Black"></button>
-        <button class="board-swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="Red"></button>
-        <button class="board-swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
-        <button class="board-swatch" type="button" data-color="#059669" style="background:#059669" aria-label="Green"></button>
-        <button class="board-swatch" type="button" data-color="#d97706" style="background:#d97706" aria-label="Orange"></button>
-        <button class="board-swatch" type="button" data-color="#7c3aed" style="background:#7c3aed" aria-label="Purple"></button>
-        <label>Colour <input type="color" id="boardColor" value="#111827" aria-label="Custom colour"></label>
-        <label>Stroke <input type="range" id="boardWidth" min="1" max="14" value="3" aria-label="Stroke width"> <span id="boardWidthVal">3</span></label>
-        <span class="board-sep" aria-hidden="true"></span>
-        <button class="board-btn" type="button" id="boardUndo">↩ Undo</button>
-        <button class="board-btn" type="button" id="boardClear">🗑 Clear</button>
-        <button class="board-btn" type="button" id="boardDownload">⬇ Download PNG</button>
-      </div>
-      <div class="board-stage"><canvas id="boardCanvas" aria-label="Drawing whiteboard"></canvas></div>
-      <p class="board-hint">Draw with mouse or touch. Pick a shape, then drag. Text asks you what to write, then places it where you clicked.</p>
-    </div>
-  </div>
-</section>
 
 <section id="routine">
   <div class="wrap reveal">
@@ -743,6 +737,97 @@ console.log("5! =", factorial(5));
       <a class="btn ghost" href="https://github.com/AwaisSabit" target="_blank" rel="noopener">github.com/AwaisSabit</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/awaissabit" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://wa.me/923094423454?text=Assalam-o-Alaikum%20Sir%20Awais%2C%20I%20found%20you%20through%20your%20GitHub%20portfolio.%20I%20would%20like%20to%20discuss%20a%20project%20/%20an%20opportunity%20with%20you.%20Please%20let%20me%20know%20a%20suitable%20time%20to%20talk.%20Thank%20you." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="whiteboard">
+  <div class="wrap reveal">
+    <h2>Teaching <span class="grad">Whiteboard</span> ✏️</h2>
+    <p class="sub">This is the board I teach my classes on — and colleagues, you are welcome to use it free for your own teaching too. No account, nothing uploaded: your board stays on your device, autosaves in your browser, and you can share the link below with your class.</p>
+    <div class="board-share">
+      <button class="btn primary" type="button" id="boardShare">🔗 Copy whiteboard link</button>
+      <span class="board-note" id="boardShareMsg" aria-live="polite">Share it with students or fellow teachers — everyone opens their own free board.</span>
+    </div>
+    <div class="board-wrap" id="boardWrap">
+      <div class="board-tools" role="toolbar" aria-label="Teaching whiteboard tools">
+        <div class="board-group" role="group" aria-label="Drawing tools">
+          <button class="board-btn" type="button" data-tool="select" aria-pressed="false" title="Select / move (V)">↖ Select</button>
+          <button class="board-btn active" type="button" data-tool="pen" aria-pressed="true" title="Pen (P)">✏️ Pen</button>
+          <button class="board-btn" type="button" data-tool="highlighter" aria-pressed="false" title="Highlighter (H)">🖍 Highlighter</button>
+          <button class="board-btn" type="button" data-tool="line" aria-pressed="false" title="Line (L)">╱ Line</button>
+          <button class="board-btn" type="button" data-tool="arrow" aria-pressed="false" title="Arrow (A)">➔ Arrow</button>
+          <button class="board-btn" type="button" data-tool="rect" aria-pressed="false" title="Rectangle (R)">▭ Rectangle</button>
+          <button class="board-btn" type="button" data-tool="circle" aria-pressed="false" title="Circle (C)">○ Circle</button>
+          <button class="board-btn" type="button" data-tool="triangle" aria-pressed="false" title="Triangle (G)">△ Triangle</button>
+          <button class="board-btn" type="button" data-tool="diamond" aria-pressed="false" title="Diamond (D)">◇ Diamond</button>
+          <button class="board-btn" type="button" data-tool="text" aria-pressed="false" title="Text (T)">T Text</button>
+          <button class="board-btn" type="button" data-tool="sticky" aria-pressed="false" title="Sticky note (N)">🗒 Sticky</button>
+          <button class="board-btn" type="button" data-tool="eraser" aria-pressed="false" title="Eraser — tap an item to remove it (E)">🧽 Eraser</button>
+          <button class="board-btn" type="button" data-tool="laser" aria-pressed="false" title="Laser pointer (X)">🔴 Laser</button>
+          <button class="board-btn" type="button" data-tool="pan" aria-pressed="false" title="Pan / move board view">✋ Pan</button>
+        </div>
+        <span class="board-sep" aria-hidden="true"></span>
+        <div class="board-group" role="group" aria-label="Colours and stroke">
+          <button class="board-swatch active" type="button" data-color="#111827" style="background:#111827" aria-label="Black"></button>
+          <button class="board-swatch" type="button" data-color="#dc2626" style="background:#dc2626" aria-label="Red"></button>
+          <button class="board-swatch" type="button" data-color="#2563eb" style="background:#2563eb" aria-label="Blue"></button>
+          <button class="board-swatch" type="button" data-color="#059669" style="background:#059669" aria-label="Green"></button>
+          <button class="board-swatch" type="button" data-color="#d97706" style="background:#d97706" aria-label="Orange"></button>
+          <button class="board-swatch" type="button" data-color="#7c3aed" style="background:#7c3aed" aria-label="Purple"></button>
+          <button class="board-swatch" type="button" data-color="#db2777" style="background:#db2777" aria-label="Pink"></button>
+          <label>Colour <input type="color" id="boardColor" value="#111827" aria-label="Custom colour"></label>
+          <label>Stroke <input type="range" id="boardWidth" min="1" max="20" value="3" aria-label="Stroke width"> <span id="boardWidthVal">3</span></label>
+          <button class="board-btn small" type="button" id="boardFill" aria-pressed="false" title="Fill shapes">🎨 Fill: off</button>
+          <button class="board-btn small active" type="button" id="boardGrid" aria-pressed="true" title="Toggle grid">▦ Grid</button>
+        </div>
+        <span class="board-sep" aria-hidden="true"></span>
+        <div class="board-group" role="group" aria-label="Pages and templates">
+          <button class="board-btn small" type="button" id="boardPrevPage" title="Previous page (PageUp)">◀</button>
+          <span id="boardPageLabel" aria-live="polite"><b>Page 1 / 1</b></span>
+          <button class="board-btn small" type="button" id="boardNextPage" title="Next page (PageDown)">▶</button>
+          <button class="board-btn small" type="button" id="boardAddPage">＋ Page</button>
+          <button class="board-btn small" type="button" id="boardDupPage">⧉ Duplicate</button>
+          <button class="board-btn small" type="button" id="boardDelPage">🗑 Page</button>
+          <label>Template
+            <select id="boardTemplate" aria-label="Page template">
+              <option value="blank">Blank</option>
+              <option value="grid" selected>Grid</option>
+              <option value="lined">Lined</option>
+              <option value="code">Code lesson</option>
+              <option value="maths">Maths</option>
+            </select>
+          </label>
+        </div>
+        <span class="board-sep" aria-hidden="true"></span>
+        <div class="board-group" role="group" aria-label="Board actions">
+          <button class="board-btn small" type="button" id="boardUndo" title="Undo (Ctrl+Z)">↩ Undo</button>
+          <button class="board-btn small" type="button" id="boardRedo" title="Redo (Ctrl+Shift+Z)">↪ Redo</button>
+          <button class="board-btn small" type="button" id="boardDeleteSel" title="Delete selected (Delete)">✕ Selected</button>
+          <button class="board-btn small" type="button" id="boardClear">🧹 Clear page</button>
+          <button class="board-btn small" type="button" id="boardZoomOut" title="Zoom out (-)">−</button>
+          <span id="boardZoomLabel"><b>100%</b></span>
+          <button class="board-btn small" type="button" id="boardZoomIn" title="Zoom in (+)">＋</button>
+          <button class="board-btn small" type="button" id="boardZoomReset">Reset view</button>
+          <button class="board-btn small" type="button" id="boardTaller" title="Make board taller">⇕ Taller</button>
+          <button class="board-btn small" type="button" id="boardShorter" title="Make board shorter">⇕ Shorter</button>
+          <button class="board-btn small" type="button" id="boardFullscreen">⛶ Fullscreen</button>
+        </div>
+        <span class="board-sep" aria-hidden="true"></span>
+        <div class="board-group" role="group" aria-label="Save and export">
+          <button class="board-btn small" type="button" id="boardSave">💾 Save</button>
+          <button class="board-btn small" type="button" id="boardLoad">📂 Load saved</button>
+          <label class="board-btn small" for="boardImageInput" style="cursor:pointer">🖼 Add image</label>
+          <input type="file" id="boardImageInput" accept="image/*" hidden>
+          <button class="board-btn small" type="button" id="boardDownload">⬇ PNG</button>
+          <button class="board-btn small" type="button" id="boardPrint">🖨 PDF / Print</button>
+        </div>
+      </div>
+      <div class="board-stage" id="boardStage"><canvas id="boardCanvas" aria-label="Teaching whiteboard — draw with mouse, touch or stylus"></canvas></div>
+      <div class="board-status">
+        <span id="boardStatus" aria-live="polite">Ready — pick a tool and teach. Board autosaves on this device.</span>
+        <span class="board-keys">Keys: V select · P pen · H highlight · L line · A arrow · R rect · C circle · G triangle · D diamond · T text · N sticky · E eraser · X laser · Ctrl+Z undo · Del delete · +/− zoom · PgUp/PgDn pages</span>
+      </div>
     </div>
   </div>
 </section>
@@ -1290,39 +1375,193 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     };
   }
 
+  /* ===== Teaching Whiteboard ===== */
   var canvas=document.getElementById('boardCanvas');
   if(!canvas)return;
   var ctx=canvas.getContext('2d');
-  var tool='pen',color='#111827',width=3,drawing=false,start=null,base=null,undoStack=[];
+  var stage=document.getElementById('boardStage'),wrapEl=document.getElementById('boardWrap');
+  var statusEl=document.getElementById('boardStatus');
   var widthInput=document.getElementById('boardWidth'),widthVal=document.getElementById('boardWidthVal');
   var colorInput=document.getElementById('boardColor');
-  function snapshot(){return canvas.toDataURL();}
-  function pushUndo(){undoStack.push(snapshot());if(undoStack.length>30)undoStack.shift();}
-  function restore(dataUrl){
-    var img=new Image();
-    img.onload=function(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);ctx.restore();};
-    img.src=dataUrl;
+  var LS_KEY='awais-teaching-whiteboard-v1';
+  var tool='pen',color='#111827',width=3,fillShapes=false,showGrid=true;
+  var view={scale:1,ox:0,oy:0};
+  var pages=[{template:'grid',elements:[]}];
+  var pageIdx=0,selected=-1,draft=null,laserTrail=[];
+  var undoStack=[],redoStack=[];
+  var drag=null,imageCache={};
+  function page(){return pages[pageIdx];}
+  function els(){return page().elements;}
+  function setStatus(msg){if(statusEl)statusEl.textContent=msg;}
+  function clone(o){return JSON.parse(JSON.stringify(o));}
+  function pushUndo(){undoStack.push(JSON.stringify(pages));if(undoStack.length>60)undoStack.shift();redoStack=[];syncButtons();}
+  function syncButtons(){
+    var u=document.getElementById('boardUndo'),r=document.getElementById('boardRedo');
+    if(u)u.disabled=!undoStack.length; if(r)r.disabled=!redoStack.length;
+    var pl=document.getElementById('boardPageLabel');
+    if(pl)pl.innerHTML='<b>Page '+(pageIdx+1)+' / '+pages.length+'</b>';
+    var zl=document.getElementById('boardZoomLabel');
+    if(zl)zl.innerHTML='<b>'+Math.round(view.scale*100)+'%</b>';
+    var tpl=document.getElementById('boardTemplate');
+    if(tpl)tpl.value=page().template;
   }
-  function resize(preserve){
-    var rect=canvas.getBoundingClientRect();
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    var saved=preserve?snapshot():null;
-    canvas.width=Math.max(1,Math.round(rect.width*dpr));
-    canvas.height=Math.max(1,Math.round(rect.height*dpr));
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    ctx.lineCap='round';ctx.lineJoin='round';
-    if(saved)restore(saved);
+  function autosave(){
+    try{localStorage.setItem(LS_KEY,JSON.stringify({pages:pages,pageIdx:pageIdx}));}catch(e){}
   }
-  resize(false);
-  var resizeTimer=null;
-  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){resize(true);},180);});
-  document.querySelectorAll('[data-tool]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      tool=btn.getAttribute('data-tool');
-      document.querySelectorAll('[data-tool]').forEach(function(b){
-        var on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
-      });
+  function loadSaved(silent){
+    try{
+      var raw=localStorage.getItem(LS_KEY);
+      if(!raw){if(!silent)setStatus('No saved board found on this device yet.');return false;}
+      var data=JSON.parse(raw);
+      if(data&&Array.isArray(data.pages)&&data.pages.length){
+        pages=data.pages;pageIdx=Math.min(data.pageIdx||0,pages.length-1);
+        selected=-1;undoStack=[];redoStack=[];syncButtons();render();
+        if(!silent)setStatus('Saved board loaded — '+pages.length+' page(s).');
+        return true;
+      }
+    }catch(e){}
+    if(!silent)setStatus('Could not load the saved board.');
+    return false;
+  }
+  function bbox(el){
+    if(el.type==='pen'||el.type==='highlighter'){
+      var xs=el.points.map(function(p){return p.x;}),ys=el.points.map(function(p){return p.y;});
+      return {x:Math.min.apply(null,xs),y:Math.min.apply(null,ys),x2:Math.max.apply(null,xs),y2:Math.max.apply(null,ys)};
+    }
+    if(el.type==='text')return {x:el.x,y:el.y-el.size,x2:el.x+Math.max(60,el.text.length*el.size*0.58),y2:el.y+6};
+    if(el.type==='sticky'||el.type==='image')return {x:el.x,y:el.y,x2:el.x+el.w,y2:el.y+el.h};
+    return {x:Math.min(el.x,el.x2),y:Math.min(el.y,el.y2),x2:Math.max(el.x,el.x2),y2:Math.max(el.y,el.y2)};
+  }
+  function hit(el,p){
+    var b=bbox(el),pad=8/view.scale;
+    return p.x>=b.x-pad&&p.x<=b.x2+pad&&p.y>=b.y-pad&&p.y<=b.y2+pad;
+  }
+  function wrapText(c,text,x,y,maxW,lh){
+    var words=String(text).split(/\s+/),line='',yy=y;
+    words.forEach(function(w){
+      var test=line?line+' '+w:w;
+      if(c.measureText(test).width>maxW&&line){c.fillText(line,x,yy);line=w;yy+=lh;}
+      else line=test;
     });
+    if(line)c.fillText(line,x,yy);
+    return yy;
+  }
+  function drawTemplate(c,w,h,template){
+    c.save();c.fillStyle='#ffffff';c.fillRect(0,0,w,h);
+    if(template==='grid'||showGrid&&template==='blank'){
+      c.strokeStyle='rgba(100,116,139,.20)';c.lineWidth=1;
+      for(var gx=0;gx<=w;gx+=28){c.beginPath();c.moveTo(gx,0);c.lineTo(gx,h);c.stroke();}
+      for(var gy=0;gy<=h;gy+=28){c.beginPath();c.moveTo(0,gy);c.lineTo(w,gy);c.stroke();}
+    }
+    if(template==='lined'){
+      c.strokeStyle='rgba(37,99,235,.28)';c.lineWidth=1;
+      for(var ly=56;ly<h;ly+=36){c.beginPath();c.moveTo(0,ly);c.lineTo(w,ly);c.stroke();}
+      c.strokeStyle='rgba(220,38,38,.45)';c.beginPath();c.moveTo(64,0);c.lineTo(64,h);c.stroke();
+    }
+    if(template==='code'){
+      c.fillStyle='#0b1220';c.fillRect(0,0,w,h);
+      c.strokeStyle='rgba(148,163,184,.14)';
+      for(var cy=36;cy<h;cy+=36){c.beginPath();c.moveTo(0,cy);c.lineTo(w,cy);c.stroke();}
+      c.fillStyle='rgba(148,163,184,.75)';c.font='700 15px "JetBrains Mono",monospace';
+      c.fillText('// code lesson — write, explain, run',18,26);
+      c.fillStyle='rgba(110,231,183,.8)';
+      for(var n=1;n*36<h;n++)c.fillText(String(n),18,36*n+24);
+    }
+    if(template==='maths'){
+      c.strokeStyle='rgba(100,116,139,.22)';
+      for(var mx=0;mx<=w;mx+=28){c.beginPath();c.moveTo(mx,0);c.lineTo(mx,h);c.stroke();}
+      for(var my=0;my<=h;my+=28){c.beginPath();c.moveTo(0,my);c.lineTo(w,my);c.stroke();}
+      c.strokeStyle='rgba(17,24,39,.55)';c.lineWidth=2;
+      c.beginPath();c.moveTo(w/2,0);c.lineTo(w/2,h);c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
+      c.fillStyle='rgba(17,24,39,.7)';c.font='700 16px Manrope,sans-serif';
+      c.fillText('y',w/2+10,24);c.fillText('x',w-24,h/2-10);c.fillText('0',w/2+8,h/2+20);
+    }
+    c.restore();
+  }
+  function drawElement(c,el){
+    c.save();
+    c.lineCap='round';c.lineJoin='round';
+    c.strokeStyle=el.color;c.fillStyle=el.color;c.lineWidth=el.width||3;
+    if(el.type==='pen'||el.type==='highlighter'){
+      if(el.type==='highlighter'){c.globalAlpha=.38;c.lineWidth=Math.max((el.width||3)*5,14);}
+      c.beginPath();
+      el.points.forEach(function(p,i){if(i===0)c.moveTo(p.x,p.y);else c.lineTo(p.x,p.y);});
+      if(el.points.length===1)c.lineTo(el.points[0].x+.01,el.points[0].y+.01);
+      c.stroke();
+    }else if(el.type==='line'||el.type==='arrow'){
+      c.beginPath();c.moveTo(el.x,el.y);c.lineTo(el.x2,el.y2);c.stroke();
+      if(el.type==='arrow'){
+        var ang=Math.atan2(el.y2-el.y,el.x2-el.x),head=Math.max(14,(el.width||3)*4.5);
+        c.beginPath();
+        c.moveTo(el.x2,el.y2);c.lineTo(el.x2-head*Math.cos(ang-Math.PI/6),el.y2-head*Math.sin(ang-Math.PI/6));
+        c.moveTo(el.x2,el.y2);c.lineTo(el.x2-head*Math.cos(ang+Math.PI/6),el.y2-head*Math.sin(ang+Math.PI/6));
+        c.stroke();
+      }
+    }else if(el.type==='rect'||el.type==='circle'||el.type==='triangle'||el.type==='diamond'){
+      c.beginPath();
+      var x=Math.min(el.x,el.x2),y=Math.min(el.y,el.y2),w=Math.abs(el.x2-el.x),h=Math.abs(el.y2-el.y);
+      if(el.type==='rect')c.rect(x,y,w,h);
+      else if(el.type==='circle')c.ellipse(x+w/2,y+h/2,w/2,h/2,0,0,Math.PI*2);
+      else if(el.type==='triangle'){c.moveTo(x+w/2,y);c.lineTo(x+w,y+h);c.lineTo(x,y+h);c.closePath();}
+      else{c.moveTo(x+w/2,y);c.lineTo(x+w,y+h/2);c.lineTo(x+w/2,y+h);c.lineTo(x,y+h/2);c.closePath();}
+      if(el.fill){c.save();c.globalAlpha=.28;c.fill();c.restore();}
+      c.stroke();
+    }else if(el.type==='text'){
+      c.font='700 '+el.size+'px Manrope,sans-serif';c.textBaseline='alphabetic';
+      String(el.text).split('\n').forEach(function(line,i){c.fillText(line,el.x,el.y+i*(el.size*1.25));});
+    }else if(el.type==='sticky'){
+      c.shadowColor='rgba(0,0,0,.25)';c.shadowBlur=10;c.shadowOffsetY=4;
+      c.fillStyle=el.bg||'#fde68a';c.fillRect(el.x,el.y,el.w,el.h);
+      c.shadowColor='transparent';
+      c.fillStyle='#1f2937';c.font='700 17px Manrope,sans-serif';
+      wrapText(c,el.text,el.x+14,el.y+30,el.w-28,23);
+    }else if(el.type==='image'){
+      var img=imageCache[el.src];
+      if(!img){img=new Image();img.onload=function(){render();};img.src=el.src;imageCache[el.src]=img;}
+      if(img.complete&&img.naturalWidth)c.drawImage(img,el.x,el.y,el.w,el.h);
+      else{c.strokeStyle='#94a3b8';c.strokeRect(el.x,el.y,el.w,el.h);}
+    }
+    c.restore();
+  }
+  function render(){
+    var rect=canvas.getBoundingClientRect();
+    if(rect.width<10)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    var W=Math.round(rect.width*dpr),H=Math.round(rect.height*dpr);
+    if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    drawTemplate(ctx,rect.width,rect.height,page().template);
+    ctx.save();ctx.translate(view.ox,view.oy);ctx.scale(view.scale,view.scale);
+    els().forEach(function(el){drawElement(ctx,el);});
+    if(draft)drawElement(ctx,draft);
+    if(selected>=0&&els()[selected]){
+      var b=bbox(els()[selected]);
+      ctx.save();ctx.strokeStyle='#0284c7';ctx.lineWidth=1.6/view.scale;ctx.setLineDash([7/view.scale,5/view.scale]);
+      ctx.strokeRect(b.x-8,b.y-8,(b.x2-b.x)+16,(b.y2-b.y)+16);ctx.restore();
+    }
+    if(laserTrail.length){
+      ctx.save();ctx.strokeStyle='rgba(220,38,38,.85)';ctx.fillStyle='#ef4444';ctx.lineWidth=3/view.scale;ctx.lineCap='round';
+      ctx.beginPath();laserTrail.forEach(function(p,i){if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});ctx.stroke();
+      var last=laserTrail[laserTrail.length-1];
+      ctx.beginPath();ctx.arc(last.x,last.y,7/view.scale,0,Math.PI*2);ctx.fill();ctx.restore();
+    }
+    ctx.restore();
+  }
+  function toBoard(e){
+    var r=canvas.getBoundingClientRect();
+    return {x:(e.clientX-r.left-view.ox)/view.scale,y:(e.clientY-r.top-view.oy)/view.scale};
+  }
+  function setTool(next){
+    tool=next;selected=(next==='select')?selected:-1;
+    document.querySelectorAll('[data-tool]').forEach(function(b){
+      var on=b.getAttribute('data-tool')===next;
+      b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));
+    });
+    canvas.style.cursor=(next==='pan')?'grab':(next==='select')?'default':(next==='laser')?'none':'crosshair';
+    render();
+  }
+  document.querySelectorAll('[data-tool]').forEach(function(btn){
+    btn.addEventListener('click',function(){setTool(btn.getAttribute('data-tool'));});
   });
   document.querySelectorAll('.board-swatch').forEach(function(sw){
     sw.addEventListener('click',function(){
@@ -1335,98 +1574,226 @@ if(typeof module!=='undefined')module.exports={answer,GREETING,CHIP_QUESTIONS};
     document.querySelectorAll('.board-swatch').forEach(function(b){b.classList.remove('active');});
   });
   widthInput.addEventListener('input',function(){width=Number(widthInput.value);widthVal.textContent=width;});
-  function pos(e){var r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
-  function style(){
-    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
-    ctx.globalCompositeOperation=(tool==='eraser')?'destination-out':'source-over';
-    if(tool==='eraser')ctx.lineWidth=Math.max(width*6,18);
-  }
-  function drawShape(a,b){
-    style();ctx.beginPath();
-    if(tool==='line'){ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);}
-    else if(tool==='rect'){ctx.rect(a.x,a.y,b.x-a.x,b.y-a.y);}
-    else if(tool==='circle'){
-      ctx.ellipse(a.x+(b.x-a.x)/2,a.y+(b.y-a.y)/2,Math.abs(b.x-a.x)/2,Math.abs(b.y-a.y)/2,0,0,Math.PI*2);
-    }else if(tool==='arrow'){
-      ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
-      var ang=Math.atan2(b.y-a.y,b.x-a.x),head=Math.max(12,width*4);
-      ctx.moveTo(b.x,b.y);
-      ctx.lineTo(b.x-head*Math.cos(ang-Math.PI/6),b.y-head*Math.sin(ang-Math.PI/6));
-      ctx.moveTo(b.x,b.y);
-      ctx.lineTo(b.x-head*Math.cos(ang+Math.PI/6),b.y-head*Math.sin(ang+Math.PI/6));
-    }
-    ctx.stroke();ctx.globalCompositeOperation='source-over';
+  var fillBtn=document.getElementById('boardFill');
+  fillBtn.addEventListener('click',function(){
+    fillShapes=!fillShapes;
+    fillBtn.textContent='🎨 Fill: '+(fillShapes?'on':'off');
+    fillBtn.classList.toggle('active',fillShapes);fillBtn.setAttribute('aria-pressed',String(fillShapes));
+  });
+  var gridBtn=document.getElementById('boardGrid');
+  gridBtn.addEventListener('click',function(){
+    showGrid=!showGrid;gridBtn.classList.toggle('active',showGrid);
+    gridBtn.setAttribute('aria-pressed',String(showGrid));render();
+  });
+  function moveElement(el,dx,dy){
+    if(el.points)el.points.forEach(function(p){p.x+=dx;p.y+=dy;});
+    else{el.x+=dx;el.y+=dy;if(el.x2!==undefined){el.x2+=dx;el.y2+=dy;}}
   }
   canvas.addEventListener('pointerdown',function(e){
     e.preventDefault();
-    var p=pos(e);
-    if(tool==='text'){
-      var text=window.prompt('Text to place on the board:');
-      if(text){pushUndo();style();ctx.globalCompositeOperation='source-over';
-        ctx.font='700 '+Math.max(18,width*7)+'px Manrope, sans-serif';
-        ctx.fillText(text,p.x,p.y);}
+    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    var p=toBoard(e);
+    if(tool==='pan'||e.button===1){drag={kind:'pan',sx:e.clientX,sy:e.clientY,ox:view.ox,oy:view.oy};canvas.style.cursor='grabbing';return;}
+    if(tool==='laser'){drag={kind:'laser'};laserTrail=[p];render();return;}
+    if(tool==='text'||tool==='sticky'){
+      var text=window.prompt(tool==='text'?'Text to place on the board:':'Sticky note text:');
+      if(text){pushUndo();
+        if(tool==='text')els().push({type:'text',x:p.x,y:p.y,text:text,color:color,size:Math.max(20,width*7)});
+        else els().push({type:'sticky',x:p.x,y:p.y,w:210,h:150,text:text,bg:'#fde68a'});
+        autosave();render();setStatus((tool==='text'?'Text':'Sticky note')+' added on page '+(pageIdx+1)+'.');
+      }
       return;
     }
-    pushUndo();
-    drawing=true;start=p;base=snapshot();
-    try{canvas.setPointerCapture(e.pointerId);}catch(err){}
-    if(tool==='pen'||tool==='eraser'){
-      style();ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x+.01,p.y+.01);ctx.stroke();
-      ctx.globalCompositeOperation='source-over';
+    if(tool==='select'){
+      selected=-1;
+      for(var i=els().length-1;i>=0;i--){if(hit(els()[i],p)){selected=i;break;}}
+      if(selected>=0){pushUndo();drag={kind:'move',last:p};}
+      render();return;
     }
-  });
-  canvas.addEventListener('pointermove',function(e){
-    if(!drawing)return;
-    var p=pos(e);
-    if(tool==='pen'||tool==='eraser'){
-      style();ctx.lineTo(p.x,p.y);ctx.stroke();
-      ctx.globalCompositeOperation='source-over';
+    if(tool==='eraser'){
+      pushUndo();drag={kind:'erase'};eraseAt(p);return;
+    }
+    pushUndo();
+    if(tool==='pen'||tool==='highlighter'){
+      draft={type:tool,color:color,width:width,points:[p]};drag={kind:'draw'};
     }else{
-      var img=new Image(),a=start;
-      img.onload=function(){
-        ctx.save();ctx.setTransform(1,0,0,1,0,0);
-        ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);ctx.restore();
-        drawShape(a,p);
-      };
-      img.src=base;
+      draft={type:tool,color:color,width:width,fill:fillShapes,x:p.x,y:p.y,x2:p.x,y2:p.y};drag={kind:'shape'};
     }
+    render();
   });
-  function endDraw(e){
-    if(!drawing)return;
-    drawing=false;
-    if(tool!=='pen'&&tool!=='eraser'&&start){
-      var p=pos(e),img=new Image(),a=start;
-      img.onload=function(){
-        ctx.save();ctx.setTransform(1,0,0,1,0,0);
-        ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0);ctx.restore();
-        drawShape(a,p);
-      };
-      img.src=base;
-    }
-    start=null;base=null;
+  function eraseAt(p){
+    var before=els().length;
+    page().elements=els().filter(function(el){return !hit(el,p);});
+    if(els().length!==before){selected=-1;autosave();render();}
   }
-  canvas.addEventListener('pointerup',endDraw);
-  canvas.addEventListener('pointercancel',endDraw);
+  canvas.addEventListener('pointermove',function(e){
+    var p=toBoard(e);
+    if(tool==='laser'&&!drag){laserTrail=[p];render();return;}
+    if(!drag)return;
+    if(drag.kind==='pan'){view.ox=drag.ox+(e.clientX-drag.sx);view.oy=drag.oy+(e.clientY-drag.sy);render();}
+    else if(drag.kind==='laser'){laserTrail.push(p);if(laserTrail.length>40)laserTrail.shift();render();}
+    else if(drag.kind==='move'&&selected>=0){
+      moveElement(els()[selected],p.x-drag.last.x,p.y-drag.last.y);drag.last=p;render();
+    }
+    else if(drag.kind==='erase')eraseAt(p);
+    else if(drag.kind==='draw'&&draft){draft.points.push(p);render();}
+    else if(drag.kind==='shape'&&draft){draft.x2=p.x;draft.y2=p.y;render();}
+  });
+  function endPointer(){
+    if(!drag)return;
+    if((drag.kind==='draw'||drag.kind==='shape')&&draft){els().push(draft);draft=null;autosave();}
+    if(drag.kind==='move'||drag.kind==='erase')autosave();
+    if(drag.kind==='laser'){setTimeout(function(){laserTrail=[];render();},650);}
+    if(drag.kind==='pan')canvas.style.cursor='grab';
+    drag=null;render();
+  }
+  canvas.addEventListener('pointerup',endPointer);
+  canvas.addEventListener('pointercancel',endPointer);
+  canvas.addEventListener('wheel',function(e){
+    if(!e.ctrlKey&&!e.metaKey)return;
+    e.preventDefault();
+    setZoom(view.scale*(e.deltaY<0?1.1:0.9));
+  },{passive:false});
+  function setZoom(next){
+    view.scale=Math.max(.25,Math.min(4,next));syncButtons();render();
+  }
+  document.getElementById('boardZoomIn').addEventListener('click',function(){setZoom(view.scale*1.2);});
+  document.getElementById('boardZoomOut').addEventListener('click',function(){setZoom(view.scale/1.2);});
+  document.getElementById('boardZoomReset').addEventListener('click',function(){view={scale:1,ox:0,oy:0};syncButtons();render();});
   document.getElementById('boardUndo').addEventListener('click',function(){
-    var prev=undoStack.pop();
-    if(prev)restore(prev);
+    if(!undoStack.length)return;
+    redoStack.push(JSON.stringify(pages));pages=JSON.parse(undoStack.pop());
+    pageIdx=Math.min(pageIdx,pages.length-1);selected=-1;syncButtons();autosave();render();
   });
+  document.getElementById('boardRedo').addEventListener('click',function(){
+    if(!redoStack.length)return;
+    undoStack.push(JSON.stringify(pages));pages=JSON.parse(redoStack.pop());
+    pageIdx=Math.min(pageIdx,pages.length-1);selected=-1;syncButtons();autosave();render();
+  });
+  function deleteSelected(){
+    if(selected<0||!els()[selected]){setStatus('Select an item first, then delete it.');return;}
+    pushUndo();els().splice(selected,1);selected=-1;autosave();render();setStatus('Selected item deleted.');
+  }
+  document.getElementById('boardDeleteSel').addEventListener('click',deleteSelected);
   document.getElementById('boardClear').addEventListener('click',function(){
-    pushUndo();
-    ctx.save();ctx.setTransform(1,0,0,1,0,0);
-    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
+    if(!els().length)return;
+    pushUndo();page().elements=[];selected=-1;autosave();render();setStatus('Page '+(pageIdx+1)+' cleared (Undo brings it back).');
   });
-  document.getElementById('boardDownload').addEventListener('click',function(){
+  function gotoPage(i){
+    pageIdx=Math.max(0,Math.min(pages.length-1,i));selected=-1;draft=null;
+    syncButtons();autosave();render();setStatus('Page '+(pageIdx+1)+' of '+pages.length+'.');
+  }
+  document.getElementById('boardPrevPage').addEventListener('click',function(){gotoPage(pageIdx-1);});
+  document.getElementById('boardNextPage').addEventListener('click',function(){gotoPage(pageIdx+1);});
+  document.getElementById('boardAddPage').addEventListener('click',function(){
+    pushUndo();pages.splice(pageIdx+1,0,{template:page().template,elements:[]});gotoPage(pageIdx+1);
+  });
+  document.getElementById('boardDupPage').addEventListener('click',function(){
+    pushUndo();pages.splice(pageIdx+1,0,clone(page()));gotoPage(pageIdx+1);
+  });
+  document.getElementById('boardDelPage').addEventListener('click',function(){
+    if(pages.length===1){setStatus('This is the only page — clear it instead of deleting.');return;}
+    pushUndo();pages.splice(pageIdx,1);gotoPage(Math.min(pageIdx,pages.length-1));
+  });
+  document.getElementById('boardTemplate').addEventListener('change',function(e){
+    var chosen=e.target.value;pushUndo();page().template=chosen;syncButtons();autosave();render();
+    setStatus('Template: '+e.target.options[e.target.selectedIndex].text+' (page '+(pageIdx+1)+').');
+  });
+  var stageH=78;
+  function setStageH(vh){
+    stageH=Math.max(45,Math.min(115,vh));stage.style.height=stageH+'vh';render();
+    setStatus('Board height '+stageH+'% of screen — drag the page or use Fullscreen for class.');
+  }
+  document.getElementById('boardTaller').addEventListener('click',function(){setStageH(stageH+12);});
+  document.getElementById('boardShorter').addEventListener('click',function(){setStageH(stageH-12);});
+  document.getElementById('boardFullscreen').addEventListener('click',function(){
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(wrapEl.requestFullscreen)wrapEl.requestFullscreen();
+  });
+  document.addEventListener('fullscreenchange',function(){setTimeout(render,120);});
+  document.getElementById('boardSave').addEventListener('click',function(){
+    autosave();setStatus('Board saved in this browser — '+pages.length+' page(s). It will reload here next visit.');
+  });
+  document.getElementById('boardLoad').addEventListener('click',function(){loadSaved(false);});
+  document.getElementById('boardImageInput').addEventListener('change',function(e){
+    var file=e.target.files&&e.target.files[0];if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var img=new Image();
+      img.onload=function(){
+        pushUndo();
+        var maxW=520,scale=Math.min(1,maxW/img.naturalWidth);
+        var rect=canvas.getBoundingClientRect();
+        els().push({type:'image',src:reader.result,x:(rect.width/view.scale)/2-(img.naturalWidth*scale)/2,y:60,w:img.naturalWidth*scale,h:img.naturalHeight*scale});
+        imageCache[reader.result]=img;autosave();render();setStatus('Image added — use Select to move it.');
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);e.target.value='';
+  });
+  function exportCanvas(){
+    var rect=canvas.getBoundingClientRect();
     var out=document.createElement('canvas');
-    out.width=canvas.width;out.height=canvas.height;
-    var octx=out.getContext('2d');
-    octx.fillStyle='#ffffff';octx.fillRect(0,0,out.width,out.height);
-    octx.drawImage(canvas,0,0);
+    out.width=Math.max(1200,Math.round(rect.width*1.5));out.height=Math.round(out.width*(rect.height/rect.width));
+    var o=out.getContext('2d'),k=out.width/rect.width;
+    o.scale(k,k);drawTemplate(o,rect.width,rect.height,page().template);
+    o.save();o.translate(view.ox,view.oy);o.scale(view.scale,view.scale);
+    els().forEach(function(el){drawElement(o,el);});o.restore();
+    return out;
+  }
+  document.getElementById('boardDownload').addEventListener('click',function(){
     var a=document.createElement('a');
-    a.download='whiteboard.png';
-    a.href=out.toDataURL('image/png');
-    a.click();
+    a.download='teaching-whiteboard-page-'+(pageIdx+1)+'.png';
+    a.href=exportCanvas().toDataURL('image/png');a.click();
+    setStatus('Page '+(pageIdx+1)+' downloaded as PNG.');
   });
+  document.getElementById('boardPrint').addEventListener('click',function(){
+    var url=exportCanvas().toDataURL('image/png');
+    var w=window.open('','_blank');
+    if(!w){setStatus('Popup blocked — allow popups, or download the PNG instead.');return;}
+    w.document.write('<!doctype html><title>Teaching Whiteboard — page '+(pageIdx+1)+'</title><style>body{margin:0}img{width:100%}@media print{@page{size:landscape;margin:8mm}}</style><img src="'+url+'" onload="setTimeout(function(){window.print()},250)">');
+    w.document.close();
+    setStatus('Print view opened — choose “Save as PDF” there for a PDF copy.');
+  });
+  var shareBtn=document.getElementById('boardShare');
+  if(shareBtn)shareBtn.addEventListener('click',function(){
+    var url=location.origin+location.pathname+'#whiteboard';
+    var msg=document.getElementById('boardShareMsg');
+    function done(){if(msg)msg.textContent='Link copied: '+url+' — share it with your class or colleagues.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,function(){window.prompt('Copy the whiteboard link:',url);});
+    else window.prompt('Copy the whiteboard link:',url);
+  });
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target&&e.target.tagName)||'';
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||e.target.isContentEditable)return;
+    var board=document.getElementById('whiteboard');
+    var r=board.getBoundingClientRect();
+    if(r.bottom<0||r.top>window.innerHeight)return;
+    var key=e.key.toLowerCase();
+    if((e.ctrlKey||e.metaKey)&&key==='z'){e.preventDefault();document.getElementById(e.shiftKey?'boardRedo':'boardUndo').click();return;}
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var map={v:'select',p:'pen',h:'highlighter',l:'line',a:'arrow',r:'rect',c:'circle',g:'triangle',d:'diamond',t:'text',n:'sticky',e:'eraser',x:'laser'};
+    if(map[key]){setTool(map[key]);return;}
+    if(key==='delete'||key==='backspace'){deleteSelected();return;}
+    if(key==='+'||key==='='){setZoom(view.scale*1.2);return;}
+    if(key==='-'){setZoom(view.scale/1.2);return;}
+    if(key==='pageup'){e.preventDefault();gotoPage(pageIdx-1);return;}
+    if(key==='pagedown'){e.preventDefault();gotoPage(pageIdx+1);return;}
+    if(selected>=0&&els()[selected]&&key.indexOf('arrow')===0){
+      e.preventDefault();var step=e.shiftKey?10:2;
+      moveElement(els()[selected],key==='arrowleft'?-step:key==='arrowright'?step:0,key==='arrowup'?-step:key==='arrowdown'?step:0);
+      autosave();render();
+    }
+  });
+  var resizeTimer=null;
+  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(render,150);});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){if(entries[0].isIntersecting)render();}).observe(canvas);
+  }
+  loadSaved(true);
+  syncButtons();render();
+  /* exposed for automated checks */
+  window.__teachingBoard={get pages(){return pages;},get pageIdx(){return pageIdx;},setTool:setTool,render:render,gotoPage:gotoPage};
 })();
 </script>
 </body>
