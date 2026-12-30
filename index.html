@@ -524,12 +524,12 @@ nav ul a.nav-try,nav ul a.nav-board{padding:.55rem 1.05rem}
     <h2>About <span class="grad">me</span></h2>
     <p class="sub">Python developer and tech instructor — developer by craft, teacher by impact. Google Certified Educator. I like tools that solve real problems, honest numbers over hype, and shipping finished, tested work in the open.</p>
     <div class="stats">
-      <div class="stat"><div class="num"><span class="count" data-to="40">0</span>+</div><div class="lbl">Public GitHub projects</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="44">0</span></div><div class="lbl">Public GitHub projects</div></div>
       <div class="stat"><div class="num"><span class="count" data-to="3">0</span></div><div class="lbl">Builds shipped every day</div></div>
       <div class="stat"><div class="num"><span class="count" data-to="19">0</span></div><div class="lbl">Reusable AI agent skills</div></div>
       <div class="stat"><div class="num"><span class="count" data-to="100">0</span>s</div><div class="lbl">Of students trained</div></div>
     </div>
-    <p class="about-detail">In detail: I am an <b>AI Engineer</b>, <b>Python Developer</b> and <b>Tech Instructor</b> from Lahore, and a <b>Google Certified Educator</b>. For 4+ years I have taught <b>hundreds of students</b> Python, Django, machine learning and AI across institutes and online — always project-first, so learners ship real software, not just theory. On GitHub I build in the open: <b>40+ public projects</b>, and every day I ship <b>two finished projects plus one AI agent</b> (LangChain, LangGraph, CrewAI and friends), tested and documented with honest limits. My <b>Agent Skills</b> library gives AI coding agents 19 reusable skills — code review, debugging, testing, security — each independent and validated. Build it. Deploy it. Then teach it.</p>
+    <p class="about-detail">In detail: I am an <b>AI Engineer</b>, <b>Python Developer</b> and <b>Tech Instructor</b> from Lahore, and a <b>Google Certified Educator</b>. For 4+ years I have taught <b>hundreds of students</b> Python, Django, machine learning and AI across institutes and online — always project-first, so learners ship real software, not just theory. On GitHub I build in the open: <b>44 public projects</b>, and every day I ship <b>two finished projects plus one AI agent</b> (LangChain, LangGraph, CrewAI and friends), tested and documented with honest limits. My <b>Agent Skills</b> library gives AI coding agents 19 reusable skills — code review, debugging, testing, security — each independent and validated. Build it. Deploy it. Then teach it.</p>
     <div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"></div></div>
     <div class="journey" id="journey" aria-label="My journey timeline"></div>
 
@@ -976,6 +976,9 @@ function tick(){
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){typed.textContent='';ci=0;setTimeout(tick,400);}
 
 const projects=[
+["Research Agent","research-agent-langchain","LangChain research agent — web search, fetch, calculator and notes tools, session memory and a CLI, tested with a mock model.",["LangChain","AI Agent"]],
+["PhotoSort","photosort-cli","Python CLI that organises photos by capture date — EXIF support, dry-run safety, duplicate detection and undo.",["Python","CLI"]],
+["TicketDesk","ticketdesk-flask","Flask support-ticket desk — priorities, SLA due times, assignment, replies, internal notes, CSV export and JSON API.",["Flask","Support"]],
 ["JudgeFlow","python-judgeflow-django","Python coding judge for the classroom — 104 exercises, hidden tests, commented solution unlocked after your first submission.",["Django","Education"]],
 ["BoardFlow","boardflow-django","Collaborative whiteboard — infinite canvas, bound arrows, laser pointer, presenter follow, spreadsheet and textbook frames.",["Django","Channels"]],
 ["PDFForge","pdfforge-flask","Flask PDF toolkit with 33 tools — merge, split, protect, extract, convert, compare and batch process, plus REST API and CLI.",["Flask","Tools"]],
@@ -1049,7 +1052,7 @@ document.querySelectorAll('.chart').forEach(el=>chartIO.observe(el));
    ["2025","🤖","KIPS School","Tech & Robotics Trainer — AI and Arduino robotics sessions for school students."],
    ["2025","🏛️","University of Engineering & Technology, Lahore","Python, Web, AI/ML Trainer — structured courses, assignments, quizzes and hands-on projects."],
    ["2026","🚀","Enablers HQ, Johar Town","AI & Python Trainer — bootcamps on AI automation and building AI websites with Django."],
-   ["Now","🧠","AI Engineer — daily builds","Two projects + one AI agent shipped every day, 40+ public repos, and 19 Agent Skills for coding agents."]
+   ["Now","🧠","AI Engineer — daily builds","Two projects + one AI agent shipped every day, 44 public repos, and 19 Agent Skills for coding agents."]
   ];
   document.getElementById('journey').innerHTML=journey.map(([yr,icon,t,d])=>'<article class="jcard"><div class="icon">'+icon+'</div><div class="yr grad">'+yr+'</div><h3>'+t+'</h3><p>'+d+'</p></article>').join('');
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(hover:hover)').matches){
@@ -1077,7 +1080,7 @@ function renderStackBars(repos){
 }
 
 // --- Live GitHub data: latest repos + language graph (auto-updates on new pushes) ---
-const EXCLUDE=new Set(["AwaisSabit","awaisportfolio.github.io"]);
+const EXCLUDE=new Set(["AwaisSabit","AwaisSabit.github.io","awaisportfolio.github.io"]);
 const COLORS=["#38bdf8","#a78bfa","#34d399","#fbbf24","#f472b6","#60a5fa","#94a3b8"];
 function esc(t){const d=document.createElement('div');d.textContent=t||'';return d.innerHTML;}
 function repoCard(r){
@@ -1089,15 +1092,15 @@ function repoCard(r){
 }
 // Static snapshot so the section is never empty (replaced by live data when the API answers)
 const FALLBACK=[
- ["gradelens-streamlit","GradeLens is a Streamlit exam-results dashboard — cohort, subject and term filters, grade distribution and at-risk rules.","Python"],
- ["demandcast-ml","DemandCast forecasts retail demand and reorder points with honest held-out numbers.","Python"],
+ ["research-agent-langchain","LangChain research agent with web search, fetch, calculator and notes tools, session memory and CLI. Mock model for testing, free API keys supported.","Python"],
+ ["photosort-cli","Python CLI that organises photos by capture date with EXIF support, dry-run safety, duplicate detection and undo.","Python"],
+ ["ticketdesk-flask","Flask support-ticket desk with priorities, SLA due times, assignment, replies and internal notes, activity log, search, CSV export and JSON API.","Python"],
  ["parceltrack-fastapi","ParcelTrack is a FastAPI parcel tracking API — hubs across Pakistan, scan history, rupee charges.","Python"],
  ["clinicqueue-django","ClinicQueue is a Django clinic queue system — schedules, booking tokens, urgent-first call-next.","Python"],
- ["namaz-times-flask","NamazTimes calculates prayer times with real solar maths — Qibla, Hijri, printable timetables.","Python"],
- ["churnshield-ml","ChurnShield predicts customer churn — three models compared on a held-out test set.","Python"],
- ["dataclean-cli","DataClean profiles and cleans messy CSV files — Pakistani phones to +92, before-and-after report.","Python"],
- ["roomreserve-flask","RoomReserve is a Flask meeting-room booking app — conflict detection, recurring bookings, waitlist.","Python"],
- ["loglens-cli","LogLens is a dependency-free CLI log analyser — summary, errors, traffic, anomalies.","Python"]
+ ["gradelens-streamlit","GradeLens is a Streamlit exam-results dashboard — cohort, subject and term filters, grade distribution and at-risk rules.","Python"],
+ ["demandcast-ml","DemandCast forecasts retail demand and reorder points with honest held-out numbers.","Python"],
+ ["loglens-cli","LogLens is a dependency-free CLI log analyser — summary, errors, traffic, anomalies.","Python"],
+ ["roomreserve-flask","RoomReserve is a Flask meeting-room booking app — conflict detection, recurring bookings, waitlist.","Python"]
 ].map(([name,description,language])=>({name,description,language,stargazers_count:0,html_url:'https://github.com/AwaisSabit/'+name}));
 document.getElementById('latestGrid').innerHTML=FALLBACK.map(repoCard).join('');
 fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
@@ -1185,40 +1188,69 @@ fetch('https://api.github.com/users/AwaisSabit/repos?per_page=100&sort=pushed')
 <script>
 (function(){
 const KB=[
+ {k:['research agent','research-agent','langchain research'],a:"His Research Agent (github.com/AwaisSabit/research-agent-langchain) is his first daily AI agent, built with LangChain: 9 tools — web search, fetch URL, safe calculator, text stats, summarise, datetime, and save/read/search notes — plus session memory and a CLI. It was tested with a mock model; free Gemini, Groq or OpenRouter keys are supported through environment variables."},
+ {k:['ticketdesk','ticket desk','support ticket'],a:"TicketDesk (github.com/AwaisSabit/ticketdesk-flask) is his Flask support-ticket desk: priorities, categories, SLA due times with overdue badges, assignment, public replies plus internal notes, per-ticket activity log, search/filter, CSV export and a JSON API, with seeded demo data."},
+ {k:['photosort','photo sort','organise photos','organize photos'],a:"PhotoSort (github.com/AwaisSabit/photosort-cli) is his Python CLI photo organiser: it sorts photos by capture date using EXIF with a labelled fallback, dry-runs by default, detects exact duplicates, renames safely on collisions, and can undo a run from its manifest."},
  {k:['agent skill','skills repo','19 skills'],a:"His Agent Skills project is a set of 19 reusable, validated skills for AI coding agents — code review, debugging, test writing, security audit, refactoring, performance and more. Each skill is independent, with instructions, references, runnable examples and a validation script. See github.com/AwaisSabit/agent-skills"},
- {k:['agentic','agent','langchain','langgraph','crewai','autogen','llamaindex','pydanticai'],a:"Agentic AI is a daily focus: he builds one AI agent every day, rotating LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI — agents with real tools, memory/state, tests and runnable demos, tested with mock models and free APIs."},
+ {k:['agentic','agent','langchain','langgraph','crewai','autogen','llamaindex','pydanticai'],a:"Agentic AI is a daily focus: he builds one AI agent every day, rotating LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI — agents with real tools, memory/state, tests and runnable demos, tested with mock models and free APIs. The first daily agent is his LangChain Research Agent with 9 tools and session memory."},
  {k:['api','service','build for','hire him','offer','freelance'],a:"As a solution provider he offers: Django web applications, REST API development (Django REST, FastAPI, Flask, JWT/OAuth), third-party and AI API integration (OpenAI, Gemini, Groq), Django web applications, AI agents and automation, ML tools and Streamlit data apps, plus Python/AI training and workshops. Message him on WhatsApp or email awaissabit@gmail.com to discuss."},
  {k:['whatsapp','message him','chat with'],a:"You can message him on WhatsApp — tap the green WhatsApp button on this page and a professional message is already written for you. Or email awaissabit@gmail.com."},
- {k:['project','built','portfolio','github','repo'],a:"He has 40+ public projects on GitHub (github.com/AwaisSabit). Highlights: JudgeFlow (Python coding judge, 104 exercises), BoardFlow (collaborative whiteboard), PDFForge (33 PDF tools), ChatFlow (real-time chat), TeachFlow (course platform), Agent Skills (19 agent skills), Lahore House Price Predictor (12,781 real listings), ClinicQueue, ParcelTrack, DemandCast and GradeLens. He builds two projects plus one AI agent daily and pushes at night — the Latest on GitHub section above updates automatically."},
+ {k:['project','built','portfolio','github','repo'],a:"He has 44 public projects on GitHub (github.com/AwaisSabit). Newest: Research Agent (LangChain, 9 tools), PhotoSort (photo organiser CLI) and TicketDesk (Flask support desk). Highlights: JudgeFlow (Python coding judge, 104 exercises), BoardFlow (collaborative whiteboard), PDFForge (33 PDF tools), ChatFlow (real-time chat), TeachFlow (course platform), Agent Skills (19 agent skills), Lahore House Price Predictor (12,781 real listings), ClinicQueue, ParcelTrack, DemandCast and GradeLens. He builds two projects plus one AI agent daily and pushes at night — the Latest on GitHub section above updates automatically."},
  {k:['skill','stack','technolog','language','framework'],a:"Core skills: Python, Django, Flask, FastAPI, Streamlit, machine learning and the Python ecosystem he has explored (NumPy, Pandas, Matplotlib, Seaborn, scikit-learn, OpenCV, Pillow, Streamlit, Requests, OpenPyXL, python-docx, ReportLab, PyAutoGUI, Pyperclip, GitPython, PyGitHub), PostgreSQL/SQLite, REST APIs, and Agentic AI with LangChain, LangGraph, CrewAI, AutoGen, LlamaIndex and PydanticAI. He also builds reusable Agent Skills for AI coding agents."},
  {k:['experience','work','job','teach','trainer','instructor','career'],a:"Experience: AI/Python Trainer at Enablers Headquarters, Lahore (May 2026–present); Python, Web, AI/ML Trainer at University of Engineering & Technology, Lahore (Mar 2025–present); Tech & Robotics Trainer at KIPS School (Apr 2025–Nov 2026); Full Stack Python Trainer at Bytex Trainings, remote (Oct 2023–Feb 2025); and Specialist Skills College (Aug 2023–Jul 2024). He has trained hundreds of students in Python, web development and AI."},
  {k:['education','degree','university','study','bs'],a:"He holds a BS in Computer Science from Superior University, Lahore (graduated 2024)."},
  {k:['certif','google','credential'],a:"Certifications: Google Certified Educator Level 1 and Level 2, Generative AI for Educators (Gemini), Claude Code 101 (Anthropic), Data Science & Analytics (HP LIFE) and Python Developer (SoloLearn)."},
- {k:['cv','resume'],a:"You can view his full CV on the CV page of this site, or tap 'Request PDF CV' and he'll email the PDF. Short version: AI Engineer, Python developer and tech instructor in Lahore, 4+ years, hundreds of students trained, 40+ public projects."},
+ {k:['cv','resume'],a:"You can view his full CV on the CV page of this site, or tap 'Request PDF CV' and he'll email the PDF. Short version: AI Engineer, Python developer and tech instructor in Lahore, 4+ years, hundreds of students trained, 44 public projects."},
  {k:['contact','email','reach','hire','linkedin','phone'],a:"Contact: awaissabit@gmail.com • github.com/AwaisSabit • linkedin.com/in/awaissabit • Lahore, Pakistan. Or tap the green WhatsApp button on this page to message him directly. For the PDF CV, use the 'Request PDF CV' button on this page."},
- {k:['who','about','awais','introduce','himself'],a:"Muhammad Awais (Awais Sabit) is an AI Engineer, Python developer and tech instructor in Lahore, Pakistan — 'Build it. Deploy it. Then teach it.' Google Certified Educator, hundreds of students trained, 40+ public GitHub projects, and a daily routine of two projects plus one AI agent."},
+ {k:['who','about','awais','introduce','himself'],a:"Muhammad Awais (Awais Sabit) is an AI Engineer, Python developer and tech instructor in Lahore, Pakistan — 'Build it. Deploy it. Then teach it.' Google Certified Educator, hundreds of students trained, 44 public GitHub projects, and a daily routine of two projects plus one AI agent."},
  {k:['hello','hi','hey','salam'],a:"Hello! Ask me about Awais's projects, skills, agentic AI work, experience, education, certifications or how to contact him."}
 ];
 const FALLBACK="I answer from this portfolio's info, and I don't have that detail. Try asking about his projects, skills, agentic AI, experience, education or certifications — or email him at awaissabit@gmail.com.";
 const GREETING="Assalam-o-Alaikum! 👋 I'm Awais's portfolio assistant. Ask me about his projects, skills, agentic AI work, experience, education or how to contact him — or tap a question below.";
 const CHIP_QUESTIONS=['What projects has he built?','Tell me about his agent skills','Experience?','How to contact?'];
-function answer(q){q=' '+q.toLowerCase()+' ';let best=null,score=0;KB.forEach(e=>{let s=0;e.k.forEach(k=>{if(q.includes(k))s+=k.length;});if(s>score){score=s;best=e;}});return best?best.a:FALLBACK;}
+function answer(q){try{q=' '+String(q||'').toLowerCase()+' ';let best=null,score=0;KB.forEach(e=>{let s=0;e.k.forEach(k=>{let i=q.indexOf(k);while(i>=0){const before=q[i-1]||' ';if(!/[a-z0-9]/.test(before)){s+=k.length;break;}i=q.indexOf(k,i+1);}});if(s>score){score=s;best=e;}});return (best&&best.a)?best.a:FALLBACK;}catch(err){return FALLBACK;}}
 const panel=document.getElementById('chatPanel'),msgs=document.getElementById('chatMsgs'),chips=document.getElementById('chatChips');
 function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
 function showThinking(){const d=document.createElement('div');d.className='msg bot thinking';d.innerHTML='Thinking… <span class="thinkDots"><span></span><span></span><span></span></span>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
-let streamTimer=null;
-function streamAnswer(text){
-  const d=document.createElement('div');d.className='msg bot streaming';msgs.appendChild(d);
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.textContent=text;d.classList.remove('streaming');msgs.scrollTop=msgs.scrollHeight;return;}
-  const words=text.split(/(\s+)/);let i=0;
-  const cursor=document.createElement('span');cursor.className='streamCursor';cursor.textContent='▍';
-  const body=document.createElement('span');d.appendChild(body);d.appendChild(cursor);
-  streamTimer=setInterval(()=>{body.textContent+=words.slice(i,i+3).join('');i+=3;msgs.scrollTop=msgs.scrollHeight;
-    if(i>=words.length){clearInterval(streamTimer);streamTimer=null;cursor.remove();d.classList.remove('streaming');}},24);
+/* One question at a time, in order. Rapid sends/chips queue instead of
+   overwriting a shared stream timer (which used to kill the newer stream
+   mid-answer and leave the chat stuck). A generation token lets Reset
+   cancel thinking/streaming cleanly, and a watchdog force-finishes any
+   stream so an answer can never hang. */
+let chatQueue=[],chatBusy=false,chatGen=0,thinkTimer=null,streamTimer=null,streamWatchdog=null;
+function clearChatTimers(){if(thinkTimer){clearTimeout(thinkTimer);thinkTimer=null;}if(streamTimer){clearInterval(streamTimer);streamTimer=null;}if(streamWatchdog){clearTimeout(streamWatchdog);streamWatchdog=null;}}
+function streamAnswer(text,gen,done){
+  text=String(text||'').trim()||FALLBACK;
+  const d=document.createElement('div');d.className='msg bot streaming';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  let finished=false;
+  function finish(){if(finished)return;finished=true;if(streamTimer){clearInterval(streamTimer);streamTimer=null;}if(streamWatchdog){clearTimeout(streamWatchdog);streamWatchdog=null;}d.textContent=text;d.classList.remove('streaming');msgs.scrollTop=msgs.scrollHeight;done();}
+  try{
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+    const words=text.split(/(\s+)/);let i=0;
+    const chunk=Math.max(3,Math.ceil(words.length/140));
+    const cursor=document.createElement('span');cursor.className='streamCursor';cursor.textContent='▍';
+    const body=document.createElement('span');d.appendChild(body);d.appendChild(cursor);
+    streamWatchdog=setTimeout(()=>{if(gen===chatGen)finish();},8000);
+    streamTimer=setInterval(()=>{if(gen!==chatGen){clearInterval(streamTimer);streamTimer=null;return;}
+      body.textContent+=words.slice(i,i+chunk).join('');i+=chunk;msgs.scrollTop=msgs.scrollHeight;
+      if(i>=words.length)finish();},24);
+  }catch(err){finish();}
 }
-function ask(q){add(q,'user');const t=showThinking();setTimeout(()=>{t.remove();streamAnswer(answer(q));},900);}
+function processQueue(){
+  if(chatBusy)return;
+  const q=chatQueue.shift();
+  if(q===undefined)return;
+  chatBusy=true;const gen=chatGen;const t=showThinking();
+  thinkTimer=setTimeout(()=>{thinkTimer=null;
+    try{t.remove();}catch(err){}
+    if(gen!==chatGen){chatBusy=false;processQueue();return;}
+    let a;try{a=answer(q);}catch(err){a=FALLBACK;}
+    streamAnswer(a,gen,()=>{chatBusy=false;processQueue();});
+  },700);
+}
+function ask(q){q=String(q||'').trim();if(!q)return;add(q,'user');if(chatQueue.length<8)chatQueue.push(q);processQueue();}
 function renderChips(){chips.innerHTML='';CHIP_QUESTIONS.forEach((q,i)=>{const b=document.createElement('button');b.className='chip';b.type='button';b.textContent=q;b.style.animationDelay=(i*0.08)+'s';b.onclick=()=>ask(q);chips.appendChild(b);});}
-function resetChat(){if(streamTimer){clearInterval(streamTimer);streamTimer=null;}msgs.innerHTML='';add(GREETING,'bot');renderChips();}
+function resetChat(){chatGen++;chatQueue=[];chatBusy=false;clearChatTimers();msgs.innerHTML='';add(GREETING,'bot');renderChips();}
 let greeted=false;
 document.getElementById('chatFab').onclick=()=>{panel.classList.toggle('open');if(panel.classList.contains('open')&&!greeted){greeted=true;resetChat();}};
 document.getElementById('chatClose').onclick=()=>panel.classList.remove('open');
